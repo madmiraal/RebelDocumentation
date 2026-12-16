@@ -277,7 +277,7 @@ Devuelve la posición del punto en el índice ``point`` en el triángulo del ín
 
 - void **remove_blend_point** **(** :ref:`int<class_int>` point **)**
 
-Elimina el punto en el índice ``point`` del espacio de mezcla.
+Retira el punto en el índice ``point`` del espacio de mezcla.
 
 ----
 
@@ -285,7 +285,7 @@ Elimina el punto en el índice ``point`` del espacio de mezcla.
 
 - void **remove_triangle** **(** :ref:`int<class_int>` triangle **)**
 
-Elimina el triángulo en el índice ``triangle`` del espacio de mezcla.
+Retira el triángulo en el índice ``triangle`` del espacio de mezcla.
 
 ----
 

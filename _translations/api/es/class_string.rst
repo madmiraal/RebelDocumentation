@@ -473,7 +473,7 @@ Devuelve el número de ocurrencias de la substring ``what`` (ignorando el caso) 
 
 - :ref:`String<class_String>` **dedent** **(** **)**
 
-Returns a copy of the string with indentation (leading tabs and spaces) removed. See also :ref:`indent<class_String_method_indent>` to add indentation.
+Devuelve una copia de la cadena con sangrado (cabecera de tabuladores y espacios) retiradas. Consulte además :ref:`indent<class_String_method_indent>` para añadir sangrado.
 
 ----
 
@@ -847,7 +847,7 @@ Devuelve el hash MD5 de la string como una string.
 
 Performs a case-insensitive *natural order* comparison to another string. Returns ``-1`` if less than, ``1`` if greater than, or ``0`` if equal. "less than" or "greater than" are determined by the `Unicode code points <https://en.wikipedia.org/wiki/List_of_Unicode_characters>`__ of each string, which roughly matches the alphabetical order. Internally, lowercase characters will be converted to uppercase during the comparison.
 
-When used for sorting, natural order comparison will order suites of numbers as expected by most people. If you sort the numbers from 1 to 10 using natural order, you will get ``[1, 2, 3, ...]`` instead of ``[1, 10, 2, 3, ...]``.
+When used for sorting, natural order comparison will order suites of numbers as expected by most people. If you sort the numbers from 1 to 10 using natural order, you will get ``[1, 2, 3, …]`` instead of ``[1, 10, 2, 3, …]``.
 
 **Behavior with different string lengths:** Returns ``1`` if the "base" string is longer than the ``to`` string or ``-1`` if the "base" string is shorter than the ``to`` string. Keep in mind this length is determined by the number of Unicode codepoints, *not* the actual visible characters.
 
@@ -915,7 +915,7 @@ Percent-encodes una string. Codifica los parámetros en una URL enviadon una sol
 
 - :ref:`String<class_String>` **plus_file** **(** :ref:`String<class_String>` file **)**
 
-Si la string es un camino, esto concatena ``file`` al final del string como un sub camino. Por ejemplo, ``"this/is".plus_file("path") == "this/is/path"``.
+Si la string es un camino, esto concatena ``file`` al final del string como un sub camino. Es decir, ``"esto/es".plus_file("path") == "esto/es/ruta"``.
 
 ----
 

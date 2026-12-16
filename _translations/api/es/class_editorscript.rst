@@ -16,11 +16,11 @@ Script base que puede ser usado para añadir funciones de extensión al editor.
 Description
 -----------
 
-Scripts extending this class and implementing its :ref:`_run<class_EditorScript_method__run>` method can be executed from the Script Editor's **File > Run** menu option (or by pressing ``Ctrl+Shift+X``) while the editor is running. This is useful for adding custom in-editor functionality to Rebel Engine. For more complex additions, consider using :ref:`EditorPlugin<class_EditorPlugin>`\ s instead.
+Los scripts que extienden esta clase e implementan su método :ref:`_run<class_EditorScript_method__run>` pueden ser ejecutados desde la opción de menú **File > Run** del editor de scripts (o presionando ``Ctrl + Mayús + X``) mientras el editor está funcionando. Esto es útil para añadir funcionalidad personalizada en el editor a Rebel Engine. Para adiciones más complejas, considera la posibilidad de usar :ref:`EditorPlugin<class_EditorPlugin>`\ s en su lugar.
 
-**Note:** Extending scripts need to have ``tool`` mode enabled.
+**Nota:** Los scripts de extensión necesitan tener el modo ``tool`` habilitado.
 
-**Example script:**
+**Script de ejemplo:**
 
 ::
 
@@ -28,9 +28,9 @@ Scripts extending this class and implementing its :ref:`_run<class_EditorScript_
     extends EditorScript
     
     func _run():
-        print("Hello from the Rebel Engine Editor!")
+        print("Hola desde el Editor de Rebel Engine!")
 
-**Note:** The script is run in the Editor context, which means the output is visible in the console window started with the Editor (stdout) instead of the usual Rebel Engine **Output** dock.
+**Nota:** El guion se ejecuta en el contexto del Editor, lo que significa que la salida es visible en la ventana de la consola iniciada con el Editor (stdout) en lugar del habitual dock de Rebel Engine **Salida**.
 
 Methods
 -------

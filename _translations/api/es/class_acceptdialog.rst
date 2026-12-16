@@ -82,7 +82,7 @@ Property Descriptions
 | *Getter*  | has_autowrap()      |
 +-----------+---------------------+
 
-El texto se expande automáticamente en el diálogo.
+El texto se auto‐expande en el diálogo.
 
 ----
 
@@ -98,7 +98,7 @@ El texto se expande automáticamente en el diálogo.
 | *Getter*  | get_hide_on_ok()      |
 +-----------+-----------------------+
 
-Si ``true``, el diálogo se oculta cuando se pulsa el botón OK. Puedes ajustarlo a ``false`` si quieres hacer, por ejemplo, la validación de entrada al recibir la señal :ref:`confirmed<class_AcceptDialog_signal_confirmed>`, y manejar el ocultamiento del diálogo en tu propia lógica.
+Si ``true``, el diálogo se oculta cuando se pulsa el botón OK. Puedes ajustarlo a ``false`` si quieres hacer, es decir, la validación de entrada al recibir la señal :ref:`confirmed<class_AcceptDialog_signal_confirmed>`, y manejar el ocultamiento del diálogo en tu propia lógica.
 
 **Nota:** Algunos nodos derivados de esta clase pueden tener un valor por defecto diferente, y potencialmente su propia lógica incorporada anulando este ajuste. Por ejemplo, :ref:`FileDialog<class_FileDialog>` tiene por defecto ``false``, y tiene su propio código de validación de entrada que se llama al pulsar OK, que eventualmente oculta el diálogo si la entrada es válida. Como tal, esta propiedad no puede ser usada en :ref:`FileDialog<class_FileDialog>` para deshabilitar la ocultación del diálogo cuando se presiona OK.
 
@@ -116,7 +116,7 @@ Si ``true``, el diálogo se oculta cuando se pulsa el botón OK. Puedes ajustarl
 | *Getter*  | get_text()      |
 +-----------+-----------------+
 
-El texto mostrado en el diálogo.
+El texto exhibido en el diálogo.
 
 Method Descriptions
 -------------------
@@ -125,11 +125,11 @@ Method Descriptions
 
 - :ref:`Button<class_Button>` **add_button** **(** :ref:`String<class_String>` text, :ref:`bool<class_bool>` right=false, :ref:`String<class_String>` action="" **)**
 
-Adds a button with label ``text`` and a custom ``action`` to the dialog and returns the created button. ``action`` will be passed to the :ref:`custom_action<class_AcceptDialog_signal_custom_action>` signal when pressed.
+Añade un botón con la etiqueta ``text`` y una ``action`` personalizada al diálogo y devuelve el botón creado. ``action`` se pasará a la señal :ref:`custom_action<class_AcceptDialog_signal_custom_action>` cuando sea pulsado.
 
-If ``true``, ``right`` will place the button to the right of any sibling buttons.
+Si ``true``, ``right`` colocará el botón a la derecha de cualquier botón hermano.
 
-You can use :ref:`remove_button<class_AcceptDialog_method_remove_button>` method to remove a button created with this method from the dialog.
+Puede utilizar el método :ref:`remove_button<class_AcceptDialog_method_remove_button>` para retirar un botón creado con este método desde el diálogo.
 
 ----
 
@@ -137,9 +137,9 @@ You can use :ref:`remove_button<class_AcceptDialog_method_remove_button>` method
 
 - :ref:`Button<class_Button>` **add_cancel** **(** :ref:`String<class_String>` name **)**
 
-Adds a button with label ``name`` and a cancel action to the dialog and returns the created button.
+Añade un botón con la etiqueta ``name`` y una acción de cancelación al diálogo y devuelve el botón creado.
 
-You can use :ref:`remove_button<class_AcceptDialog_method_remove_button>` method to remove a button created with this method from the dialog.
+Puede utilizar el método :ref:`remove_button<class_AcceptDialog_method_remove_button>` para retirar un botón creado con este método desde el diálogo.
 
 ----
 
@@ -147,9 +147,9 @@ You can use :ref:`remove_button<class_AcceptDialog_method_remove_button>` method
 
 - :ref:`Label<class_Label>` **get_label** **(** **)**
 
-Returns the label used for built-in text.
+Devuelve la etiqueta utilizada para el texto integrado.
 
-**Warning:** This is a required internal node, removing and freeing it may cause a crash. If you wish to hide it or any of its children, use their :ref:`CanvasItem.visible<class_CanvasItem_property_visible>` property.
+**Advertencia:** Este es un nodo interno obligatorio; eliminarlo y liberarlo puede provocar un fallo. Si desea ocultarlo, o cualquiera de sus nodos secundarios, utilice la propiedad :ref:`CanvasItem.visible<class_CanvasItem_property_visible>`.
 
 ----
 
@@ -157,9 +157,9 @@ Returns the label used for built-in text.
 
 - :ref:`Button<class_Button>` **get_ok** **(** **)**
 
-Retorna la instancia de el :ref:`Button<class_Button>` aceptar. 
+Retorna la instancia del :ref:`Button<class_Button>` Aceptar. 
 
-**Warning:** Esto es un nodo interno requerido, removerlo y liberarlo podría causar un crasheo. Si deseas esconder este o alguno de sus hijos, utiliza su propiedad :ref:`CanvasItem.visible<class_CanvasItem_property_visible>`.
+**Advertencia:** Esto es un nodo interno requerido, removerlo y liberarlo podría causar un crasheo. Si deseas esconder este o alguno de sus hijos, utiliza su propiedad :ref:`CanvasItem.visible<class_CanvasItem_property_visible>`.
 
 ----
 
@@ -167,7 +167,7 @@ Retorna la instancia de el :ref:`Button<class_Button>` aceptar.
 
 - void **register_text_enter** **(** :ref:`Node<class_Node>` line_edit **)**
 
-Registra un :ref:`LineEdit<class_LineEdit>` en el diálogo. Cuando se pulsa la tecla intro, el diálogo se acepta.
+Registra un :ref:`LineEdit<class_LineEdit>` en el diálogo. Cuando se apriete la tecla Entrar, el diálogo será aceptado.
 
 ----
 
@@ -175,7 +175,7 @@ Registra un :ref:`LineEdit<class_LineEdit>` en el diálogo. Cuando se pulsa la t
 
 - void **remove_button** **(** :ref:`Control<class_Control>` button **)**
 
-Removes the ``button`` from the dialog. Does NOT free the ``button``. The ``button`` must be a :ref:`Button<class_Button>` added with :ref:`add_button<class_AcceptDialog_method_add_button>` or :ref:`add_cancel<class_AcceptDialog_method_add_cancel>` method. After removal, pressing the ``button`` will no longer emit this dialog's :ref:`custom_action<class_AcceptDialog_signal_custom_action>` signal or cancel this dialog.
+Retira el ``botón`` del diálogo. NO libera el ``botón``. El ``botón`` debe ser un :ref:`Button<class_Button>` añadido con el método :ref:`add_button<class_AcceptDialog_method_add_button>` o :ref:`add_cancel<class_AcceptDialog_method_add_cancel>`. Tras su retirada, apretando el ``botón`` ya no emitirá más la señal :ref:`custom_action<class_AcceptDialog_signal_custom_action>` de este diálogo ni se cancelará éste.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`

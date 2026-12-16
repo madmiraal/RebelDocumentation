@@ -16,9 +16,9 @@ Un nodo para ser usado para transiciones de animación avanzadas en un :ref:`Ani
 Description
 -----------
 
-A node to be used for advanced animation transitions in an :ref:`AnimationPlayer<class_AnimationPlayer>`.
+Un nodo que se utilizará para transiciones de animación avanzadas en un :ref:`AnimationPlayer<class_AnimationPlayer>`.
 
-**Note:** When linked with an :ref:`AnimationPlayer<class_AnimationPlayer>`, several properties and methods of the corresponding :ref:`AnimationPlayer<class_AnimationPlayer>` will not function as expected. Playback and transitions should be handled using only the ``AnimationTree`` and its constituent :ref:`AnimationNode<class_AnimationNode>`\ (s). The :ref:`AnimationPlayer<class_AnimationPlayer>` node should be used solely for adding, deleting, and editing animations.
+**Nota:** Cuando se enlazan con un :ref:`AnimationPlayer<class_AnimationPlayer>`, varias propiedades y métodos del correspondiente :ref:`AnimationPlayer<class_AnimationPlayer>` , estas no funcionarán como se esperaba. La reproducción y las transiciones deben ser manejadas usando solamente el ``AnimationTree`` y su(s) :ref:`AnimationNode<class_AnimationNode>`\ (s) que lo constituyen. El nodo :ref:`AnimationPlayer<class_AnimationPlayer>` debe usarse únicamente para añadir, borrar y editar animaciones.
 
 Tutorials
 ---------
@@ -85,7 +85,7 @@ Property Descriptions
 | *Getter*  | is_active()       |
 +-----------+-------------------+
 
-Si ``true``, el ``AnimationTree`` se procesará.
+Si ``true``, el ``AnimationTree`` será procesado.
 
 ----
 
@@ -133,9 +133,9 @@ El modo de proceso de este ``AnimationTree``. Ver :ref:`AnimationProcessMode<enu
 | *Getter*  | get_root_motion_track()      |
 +-----------+------------------------------+
 
-The path to the Animation track used for root motion. Paths must be valid scene-tree paths to a node, and must be specified starting from the parent node of the node that will reproduce the animation. To specify a track that controls properties or bones, append its name after the path, separated by ``":"``. For example, ``"character/skeleton:ankle"`` or ``"character/mesh:transform/local"``.
+La ruta a la pista de animación utilizada para el movimiento raíz. Las rutas deben ser rutas válidas del árbol de escena a un nodo y deben especificarse comenzando desde el nodo padre del nodo que reproducirá la animación. Para especificar una pista que controle propiedades o huesos, agregue su nombre tras la ruta, separado por ``":"``. Por ejemplo, ``"character/skeleton:ankle"`` o ``"character/mesh:transform/local"``.
 
-If the track has type :ref:`Animation.TYPE_TRANSFORM<class_Animation_constant_TYPE_TRANSFORM>`, the transformation will be cancelled visually, and the animation will appear to stay in place. See also :ref:`get_root_motion_transform<class_AnimationTree_method_get_root_motion_transform>` and :ref:`RootMotionView<class_RootMotionView>`.
+Si la pista tiene tipo :ref:`Animation.TYPE_TRANSFORM<class_Animation_constant_TYPE_TRANSFORM>`, la transformación se cancelará visualmente y la animación parecerá permanecer inmóvil. Además consulte :ref:`get_root_motion_transform<class_AnimationTree_method_get_root_motion_transform>` y :ref:`RootMotionView<class_RootMotionView>`.
 
 ----
 
@@ -149,7 +149,7 @@ If the track has type :ref:`Animation.TYPE_TRANSFORM<class_Animation_constant_TY
 | *Getter* | get_tree_root()      |
 +----------+----------------------+
 
-El nodo de animación raíz de este ``AnimationTree``. Ver :ref:`AnimationNode<class_AnimationNode>`.
+El nodo de animación raíz de este ``AnimationTree``. Consulte :ref:`AnimationNode<class_AnimationNode>`.
 
 Method Descriptions
 -------------------
@@ -166,7 +166,7 @@ Avanza manualmente las animaciones en el tiempo especificado (en segundos).
 
 - :ref:`Transform<class_Transform>` **get_root_motion_transform** **(** **)** |const|
 
-Retrieve the motion of the :ref:`root_motion_track<class_AnimationTree_property_root_motion_track>` as a :ref:`Transform<class_Transform>` that can be used elsewhere. If :ref:`root_motion_track<class_AnimationTree_property_root_motion_track>` is not a path to a track of type :ref:`Animation.TYPE_TRANSFORM<class_Animation_constant_TYPE_TRANSFORM>`, returns an identity transformation. See also :ref:`root_motion_track<class_AnimationTree_property_root_motion_track>` and :ref:`RootMotionView<class_RootMotionView>`.
+Recupera el movimiento del :ref:`root_motion_track<class_AnimationTree_property_root_motion_track>` como un :ref:`Transform<class_Transform>` que puede ser usado en otro lugar. Si :ref:`root_motion_track<class_AnimationTree_property_root_motion_track>` no es una ruta a una pista de tipo :ref:`Animation.TYPE_TRANSFORM<class_Animation_constant_TYPE_TRANSFORM>`, devuelve una transformación de identidad. Además consulte :ref:`root_motion_track<class_AnimationTree_property_root_motion_track>` y :ref:`RootMotionView<class_RootMotionView>`.
 
 ----
 

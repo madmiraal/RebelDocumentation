@@ -18,7 +18,7 @@ Description
 
 :ref:`VideoStream<class_VideoStream>` recurso para formatos de video implementados a través de GDNative.
 
-Se puede utilizar a través de `godot-videodecoder <https://github.com/KidRigger/godot-videodecoder>`__ que utiliza la biblioteca `FFmpeg <https://ffmpeg.org>`__.
+Se puede utilizar a través de `godot-videodecoder <https://github.com/KidRigger/godot-videodecoder>`__ lo cual utiliza la biblioteca `FFmpeg <https://ffmpeg.org>`__.
 
 Methods
 -------

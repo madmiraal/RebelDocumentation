@@ -18,21 +18,19 @@ Todos los nodos de la interfaz de usuario heredan de Control. Los anclajes y má
 Description
 -----------
 
-Base class for all UI-related nodes. ``Control`` features a bounding rectangle that defines its extents, an anchor position relative to its parent control or the current viewport, and margins that represent an offset to the anchor. The margins update automatically when the node, any of its parents, or the screen size change.
+Clase base para todos los nodos relacionados con la UI. ``Control`` presenta un rectángulo delimitador que define su extensión, una posición de anclaje relativa a su control padre o a la vista actual, y márgenes que representan un desplazamiento al ancla. Los márgenes se actualizan automáticamente cuando el nodo, cualquiera de sus padres o el tamaño de la pantalla cambian.
 
-For more information on Rebel Engine's UI system, anchors, margins, and containers, see the related tutorials in the manual. To build flexible UIs, you'll need a mix of UI elements that inherit from ``Control`` and :ref:`Container<class_Container>` nodes.
+Para obtener más información sobre el sistema de interfaz de usuario de Rebel Engine, los anclajes, los márgenes y los contenedores, consulte los tutoriales relacionados en el manual. Para construir interfaces flexibles, necesitarás una mezcla de elementos de interfaz de usuario que heredan de los nodos ``Control`` y :ref:`Container<class_Container>`.
 
-**User Interface nodes and input**
+**Nodos de la interfaz de usuario y entrada**
 
-Rebel Engine sends input events to the scene's root node first, by calling :ref:`Node._input<class_Node_method__input>`. :ref:`Node._input<class_Node_method__input>` forwards the event down the node tree to the nodes under the mouse cursor, or on keyboard focus. To do so, it calls :ref:`MainLoop._input_event<class_MainLoop_method__input_event>`. Call :ref:`accept_event<class_Control_method_accept_event>` so no other node receives the event. Once you accept an input, it becomes handled so :ref:`Node._unhandled_input<class_Node_method__unhandled_input>` will not process it.
+Rebel Engine envía los eventos de entrada al nodo raíz de la escena primero, llamando a :ref:`Node._input<class_Node_method__input>`. :ref:`Node._input<class_Node_method__input>` reenvía el evento por el árbol de nodos a los nodos bajo el cursor del ratón, o en el foco del teclado. Para ello, llama a :ref:`MainLoop._input_event<class_MainLoop_method__input_event>`. Llama a :ref:`accept_event<class_Control_method_accept_event>` para que ningún otro nodo reciba el evento. Una vez que se acepta una entrada, ésta se maneja de manera que :ref:`Node._unhandled_input<class_Node_method__unhandled_input>` no la procesará.
 
-Only one ``Control`` node can be in keyboard focus. Only the node in focus will receive keyboard events. To get the focus, call :ref:`grab_focus<class_Control_method_grab_focus>`. ``Control`` nodes lose focus when another node grabs it, or if you hide the node in focus.
+Sólo un nodo ``Control`` puede estar en el foco del teclado. Sólo el nodo en foco recibirá eventos de teclado. Para obtener el foco, llama a :ref:`grab_focus<class_Control_method_grab_focus>`. Los nodos ``Control`` pierden el foco cuando otro nodo lo agarra, o si ocultas el nodo en foco.
 
-Sets :ref:`mouse_filter<class_Control_property_mouse_filter>` to :ref:`MOUSE_FILTER_IGNORE<class_Control_constant_MOUSE_FILTER_IGNORE>` to tell a ``Control`` node to ignore mouse or touch events. You'll need it if you place an icon on top of a button.
+Establece :ref:`mouse_filter<class_Control_property_mouse_filter>` en :ref:`MOUSE_FILTER_IGNORE<class_Control_constant_MOUSE_FILTER_IGNORE>` para decirle al nodo ``Control`` que ignore el ratón o que toque los eventos. Lo necesitarás si colocas un icono encima de un botón.
 
-:ref:`Theme<class_Theme>` resources change the Control's appearance. If you change the :ref:`Theme<class_Theme>` on a ``Control`` node, it affects all of its children. To override some of the theme's parameters, call one of the ``add_*_override`` methods, like :ref:`add_font_override<class_Control_method_add_font_override>`. You can override the theme with the inspector.
-
-**Note:** Theme items are *not* :ref:`Object<class_Object>` properties. This means you can't access their values using :ref:`Object.get<class_Object_method_get>` and :ref:`Object.set<class_Object_method_set>`. Instead, use :ref:`get_color<class_Control_method_get_color>`, :ref:`get_constant<class_Control_method_get_constant>`, :ref:`get_font<class_Control_method_get_font>`, :ref:`get_icon<class_Control_method_get_icon>`, :ref:`get_stylebox<class_Control_method_get_stylebox>`, and the ``add_*_override`` methods provided by this class.
+Los recursos :ref:`Theme<class_Theme>` cambian la apariencia del Control. Si cambia el :ref:`Theme<class_Theme>` de un nodo ``Control``, afecta a todos sus hijos. Para anular algunos de los parámetros del tema, llama a uno de los métodos ``add_*_override``, como :ref:`add_font_override<class_Control_method_add_font_override>`. Puedes anular el tema con el inspector.
 
 Tutorials
 ---------
@@ -640,7 +638,7 @@ Constants
 
 - **NOTIFICATION_FOCUS_EXIT** = **44** --- Enviado cuando el nodo pierde el enfoque.
 
-- **NOTIFICATION_THEME_CHANGED** = **45** --- Sent when the node's :ref:`theme<class_Control_property_theme>` changes, right before Rebel Engine redraws the control. Happens when you call one of the ``add_*_override`` methods.
+- **NOTIFICATION_THEME_CHANGED** = **45** --- Enviado cuando el nodo :ref:`theme<class_Control_property_theme>` cambia, justo antes de que Rebel Engine re‐dibuje el control. Ocurre cuando llamas a uno de los métodos ``add_theme_*_override``.
 
 - **NOTIFICATION_MODAL_CLOSE** = **46** --- Sent when an open modal dialog closes. See :ref:`show_modal<class_Control_method_show_modal>`.
 
@@ -735,7 +733,7 @@ El modo de acceso de enfoque para el control (Ninguno, Clic o Todos). Sólo un C
 | *Getter*  | get_focus_neighbour()      |
 +-----------+----------------------------+
 
-Tells Rebel Engine which node it should give keyboard focus to if the user presses the down arrow on the keyboard or down on a gamepad by default. You can change the key by editing the ``ui_down`` input action. The node must be a ``Control``. If this property is not set, Rebel Engine will give focus to the closest ``Control`` to the bottom of this one.
+Le dice a Rebel Engine a qué nodo debe darle enfoque de teclado si el usuario presiona la flecha hacia abajo en el teclado o hacia abajo en un gamepad por defecto. Puede cambiar la tecla editando la acción de entrada ``ui_down``. El nodo debe ser un ``Control``. Si no se establece esta propiedad, Rebel Engine dará el foco al ``Control`` más cercano a la parte inferior de éste.
 
 ----
 
@@ -751,7 +749,7 @@ Tells Rebel Engine which node it should give keyboard focus to if the user press
 | *Getter*  | get_focus_neighbour()      |
 +-----------+----------------------------+
 
-Tells Rebel Engine which node it should give keyboard focus to if the user presses the left arrow on the keyboard or left on a gamepad by default. You can change the key by editing the ``ui_left`` input action. The node must be a ``Control``. If this property is not set, Rebel Engine will give focus to the closest ``Control`` to the left of this one.
+Le dice a Rebel Engine a qué nodo debe dar enfoque de teclado si el usuario presiona la flecha izquierda en el teclado o la izquierda en un gamepad por defecto. Puede cambiar la tecla editando la acción de entrada ``ui_left``. El nodo debe ser un ``Control``. Si no se establece esta propiedad, Rebel Engine dará el foco al ``Control`` más cercano a la izquierda de éste.
 
 ----
 
@@ -767,7 +765,7 @@ Tells Rebel Engine which node it should give keyboard focus to if the user press
 | *Getter*  | get_focus_neighbour()      |
 +-----------+----------------------------+
 
-Tells Rebel Engine which node it should give keyboard focus to if the user presses the right arrow on the keyboard or right on a gamepad by default. You can change the key by editing the ``ui_right`` input action. The node must be a ``Control``. If this property is not set, Rebel Engine will give focus to the closest ``Control`` to the bottom of this one.
+Le dice a Rebel Engine a qué nodo debe darle enfoque de teclado si el usuario presiona la flecha derecha en el teclado o la derecha en un gamepad por defecto. Puede cambiar la tecla editando la acción de entrada ``ui_right``. El nodo debe ser un ``Control``. Si no se establece esta propiedad, Rebel Engine dará el foco al ``Control`` más cercano a la parte inferior de éste.
 
 ----
 
@@ -783,7 +781,7 @@ Tells Rebel Engine which node it should give keyboard focus to if the user press
 | *Getter*  | get_focus_neighbour()      |
 +-----------+----------------------------+
 
-Tells Rebel Engine which node it should give keyboard focus to if the user presses the top arrow on the keyboard or top on a gamepad by default. You can change the key by editing the ``ui_top`` input action. The node must be a ``Control``. If this property is not set, Rebel Engine will give focus to the closest ``Control`` to the bottom of this one.
+Le dice a Rebel Engine a qué nodo debe darle enfoque de teclado si el usuario presiona la flecha superior del teclado o el arriba de un gamepad por defecto. Puede cambiar la tecla editando la acción de entrada ``ui_top``. El nodo debe ser un ``Control``. Si no se establece esta propiedad, Rebel Engine dará el foco al ``Control`` más cercano a la parte inferior de éste.
 
 ----
 
@@ -799,9 +797,9 @@ Tells Rebel Engine which node it should give keyboard focus to if the user press
 | *Getter*  | get_focus_next()      |
 +-----------+-----------------------+
 
-Tells Rebel Engine which node it should give keyboard focus to if the user presses Tab on a keyboard by default. You can change the key by editing the ``ui_focus_next`` input action.
+Le dice a Rebel Engine a qué nodo debe dar enfoque de teclado si el usuario presiona ``Tab`` en un teclado por defecto. Puede cambiar la tecla editando la acción de entrada ``ui_focus_next``.
 
-If this property is not set, Rebel Engine will select a "best guess" based on surrounding nodes in the scene tree.
+Si esta propiedad no está establecida, Rebel Engine seleccionará una "mejor suposición" basada en los nodos circundantes en el árbol de la escena.
 
 ----
 
@@ -817,9 +815,9 @@ If this property is not set, Rebel Engine will select a "best guess" based on su
 | *Getter*  | get_focus_previous()      |
 +-----------+---------------------------+
 
-Tells Rebel Engine which node it should give keyboard focus to if the user presses Shift+Tab on a keyboard by default. You can change the key by editing the ``ui_focus_prev`` input action.
+Le dice a Rebel Engine a qué nodo debe dar enfoque de teclado si el usuario presiona Mayús + Tab en un teclado por defecto. Puede cambiar la tecla editando la acción de entrada ``ui_focus_prev``.
 
-If this property is not set, Rebel Engine will select a "best guess" based on surrounding nodes in the scene tree.
+Si esta propiedad no está establecida, Rebel Engine seleccionará una "mejor suposición" basada en los nodos circundantes en el árbol de la escena.
 
 ----
 
@@ -982,9 +980,9 @@ Los márgenes suelen estar controlados por uno o varios nodos padre :ref:`Contai
 | *Getter*  | get_default_cursor_shape()      |
 +-----------+---------------------------------+
 
-The default cursor shape for this control. Useful for Rebel Engine plugins and applications or games that use the system's mouse cursors.
+La forma del cursor por defecto para este control. Útil para los plugins de Rebel Engine y las aplicaciones o juegos que utilizan los cursores del ratón del sistema.
 
-**Note:** On Linux, shapes may vary depending on the cursor theme of the system.
+**Nota:** En Linux, las formas pueden variar dependiendo del tema del cursor del sistema.
 
 ----
 
@@ -1367,16 +1365,16 @@ See also :ref:`get_stylebox<class_Control_method_get_stylebox>`.
 
 - :ref:`bool<class_bool>` **can_drop_data** **(** :ref:`Vector2<class_Vector2>` position, :ref:`Variant<class_Variant>` data **)** |virtual|
 
-Rebel Engine calls this method to test if ``data`` from a control's :ref:`get_drag_data<class_Control_method_get_drag_data>` can be dropped at ``position``. ``position`` is local to this control.
+Rebel Engine llama a este método para probar si ``data`` de un control :ref:`get_drag_data<class_Control_method_get_drag_data>` puede ser lanzado en ``position``. ``position`` es local a este control.
 
-This method should only be used to test the data. Process the data in :ref:`drop_data<class_Control_method_drop_data>`.
+Este método sólo debe usarse para probar los datos. Procesa los datos en :ref:`drop_data<class_Control_method_drop_data>`.
 
 ::
 
     func can_drop_data(position, data):
-        # Check position if it is relevant to you
-        # Otherwise, just check data
-        return typeof(data) == TYPE_DICTIONARY and data.has("expected")
+        # Cheque la posición is es relevante para ti
+        # De otra forma solo chequea los datos
+        return typeof(data) == TYPE_DICTIONARY and data.has("esperado")
 
 ----
 
@@ -1384,7 +1382,7 @@ This method should only be used to test the data. Process the data in :ref:`drop
 
 - void **drop_data** **(** :ref:`Vector2<class_Vector2>` position, :ref:`Variant<class_Variant>` data **)** |virtual|
 
-Rebel Engine calls this method to pass you the ``data`` from a control's :ref:`get_drag_data<class_Control_method_get_drag_data>` result. Rebel Engine first calls :ref:`can_drop_data<class_Control_method_can_drop_data>` to test if ``data`` is allowed to drop at ``position`` where ``position`` is local to this control.
+Rebel Engine llama a este método para pasarle el ``data`` del resultado del :ref:`get_drag_data<class_Control_method_get_drag_data>` de un control. Rebel Engine primero llama a :ref:`can_drop_data<class_Control_method_can_drop_data>` para probar si ``data`` puede caer en ``position`` donde ``position`` es local a este control.
 
 ::
 
@@ -1486,16 +1484,16 @@ Devuelve la forma del cursor del ratón que el control muestra al pasar el rató
 
 - :ref:`Variant<class_Variant>` **get_drag_data** **(** :ref:`Vector2<class_Vector2>` position **)** |virtual|
 
-Rebel Engine calls this method to get data that can be dragged and dropped onto controls that expect drop data. Returns ``null`` if there is no data to drag. Controls that want to receive drop data should implement :ref:`can_drop_data<class_Control_method_can_drop_data>` and :ref:`drop_data<class_Control_method_drop_data>`. ``position`` is local to this control. Drag may be forced with :ref:`force_drag<class_Control_method_force_drag>`.
+Rebel Engine llama a este método para obtener datos que pueden ser arrastrados y soltados en los controles que esperan datos de caída. Devuelve ``null`` si no hay datos que arrastrar. Los controles que quieran recibir datos de arrastre deben implementar :ref:`can_drop_data<class_Control_method_can_drop_data>` y :ref:`drop_data<class_Control_method_drop_data>`. ``position`` es local para este control. El arrastre puede ser forzado con :ref:`force_drag<class_Control_method_force_drag>`.
 
-A preview that will follow the mouse that should represent the data can be set with :ref:`set_drag_preview<class_Control_method_set_drag_preview>`. A good time to set the preview is in this method.
+Una vista previa que seguirá al ratón que debe representar los datos se puede fijar con :ref:`set_drag_preview<class_Control_method_set_drag_preview>`. Un buen momento para establecer la vista previa es en este método.
 
 ::
 
     func get_drag_data(position):
-        var mydata = make_data()
+        var misdatos = fabricar_datos()
         set_drag_preview(make_preview(mydata))
-        return mydata
+        return misdatos
 
 ----
 

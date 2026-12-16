@@ -181,7 +181,7 @@ Signals
 
 - **meta_clicked** **(** :ref:`Variant<class_Variant>` meta **)**
 
-Se activa cuando el usuario hace clic en el contenido entre las meta etiquetas. Si el meta se define en texto, por ejemplo, ``[url={"data"="hi"}]hi[/url]``, entonces el parámetro para esta señal será del tipo :ref:`String<class_String>`. Si se desea un tipo o un objeto determinado, se debe utilizar el método :ref:`push_meta<class_RichTextLabel_method_push_meta>` para insertar manualmente los datos en la pila de etiquetas.
+Se activa cuando el usuario hace clic en el contenido entre las meta etiquetas. Si el meta se define en texto, es decir, ``[url={"data"="hi"}]hi[/url]``, entonces el parámetro para esta señal será del tipo :ref:`String<class_String>`. Si se desea un tipo o un objeto determinado, se debe utilizar el método :ref:`push_meta<class_RichTextLabel_method_push_meta>` para insertar manualmente los datos en la pila de etiquetas.
 
 ----
 
@@ -355,9 +355,9 @@ If ``true``, the label uses BBCode formatting.
 | *Getter*  | get_bbcode()      |
 +-----------+-------------------+
 
-The label's text in BBCode format. Is not representative of manual modifications to the internal tag stack. Erases changes made by other methods when edited.
+El texto de la etiqueta en formato BBCode. No es representativo de las modificaciones manuales de la pila de etiquetas internas. Borra los cambios realizados por otros métodos cuando se edita.
 
-**Note:** It is unadvised to use the ``+=`` operator with ``bbcode_text`` (e.g. ``bbcode_text += "some string"``) as it replaces the whole text and can cause slowdowns. It will also erase all BBCode that was added to stack using ``push_*`` methods. Use :ref:`append_bbcode<class_RichTextLabel_method_append_bbcode>` for adding text instead, unless you absolutely need to close a tag that was opened in an earlier method call.
+**Nota:** No se aconseja utilizar el operador ``+=`` con ``bbcode_text`` (es decir, ``bbcode_text += "alguna string"``) ya que reemplaza todo el texto y puede causar ralentizaciones. Utilice :ref:`append_bbcode<class_RichTextLabel_method_append_bbcode>` para añadir el texto en su lugar.
 
 ----
 

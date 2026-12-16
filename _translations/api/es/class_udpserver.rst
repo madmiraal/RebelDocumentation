@@ -16,15 +16,15 @@ Clase de ayudante para implementar un servidor UDP.
 Description
 -----------
 
-Un simple servidor que abre un socket UDP y devuelve conectado :ref:`PacketPeerUDP<class_PacketPeerUDP>` al recibir nuevos paquetes. Véase también :ref:`PacketPeerUDP.connect_to_host<class_PacketPeerUDP_method_connect_to_host>`.
+A simple server that opens a UDP socket and returns connected :ref:`PacketPeerUDP<class_PacketPeerUDP>` upon receiving new packets. See also :ref:`PacketPeerUDP.connect_to_host<class_PacketPeerUDP_method_connect_to_host>`.
 
-Después de iniciar el servidor (:ref:`listen<class_UDPServer_method_listen>`), necesitará :ref:`poll<class_UDPServer_method_poll>` a intervalos regulares (por ejemplo, dentro de :ref:`Node._process<class_Node_method__process>`) para que procese nuevos paquetes, entregándolos al :ref:`PacketPeerUDP<class_PacketPeerUDP>` apropiado, y tomando nuevas conexiones.
+After starting the server (:ref:`listen<class_UDPServer_method_listen>`), you will need to :ref:`poll<class_UDPServer_method_poll>` it at regular intervals (e.g. inside :ref:`Node._process<class_Node_method__process>`) for it to process new packets, delivering them to the appropriate :ref:`PacketPeerUDP<class_PacketPeerUDP>`, and taking new connections.
 
-A continuación se muestra un pequeño ejemplo de cómo puede utilizarse:
+Below a small example of how it can be used:
 
 ::
 
-    # Servidor.gd
+    # server.gd
     extends Node
     
     var server := UDPServer.new()
@@ -34,24 +34,24 @@ A continuación se muestra un pequeño ejemplo de cómo puede utilizarse:
         server.listen(4242)
     
     func _process(delta):
-        server.poll() # ¡Important!
+        server.poll() # Important!
         if server.is_connection_available():
             var peer : PacketPeerUDP = server.take_connection()
             var pkt = peer.get_packet()
             print("Accepted peer: %s:%s" % [peer.get_packet_ip(), peer.get_packet_port()])
             print("Received data: %s" % [pkt.get_string_from_utf8()])
-            # Responde para que sepa que hemos recibido el mensaje.
+            # Reply so it knows we received the message.
             peer.put_packet(pkt)
-            # Mantén una referencia para que podamos seguir contactando con el par remoto.
+            # Keep a reference so we can keep contacting the remote peer.
             peers.append(peer)
     
         for i in range(0, peers.size()):
-            pass # Haz algo con los pares conectados.
+            pass # Do something with the connected peers.
     
 
 ::
 
-    # cliente.gd
+    # client.gd
     extends Node
     
     var udp := PacketPeerUDP.new()
@@ -61,9 +61,9 @@ A continuación se muestra un pequeño ejemplo de cómo puede utilizarse:
         udp.connect_to_host("127.0.0.1", 4242)
     
     func _process(delta):
-        if  !connected:
-            # Intenta contactar con el servidor
-            udp.put_packet("La respuesta es... 42!".to_utf8())
+        if !connected:
+            # Try to contact server
+            udp.put_packet("The answer is 42!".to_utf8())
         if udp.get_available_packet_count() > 0:
             print("Connected: %s" % udp.get_packet().get_string_from_utf8())
             connected = true

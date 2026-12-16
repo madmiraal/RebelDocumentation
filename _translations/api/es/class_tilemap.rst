@@ -323,7 +323,7 @@ If ``true``, the TileMap's direct children will be drawn in order of their Y coo
 | *Getter*  | is_centered_textures_enabled() |
 +-----------+--------------------------------+
 
-Si ``true``, las texturas se centrarán en el centro de cada tile. Esto es útil para ciertos modos isométricos o de arriba hacia abajo cuando las texturas se hacen más grandes o más pequeñas que las tiles (por ejemplo, para evitar el parpadeo en los bordes de las tiles). El desplazamiento se sigue aplicando, pero desde el centro de la tile. Si se utiliza, se ignora :ref:`compatibility_mode<class_TileMap_property_compatibility_mode>`.
+Si ``true``, las texturas se centrarán en el centro de cada tile. Esto es útil para ciertos modos isométricos o de arriba hacia abajo cuando las texturas se hacen más grandes o más pequeñas que las tiles (es decir, para evitar el parpadeo en los bordes de las tiles). El desplazamiento se sigue aplicando, pero desde el centro de la tile. Si se utiliza, se ignora :ref:`compatibility_mode<class_TileMap_property_compatibility_mode>`.
 
 Si ``false``, la posición de la textura comienza en la esquina superior izquierda a menos que :ref:`compatibility_mode<class_TileMap_property_compatibility_mode>` esté activado.
 
@@ -373,7 +373,7 @@ Valor de fricción para colisiones de cuerpos estáticos (ver ``collision_use_ki
 | *Getter*  | get_collision_layer()      |
 +-----------+----------------------------+
 
-The collision layer(s) for all colliders in the TileMap. See :ref:`Collision layers and masks <tutorials/physics/physics_introduction:collision layers and masks>` in the documentation for more information.
+The collision layers for all colliders in the TileMap. See :ref:`Collision layers and masks <tutorials/physics/physics_introduction:collision layers and masks>` in the documentation for more information.
 
 ----
 
@@ -389,7 +389,7 @@ The collision layer(s) for all colliders in the TileMap. See :ref:`Collision lay
 | *Getter*  | get_collision_mask()      |
 +-----------+---------------------------+
 
-The collision mask(s) for all colliders in the TileMap. See :ref:`Collision layers and masks <tutorials/physics/physics_introduction:collision layers and masks>` in the documentation for more information.
+The collision mask for all colliders in the TileMap. See :ref:`Collision layers and masks <tutorials/physics/physics_introduction:collision layers and masks>` in the documentation for more information.
 
 ----
 
@@ -473,7 +473,7 @@ El modo de orientación de TileMap. Vea :ref:`Mode<enum_TileMap_Mode>` para los 
 | *Getter*  | get_occluder_light_mask()      |
 +-----------+--------------------------------+
 
-La máscara de luz asignada a todos los oclusores de luz en el TileMap. Los oclusores de luz del TileSet arrojarán sombras sólo de los Light2D que tengan la misma máscara de luz.
+The light mask assigned to all light occluders in the TileMap. The TileSet's light occluders will cast shadows only from :ref:`Light2D<class_Light2D>`\ s that have the same light mask.
 
 ----
 

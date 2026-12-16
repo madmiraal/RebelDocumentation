@@ -11,14 +11,14 @@ EditorInterface
 
 **Inherits:** :ref:`Node<class_Node>` **<** :ref:`Object<class_Object>`
 
-Rebel Engine editor's interface.
+La interfaz del editor de Rebel Engine.
 
 Description
 -----------
 
-EditorInterface gives you control over Rebel Engine editor's window. It allows customizing the window, saving and (re-)loading scenes, rendering mesh previews, inspecting and editing resources and objects, and provides access to :ref:`EditorSettings<class_EditorSettings>`, :ref:`EditorFileSystem<class_EditorFileSystem>`, :ref:`EditorResourcePreview<class_EditorResourcePreview>`, :ref:`ScriptEditor<class_ScriptEditor>`, the editor viewport, and information about scenes.
+EditorInterface te da el control sobre la ventana del editor de Rebel Engine. Permite personalizar la ventana, guardar y (re)cargar escenas, renderizar vistas previas de la malla, inspeccionar y editar recursos y objetos, y proporciona acceso a :ref:`EditorSettings<class_EditorSettings>`, :ref:`EditorFileSystem<class_EditorFileSystem>`, :ref:`EditorResourcePreview<class_EditorResourcePreview>`, :ref:`ScriptEditor<class_ScriptEditor>`, la vista del editor e información sobre las escenas.
 
-**Note:** This class shouldn't be instantiated directly. Instead, access the singleton using :ref:`EditorPlugin.get_editor_interface<class_EditorPlugin_method_get_editor_interface>`.
+**Nota:** Esta clase no debe ser instanciada directamente. En lugar de eso, accede al singleton usando el :ref:`EditorPlugin.get_editor_interface<class_EditorPlugin_method_get_editor_interface>`.
 
 Properties
 ----------
@@ -144,9 +144,7 @@ Edits the given :ref:`Script<class_Script>`. The line and column on which to ope
 
 - :ref:`Control<class_Control>` **get_base_control** **(** **)**
 
-Returns the main container of Rebel Engine editor's window. For example, you can use it to retrieve the size of the container and place your controls accordingly.
-
-**Warning:** Removing and freeing this node will render the editor useless and may cause a crash.
+Devuelve el contenedor principal de la ventana del editor de Rebel Engine. Por ejemplo, puedes usarlo para recuperar el tamaño del contenedor y colocar los controles en consecuencia.
 
 ----
 

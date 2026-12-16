@@ -346,7 +346,7 @@ enum **ResponseCode**:
 
 - **RESPONSE_PERMANENT_REDIRECT** = **308** --- Código de estado HTTP ``308 Permanent Redirect``. Al recurso objetivo se le ha asignado una nueva URI permanente y cualquier referencia futura a este recurso deberá utilizar una de las URI adjuntas.
 
-- **RESPONSE_BAD_REQUEST** = **400** --- Código de estado HTTP ``400 Bad Request``. La solicitud era inválida. El servidor no puede o no quiere procesar la solicitud debido a algo que se percibe como un error del cliente (por ejemplo, sintaxis de solicitud mal formada, enmarcado de mensaje de solicitud inválido, contenido de solicitud inválido o enrutamiento de solicitud engañoso).
+- **RESPONSE_BAD_REQUEST** = **400** --- Código de estado HTTP ``400 Bad Request``. La solicitud era inválida. El servidor no puede o no quiere procesar la solicitud debido a algo que se percibe como un error del cliente (es decir, sintaxis de solicitud mal formada, enmarcado de mensaje de solicitud inválido, contenido de solicitud inválido o enrutamiento de solicitud engañoso).
 
 - **RESPONSE_UNAUTHORIZED** = **401** --- Código de estado HTTP ``401 Unauthorized``. Se requieren credenciales. La solicitud no se ha aplicado porque carece de credenciales de autenticación válidas para el recurso de destino.
 
@@ -575,7 +575,7 @@ Hay que llamar a esto para que se procese cualquier solicitud. Comprueba los res
 
 - :ref:`String<class_String>` **query_string_from_dict** **(** :ref:`Dictionary<class_Dictionary>` fields **)**
 
-Genera una string de consulta de estilo GET/POST/x-www-form-urlencoded desde un diccionario proporcionado, por ejemplo:
+Genera una string de consulta de estilo GET/POST/x-www-form-urlencoded desde un diccionario proporcionado, es decir:
 
 ::
 

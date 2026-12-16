@@ -18,9 +18,9 @@ Clase base para la implementación de una interfaz AR/VR.
 Description
 -----------
 
-This class needs to be implemented to make an AR or VR platform available to Rebel Engine and these should be implemented as C++ modules or GDNative modules (note that for GDNative the subclass ARVRScriptInterface should be used). Part of the interface is exposed to GDScript so you can detect, enable and configure an AR or VR platform.
+Esta clase debe implementarse para poner a disposición de Rebel Engine una plataforma de AR o VR y éstas deben implementarse como módulos C++ o módulos GDNative (nótese que para GDNative debe utilizarse la subclase XRScriptInterface). Parte de la interfaz está expuesta a GDScript para que pueda detectar, habilitar y configurar una plataforma AR o VR.
 
-Interfaces should be written in such a way that simply enabling them will give us a working setup. You can query the available interfaces through :ref:`ARVRServer<class_ARVRServer>`.
+Las interfaces deben ser escritas de tal manera que el simple hecho de habilitarlas nos dé una configuración de trabajo. Puede consultar las interfaces disponibles a través de :ref:`ARVRServer<class_ARVRServer>`.
 
 Tutorials
 ---------
@@ -226,15 +226,15 @@ Si se apoya, devuelve el estado de nuestro rastreo. Esto le permitirá proporcio
 
 - :ref:`bool<class_bool>` **initialize** **(** **)**
 
-Call this to initialize this interface. The first interface that is initialized is identified as the primary interface and it will be used for rendering output.
+Llama a esto para inicializar esta interfaz. La primera interfaz que se inicializa se identifica como la interfaz principal y se utilizará para la prestación de servicios.
 
-After initializing the interface you want to use you then need to enable the AR/VR mode of a viewport and rendering should commence.
+Después de inicializar la interfaz que quieres usar, necesitas habilitar el modo AR/VR de una ventana y la renderización debe comenzar.
 
-**Note:** You must enable the AR/VR mode on the main viewport for any device that uses the main output of Rebel Engine, such as for mobile VR.
+**Nota:** Debes habilitar el modo AR/VR en la vista principal para cualquier dispositivo que utilice la salida principal de Rebel Engine, como p. ej. para la RV móvil.
 
-If you do this for a platform that handles its own output (such as OpenVR) Rebel Engine will show just one eye without distortion on screen. Alternatively, you can add a separate viewport node to your scene and enable AR/VR on that viewport. It will be used to output to the HMD, leaving you free to do anything you like in the main window, such as using a separate camera as a spectator camera or rendering something completely different.
+Si lo haces para una plataforma que maneja su propia salida (como OpenVR), Rebel Engine mostrará un solo ojo sin distorsión en la pantalla. Alternativamente, puedes añadir un nodo de puerto de visión separado a tu escena y habilitar la AR/VR en ese puerto de visión. Se utilizará para la salida al HMD, dejándote libre para hacer lo que quieras en la ventana principal, como usar una cámara separada como cámara de espectador o renderizar algo completamente diferente.
 
-While currently not used, you can activate additional interfaces. You may wish to do this if you want to track controllers from other platforms. However, at this point in time only one interface can render to an HMD.
+Mientras que actualmente no se utiliza, puede activar interfaces adicionales. Puede que quieras hacer esto si quieres rastrear los controladores de otras plataformas. Sin embargo, en este momento sólo una interfaz puede renderizar a un HMD.
 
 ----
 

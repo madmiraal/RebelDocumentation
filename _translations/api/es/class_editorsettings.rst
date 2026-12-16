@@ -16,23 +16,23 @@ Objeto que contiene la configuración del editor independiente del proyecto.
 Description
 -----------
 
-Object that holds the project-independent editor settings. These settings are generally visible in the **Editor > Editor Settings** menu.
+Objeto que contiene la configuración del editor independiente del proyecto. Estos ajustes son generalmente visibles en el menú **Editor > Ajustes del editor**.
 
-Property names use slash delimiters to distinguish sections. Setting values can be of any :ref:`Variant<class_Variant>` type. It's recommended to use ``snake_case`` for editor settings to be consistent with the Rebel Engine editor itself.
+Los nombres de las propiedades utilizan delimitadores de barra para distinguir las secciones. Los valores de los ajustes pueden ser de cualquier tipo :ref:`Variant<class_Variant>`. Se recomienda utilizar ``snake_case`` para que los ajustes del editor sean coherentes con el propio editor Rebel Engine.
 
-Accessing the settings can be done using the following methods, such as:
+Se puede acceder a los ajustes mediante los siguientes métodos, como por ejemplo:
 
 ::
 
-    # `settings.set("some/property", value)` also works as this class overrides `_set()` internally.
+    # `settings.set("alguna/propiedade", valor)` también funciona ya que esta clase anula `_set()` internamente.
     settings.set_setting("some/property",value)
     
-    # `settings.get("some/property", value)` also works as this class overrides `_get()` internally.
-    settings.get_setting("some/property")
+    # `settings.get("alguna/propiedad", value)` también funciona ya que esta clase anula `_get()` internamente.
+    settings.get_setting("alguna/propiedad")
     
-    var list_of_settings = settings.get_property_list()
+    var lista_de_configuracion = settings.get_property_list()
 
-**Note:** This class shouldn't be instantiated directly. Instead, access the singleton using :ref:`EditorInterface.get_editor_settings<class_EditorInterface_method_get_editor_settings>`.
+**Nota:** Esta clase no debe ser instanciada directamente. En su lugar, accede al singleton usando :ref:`EditorInterface.get_editor_settings<class_EditorInterface_method_get_editor_settings>`.
 
 Methods
 -------

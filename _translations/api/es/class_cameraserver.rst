@@ -11,16 +11,16 @@ CameraServer
 
 **Inherits:** :ref:`Object<class_Object>`
 
-Server keeping track of different cameras accessible in Rebel Engine.
+El servidor mantiene un seguimiento de las diferentes cámaras accesibles en Rebel Engine.
 
 Description
 -----------
 
-The ``CameraServer`` keeps track of different cameras accessible in Rebel Engine. These are external cameras such as webcams or the cameras on your phone.
+El ``CameraServer`` lleva un registro de las diferentes cámaras accesibles en Rebel Engine. Estas son cámaras externas como las webcams o las cámaras de su teléfono.
 
-It is notably used to provide AR modules with a video feed from the camera.
+Se utiliza principalmente para proporcionar a los módulos de AR una alimentación de vídeo de la cámara.
 
-**Note:** This class is currently only implemented on macOS and iOS. On other platforms, no :ref:`CameraFeed<class_CameraFeed>`\ s will be available.
+**Nota:** Esta clase sólo se implementa actualmente en macOS e iOS. En otras plataformas, no habrá :ref:`CameraFeed<class_CameraFeed>`\ s disponibles.
 
 Methods
 -------
@@ -44,7 +44,7 @@ Signals
 
 - **camera_feed_added** **(** :ref:`int<class_int>` id **)**
 
-Emitted when a :ref:`CameraFeed<class_CameraFeed>` is added (e.g. a webcam is plugged in).
+Emitido cuando se agrega una :ref:`CameraFeed<class_CameraFeed>` (es decir, se conecta una cámara web).
 
 ----
 
@@ -52,7 +52,7 @@ Emitted when a :ref:`CameraFeed<class_CameraFeed>` is added (e.g. a webcam is pl
 
 - **camera_feed_removed** **(** :ref:`int<class_int>` id **)**
 
-Emitted when a :ref:`CameraFeed<class_CameraFeed>` is removed (e.g. a webcam is unplugged).
+Emitido cuando se retira una :ref:`CameraFeed<class_CameraFeed>` (es decir, se desenchufa una cámara web).
 
 Enumerations
 ------------

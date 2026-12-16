@@ -202,7 +202,7 @@ Considera usar el método :ref:`get_rotation_quat<class_Basis_method_get_rotatio
 
 - :ref:`int<class_int>` **get_orthogonal_index** **(** **)**
 
-This function considers a discretization of rotations into 24 points on unit sphere, lying along the vectors (x,y,z) with each component being either -1, 0, or 1, and returns the index of the point best representing the orientation of the object. It is mainly used by the :ref:`GridMap<class_GridMap>` editor. For further details, refer to the Rebel Engine source code.
+Esta función considera una discretización de las rotaciones en 24 puntos de la unidad de la esfera, situados a lo largo de los vectores (x,y,z), siendo cada componente -1, 0, o 1, y devuelve el índice del punto que mejor representa la orientación del objeto. Es utilizado principalmente por el editor :ref:`GridMap<class_GridMap>`. Para más detalles, consulte el código fuente de Rebel Engine.
 
 ----
 

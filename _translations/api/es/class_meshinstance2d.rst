@@ -70,9 +70,9 @@ La :ref:`Mesh<class_Mesh>` que será dibujada por la ``MeshInstance2D``.
 | *Getter* | get_normal_map()      |
 +----------+-----------------------+
 
-The normal map that will be used if using the default :ref:`CanvasItemMaterial<class_CanvasItemMaterial>`.
+El mapa normal que se utilizará si se utiliza el :ref:`CanvasItemMaterial<class_CanvasItemMaterial>` predeterminado.
 
-**Note:** Rebel Engine expects the normal map to use X+, Y+, and Z+ coordinates. See `this page <http://wiki.polycount.com/wiki/Normal_Map_Technical_Details#Common_Swizzle_Coordinates>`__ for a comparison of normal map coordinates expected by popular engines.
+**Nota:** Rebel Engine espera que el mapa normal use las coordenadas X+, Y-, y Z+. Consulte `esta página <http://wiki.polycount.com/wiki/Normal_Map_Technical_Details#Common_Swizzle_Coordinates>`__ para una comparación de las coordenadas del mapa normal esperadas por los motores populares.
 
 ----
 

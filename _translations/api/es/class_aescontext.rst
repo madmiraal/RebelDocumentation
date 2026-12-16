@@ -16,7 +16,7 @@ Interfaz para las características de encriptación AES de bajo nivel.
 Description
 -----------
 
-Esta clase proporciona acceso a la encriptación/desencriptación AES de los datos en bruto. Tanto el modo AES-ECB como el AES-CBC están soportados.
+Esta clase proporciona acceso al cifrado/descifrado AES de los datos en bruto. Tanto el modo AES-ECB como el AES-CBC están admitidos.
 
 ::
 
@@ -25,13 +25,13 @@ Esta clase proporciona acceso a la encriptación/desencriptación AES de los dat
     var aes = AESContext.new()
     
     func _ready():
-        var clave = "Mi clave secreta!!!" # La clave debe ser de 16 o 32 bytes. (1 byte = 1 char) normalmdlkd
-        var datos = "Mi clave secreta" # El tamaño de datos debe ser multiplo de 16, ponga algún relleno para completar de ser necesario.
-        # Encriptar  ECB
+        var clave = "¡¡¡Mi clave secreta!!!" # La clave debe ser de 16 o 32 bytes. (1 byte = 1 char) normalmdlkd
+        var datos = "Mi clave secreta" # El tamaño de datos debe ser múltiplo de 16, ponga algún relleno para completar de ser necesario.
+        # Cifrar  ECB
         aes.start(AESContext.MODE_ECB_ENCRYPT, clave.to_utf8())
-        var encriptado = aes.update(datos.to_utf8())
+        var cifrado = aes.update(datos.to_utf8())
         aes.finish()
-        # Desencriptar ECB
+        # Descifrar ECB
         aes.start(AESContext.MODE_ECB_DECRYPT, clave.to_utf8())
         var desencriptado = aes.update(encriptado)
         aes.finish()
@@ -39,11 +39,11 @@ Esta clase proporciona acceso a la encriptación/desencriptación AES de los dat
         assert(desencriptado == datos.to_utf8())
     
         var iv = "Mi secreto iv!!!" # IV debe ser de tamaño 16 bytes.
-        # Encriptar CBC
+        # Cifrar CBC
         aes.start(AESContext.MODE_CBC_ENCRYPT, clave.to_utf8(), iv.to_utf8())
         encriptado = aes.update(datos.to_utf8())
         aes.finish()
-        # Desencriptar CBC
+        # Descifrar CBC
         aes.start(AESContext.MODE_CBC_DECRYPT, clave.to_utf8(), iv.to_utf8())
         desencriptado = aes.update(encriptado)
         aes.finish()
@@ -80,13 +80,13 @@ Enumerations
 
 enum **Mode**:
 
-- **MODE_ECB_ENCRYPT** = **0** --- Modo encripción AES electronic codebook(ECB).
+- **MODE_ECB_ENCRYPT** = **0** --- Modo cifrado AES electrónico de libro de códigos (AEC).
 
-- **MODE_ECB_DECRYPT** = **1** --- Modo desencripción AES electronic codebook(ECB).
+- **MODE_ECB_DECRYPT** = **1** --- Modo descifrado AES electrónico de libro de código (AEC).
 
-- **MODE_CBC_ENCRYPT** = **2** --- Modo encripción AES cipher blocker chaining (CBC).
+- **MODE_CBC_ENCRYPT** = **2** --- Modo cifrado bloqueador AES de encadenado (CBC).
 
-- **MODE_CBC_DECRYPT** = **3** --- Modo desencripción AES cipher blocker chaining (CBC).
+- **MODE_CBC_DECRYPT** = **3** --- Modo descifrado bloqueador AES de encadenado (CBC).
 
 - **MODE_MAX** = **4** --- Valor máximo para el modo enum.
 
@@ -105,9 +105,9 @@ Cerrar este contexto AES para que pueda ser iniciado de nuevo. Ver :ref:`start<c
 
 - :ref:`PoolByteArray<class_PoolByteArray>` **get_iv_state** **(** **)**
 
-Get the current IV state for this context (IV gets updated when calling :ref:`update<class_AESContext_method_update>`). You normally don't need this function.
+Obtener el estado IV actual para este contexto (IV se actualiza cuando se llama a :ref:`update<class_AESContext_method_update>`). Normalmente no necesitas este función.
 
-**Note:** This function only makes sense when the context is started with :ref:`MODE_CBC_ENCRYPT<class_AESContext_constant_MODE_CBC_ENCRYPT>` or :ref:`MODE_CBC_DECRYPT<class_AESContext_constant_MODE_CBC_DECRYPT>`.
+**Nota:** Esta función sólo tiene sentido cuando el contexto se inicia con :ref:`MODE_CBC_ENCRYPT<class_AESContext_constant_MODE_CBC_ENCRYPT>` o :ref:`MODE_CBC_DECRYPT<class_AESContext_constant_MODE_CBC_DECRYPT>`.
 
 ----
 
@@ -123,9 +123,9 @@ Inicia el contexto AES en el ``mode``. Siempre debe proporcionarse un ``key`` de
 
 - :ref:`PoolByteArray<class_PoolByteArray>` **update** **(** :ref:`PoolByteArray<class_PoolByteArray>` src **)**
 
-Run the desired operation for this AES context. Will return a :ref:`PoolByteArray<class_PoolByteArray>` containing the result of encrypting (or decrypting) the given ``src``. See :ref:`start<class_AESContext_method_start>` for mode of operation.
+Ejecute la operación deseada para este contexto de AES. Devolverá un :ref:`PoolByteArray<class_PoolByteArray>` que contiene el resultado de cifrar (o descifrar) el ``src`` dado. Consulte :ref:`start<class_AESContext_method_start>` para conocer el modo de operación.
 
-**Note:** The size of ``src`` must be a multiple of 16. Apply some padding if needed.
+**Nota:** El tamaño de ``src`` debe ser un múltiplo de 16. Aplique algo de relleno si fuera necesario.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`

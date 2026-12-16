@@ -61,9 +61,9 @@ Property Descriptions
 | *Getter*  | get_layer_mask()      |
 +-----------+-----------------------+
 
-La capa(s) de representación sobre la que se dibuja este ``VisualInstance``.
+The render layers this ``VisualInstance`` is drawn on.
 
-Este objeto sólo será visible para :ref:`Camera<class_Camera>` cuya máscara de selección incluya el objeto renderizado que este ``VisualInstance`` tiene configurado.
+This object will only be visible for :ref:`Camera<class_Camera>`\ s whose cull mask includes the render object this ``VisualInstance`` is set to.
 
 Method Descriptions
 -------------------

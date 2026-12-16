@@ -1048,7 +1048,7 @@ If you wish to access a shell built-in or perform a composite command, a platfor
 
 - :ref:`int<class_int>` **find_scancode_from_string** **(** :ref:`String<class_String>` string **)** |const|
 
-Returns the scancode of the given string (e.g. "Escape").
+Devuelve el código clave de la cadena string dada (es decir, "Escape").
 
 ----
 
@@ -1360,9 +1360,9 @@ Returns the window size including decorations like window borders.
 
 - :ref:`String<class_String>` **get_scancode_string** **(** :ref:`int<class_int>` code **)** |const|
 
-Returns the given scancode as a string (e.g. Return values: ``"Escape"``, ``"Shift+Escape"``).
+Devuelve el código clave dado como una cadena string (es decir, valores de retorno: ``"Escape"``, ``"Shift+Escape"``).
 
-See also :ref:`InputEventKey.scancode<class_InputEventKey_property_scancode>` and :ref:`InputEventKey.get_scancode_with_modifiers<class_InputEventKey_method_get_scancode_with_modifiers>`.
+Consulte también :ref:`InputEventKey.scancode<class_InputEventKey_property_scancode>` y :ref:`InputEventKey.get_scancode_with_modifiers<class_InputEventKey_method_get_scancode_with_modifiers>`.
 
 ----
 
@@ -1837,7 +1837,7 @@ Establece una disposición de teclado activa.
 
 - :ref:`Error<enum_@GlobalScope_Error>` **kill** **(** :ref:`int<class_int>` pid **)**
 
-Matar (terminar) el proceso identificado por el ID de proceso dado (``pid``), por ejemplo el devuelto por :ref:`execute<class_OS_method_execute>` en modo no bloqueante.
+Matar (terminar) el proceso identificado por el ID de proceso dado (``pid``), es decir, el devuelto por :ref:`execute<class_OS_method_execute>` en modo no bloqueante.
 
 **Nota:** Este método también puede utilizarse para matar procesos que no fueron generados por el juego.
 

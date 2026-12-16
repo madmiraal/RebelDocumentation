@@ -16,19 +16,21 @@ Contiene datos usados para animar todo en el motor.
 Description
 -----------
 
-An Animation resource contains data used to animate everything in the engine. Animations are divided into tracks, and each track must be linked to a node. The state of that node can be changed through time, by adding timed keys (events) to the track.
+Un recurso de animación contiene datos que se usan para animar todo en el motor. Las animaciones se dividen en pistas, y cada pista debe estar vinculada a un nodo. El estado de ese nodo se puede cambiar a través del tiempo, añadiendo claves de tiempo (eventos) a la pista.
+
+# Esto crea una animación que hace que el nodo "Enemigo" se mueva a la derecha 
+
+# 100 pixeles en 0.5 segundos.
 
 ::
 
-    # This creates an animation that makes the node "Enemy" move to the right by
-    # 100 pixels in 0.5 seconds.
     var animation = Animation.new()
     var track_index = animation.add_track(Animation.TYPE_VALUE)
     animation.track_set_path(track_index, "Enemy:position:x")
     animation.track_insert_key(track_index, 0.0, 0)
     animation.track_insert_key(track_index, 0.5, 100)
 
-Animations are just data containers, and must be added to nodes such as an :ref:`AnimationPlayer<class_AnimationPlayer>` or :ref:`AnimationTreePlayer<class_AnimationTreePlayer>` to be played back. Animation tracks have different types, each with its own set of dedicated methods. Check :ref:`TrackType<enum_Animation_TrackType>` to see available types.
+Las animaciones son sólo contenedores de datos, y deben ser añadidas a nodos como un :ref:`AnimationPlayer<class_AnimationPlayer>` o :ref:`AnimationTreePlayer<class_AnimationTreePlayer>` para ser reproducidas. Las pistas de animación tienen diferentes tipos, cada una con su propio conjunto de métodos dedicados. Consulta :ref:`TrackType<enum_Animation_TrackType>` para ver los tipos disponibles.
 
 Tutorials
 ---------
@@ -176,7 +178,7 @@ Signals
 
 - **tracks_changed** **(** **)**
 
-Emitido cuando hay un cambio en la lista de pistas, por ejemplo, las pistas se añaden, se mueven o han cambiado de camino.
+Emitido cuando hay un cambio en la lista de pistas, es decir, las pistas se añaden, se mueven o han cambiado de camino.
 
 Enumerations
 ------------
@@ -201,9 +203,9 @@ enum **TrackType**:
 
 - **TYPE_TRANSFORM** = **1** --- Las pistas de transformación se usan para cambiar las transformaciones locales de los nodos o los huesos del esqueleto. Las transiciones se interpolan.
 
-- **TYPE_METHOD** = **2** --- El método rastrea las funciones de llamada con argumentos dados por clave.
+- **TYPE_METHOD** = **2** --- Las pistas del método llama a funciones con argumentos dados por clave.
 
-- **TYPE_BEZIER** = **3** --- Las pistas de Bezier se usan para interpolar un valor usando curvas personalizadas. También se pueden utilizar para animar sub-propiedades de vectores y colores (por ejemplo, el valor alfa de un :ref:`Color<class_Color>`).
+- **TYPE_BEZIER** = **3** --- Las pistas de Bezier se usan para interpolar un valor usando curvas personalizadas. También se pueden utilizar para animar sub-propiedades de vectores y colores (es decir, el valor alfa de un :ref:`Color<class_Color>`).
 
 - **TYPE_AUDIO** = **4** --- Las pistas de audio se utilizan para reproducir un stream de audio con cualquier tipo de :ref:`AudioStreamPlayer<class_AudioStreamPlayer>`. El stream puede ser recortado y previsualizado en la animación.
 
@@ -266,7 +268,7 @@ Property Descriptions
 
 La duración total de la animación (en segundos).
 
-**Nota:** La longitud no está delimitada por la última clave, ya que ésta puede estar antes o después del final para asegurar una correcta interpolación y bucle.
+**Nota:** La longitud no está delimitada por la última clave, ya que ésta puede estar antes o después del final para asegurar una interpolación y bucle correctos.
 
 ----
 
@@ -282,7 +284,7 @@ La duración total de la animación (en segundos).
 | *Getter*  | has_loop()      |
 +-----------+-----------------+
 
-A flag indicating that the animation must loop. This is used for correct interpolation of animation cycles, and for hinting the player that it must restart the animation.
+Un indicador que indica que la animación debe hacer un bucle. Esto se utiliza para la interpolación correcta de los ciclos de animación, y para indicar al jugador que debe reiniciar la animación.
 
 ----
 
@@ -307,7 +309,7 @@ Method Descriptions
 
 - :ref:`int<class_int>` **add_track** **(** :ref:`TrackType<enum_Animation_TrackType>` type, :ref:`int<class_int>` at_position=-1 **)**
 
-Añade una pista a la animación.
+Añade una pista a la Animación.
 
 ----
 
@@ -315,7 +317,7 @@ Añade una pista a la animación.
 
 - :ref:`String<class_String>` **animation_track_get_key_animation** **(** :ref:`int<class_int>` track_idx, :ref:`int<class_int>` key_idx **)** |const|
 
-Devuelve el nombre de la animación en la clave identificada por ``key_idx``. El ``track_idx`` debe ser el índice de una pista de animación.
+Devuelve el nombre de la animación en la clave identificada por ``key_idx``. El ``track_idx`` debe ser el índice de una Pista de Animación.
 
 ----
 
@@ -393,7 +395,7 @@ Establece el desplazamiento inicial de la clave identificada por ``key_idx`` com
 
 - void **audio_track_set_key_stream** **(** :ref:`int<class_int>` track_idx, :ref:`int<class_int>` key_idx, :ref:`Resource<class_Resource>` stream **)**
 
-Sets the stream of the key identified by ``key_idx`` to value ``stream``. The ``track_idx`` must be the index of an Audio Track.
+Establece el flujo de la clave identificada por ``key_idx`` como valor ``offset``. El ``track_idx`` debe ser el índice de una Pista de Audio.
 
 ----
 
@@ -425,9 +427,9 @@ Devuelve el valor de la clave identificada por ``key_idx``. El ``track_idx`` deb
 
 - :ref:`int<class_int>` **bezier_track_insert_key** **(** :ref:`int<class_int>` track_idx, :ref:`float<class_float>` time, :ref:`float<class_float>` value, :ref:`Vector2<class_Vector2>` in_handle=Vector2( 0, 0 ), :ref:`Vector2<class_Vector2>` out_handle=Vector2( 0, 0 ) **)**
 
-Inserta una CLAVE en una pista de Bezier en el ``time`` dado en segundos. El ``track_idx`` debe ser el índice de una pista de Besier.
+Inserta una clave Pista Bezier en el ``time`` dado en segundos. El ``track_idx`` debe ser el índice de una Pista Besier.
 
-``in_handle`` es el peso del lado izquierdo del punto de la curva de Bezier añadido, ``out_handle`` es el del lado derecho, mientras que ``value`` es el valor actual en este punto.
+``in_handle`` es la ponderación del lado izquierdo del punto de la curva de Bezier añadido, ``out_handle`` es el del lado derecho, mientras que ``value`` es el valor actual en este punto.
 
 ----
 
@@ -435,7 +437,7 @@ Inserta una CLAVE en una pista de Bezier en el ``time`` dado en segundos. El ``t
 
 - :ref:`float<class_float>` **bezier_track_interpolate** **(** :ref:`int<class_int>` track_idx, :ref:`float<class_float>` time **)** |const|
 
-Devuelve el valor interpolado en el ``time`` dado (en segundos). El ``track_idx`` debe ser el índice de una pista de Bezier.
+Devuelve el valor interpolado en el ``time`` dado (en segundos). El ``track_idx`` debe ser el índice de una Pista Bezier.
 
 ----
 
@@ -443,7 +445,7 @@ Devuelve el valor interpolado en el ``time`` dado (en segundos). El ``track_idx`
 
 - void **bezier_track_set_key_in_handle** **(** :ref:`int<class_int>` track_idx, :ref:`int<class_int>` key_idx, :ref:`Vector2<class_Vector2>` in_handle **)**
 
-Establece el in handle de la clave identificada por ``key_idx`` como el valor de ``in_handle``. El ``track_idx`` debe ser el índice de una pista de Bezier.
+Establece el in handle de la clave identificada por ``key_idx`` como el valor de ``in_handle``. El ``track_idx`` debe ser el índice de una Pista de Bezier.
 
 ----
 
@@ -451,7 +453,7 @@ Establece el in handle de la clave identificada por ``key_idx`` como el valor de
 
 - void **bezier_track_set_key_out_handle** **(** :ref:`int<class_int>` track_idx, :ref:`int<class_int>` key_idx, :ref:`Vector2<class_Vector2>` out_handle **)**
 
-Establece el out handle de la llave identificada por ``key_idx`` como el valor de ``out_handle``. El ``track_idx`` debe ser el índice de una pista de Bezier.
+Establece el out handle de la llave identificada por ``key_idx`` como el valor de ``out_handle``. El ``track_idx`` debe ser el índice de una Pista de Bezier.
 
 ----
 
@@ -459,7 +461,7 @@ Establece el out handle de la llave identificada por ``key_idx`` como el valor d
 
 - void **bezier_track_set_key_value** **(** :ref:`int<class_int>` track_idx, :ref:`int<class_int>` key_idx, :ref:`float<class_float>` value **)**
 
-Establece el valor de la clave identificada por ``key_idx`` al valor dado. El ``track_idx`` debe ser el índice de una pista de Bezier.
+Establece el valor de la clave identificada por ``key_idx`` al valor dado. El ``track_idx`` debe ser el índice de una Pista de Bezier.
 
 ----
 
@@ -723,9 +725,9 @@ Establece el valor de una clave existente.
 
 - void **track_set_path** **(** :ref:`int<class_int>` track_idx, :ref:`NodePath<class_NodePath>` path **)**
 
-Sets the path of a track. Paths must be valid scene-tree paths to a node and must be specified starting from the parent node of the node that will reproduce the animation. Tracks that control properties or bones must append their name after the path, separated by ``":"``.
+Establece la ruta de una pista. Las rutas deben ser rutas válidas de árbol de escena a un nodo, y deben especificarse empezando por el nodo antecesor del nodo que reproducirá la animación. Las pistas que controlan propiedades o huesos deben adjuntar su nombre tras la ruta, separadas por ``":"``.
 
-For example, ``"character/skeleton:ankle"`` or ``"character/mesh:transform/local"``.
+Por ejemplo, ``"character/skeleton:ankle"`` o ``"character/mesh:transform/local"``.
 
 ----
 
@@ -773,7 +775,7 @@ Devuelve el modo de actualización de una pista de valores.
 
 - :ref:`Variant<class_Variant>` **value_track_interpolate** **(** :ref:`int<class_int>` track_idx, :ref:`float<class_float>` time_sec **)** |const|
 
-Returns the interpolated value at the given time (in seconds). The ``track_idx`` must be the index of a value track.
+Devuelve el valor interpolado en el tiempo dado (en segundos). El ``track_idx`` debe ser el índice de una pista de valor.
 
 ----
 
@@ -781,7 +783,7 @@ Returns the interpolated value at the given time (in seconds). The ``track_idx``
 
 - void **value_track_set_update_mode** **(** :ref:`int<class_int>` track_idx, :ref:`UpdateMode<enum_Animation_UpdateMode>` mode **)**
 
-Establece el modo de actualización (ver :ref:`UpdateMode<enum_Animation_UpdateMode>`) de una pista de valores.
+Establece el modo de actualización (consulte :ref:`UpdateMode<enum_Animation_UpdateMode>`) de una pista de valor.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`

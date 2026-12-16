@@ -165,7 +165,7 @@ Devuelve la posición del punto en el índice ``point``.
 
 - void **remove_blend_point** **(** :ref:`int<class_int>` point **)**
 
-Elimina el punto en el índice ``point`` del eje de la mezcla.
+Retira el punto en el índice ``point`` del eje de la mezcla.
 
 ----
 

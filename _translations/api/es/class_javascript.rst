@@ -63,13 +63,13 @@ Creates a new JavaScript object using the ``new`` constructor. The ``object`` mu
 
 - void **download_buffer** **(** :ref:`PoolByteArray<class_PoolByteArray>` buffer, :ref:`String<class_String>` name, :ref:`String<class_String>` mime="application/octet-stream" **)**
 
-Prompts the user to download a file containing the specified ``buffer``. The file will have the given ``name`` and ``mime`` type.
+Solicita al usuario que descargue un archivo que contiene el ``buffer`` especificado. El archivo tendrá el ``name`` y el tipo ``mime`` indicados.
 
-**Note:** The browser may override the `MIME type <https://en.wikipedia.org/wiki/Media_type>`__ provided based on the file ``name``'s extension.
+**Nota:** El navegador puede anular el `tipo MIME <https://en.wikipedia.org/wiki/Media_type>`__ proporcionado según la extensión del nombre del archivo.
 
-**Note:** Browsers might block the download if :ref:`download_buffer<class_JavaScript_method_download_buffer>` is not being called from a user interaction (e.g. button click).
+**Nota:** Los navegadores pueden bloquear la descarga si el :ref:`download_buffer<class_JavaScript_method_download_buffer>` no se llama desde una interacción del usuario (es decir, al hacer clic en un botón).
 
-**Note:** Browsers might ask the user for permission or block the download if multiple download requests are made in a quick succession.
+**Nota:** Los navegadores pueden solicitar permiso al usuario o bloquear la descarga si se realizan varias solicitudes de descarga en rápida sucesión.
 
 ----
 

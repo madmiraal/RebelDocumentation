@@ -78,11 +78,11 @@ Property Descriptions
 | *Getter*  | get_advance_condition()      |
 +-----------+------------------------------+
 
-Turn on auto advance when this condition is set. The provided name will become a boolean parameter on the :ref:`AnimationTree<class_AnimationTree>` that can be controlled from code (see :ref:`tutorials/animation/animation_tree:controlling from code`). For example, if :ref:`AnimationTree.tree_root<class_AnimationTree_property_tree_root>` is an :ref:`AnimationNodeStateMachine<class_AnimationNodeStateMachine>` and :ref:`advance_condition<class_AnimationNodeStateMachineTransition_property_advance_condition>` is set to ``"idle"``:
+Enciende el auto avance cuando la condicion esta configurada. El nombre dado sera convertido en un parametro booleano en el :ref:`AnimationTree<class_AnimationTree>` que puede ser controlado desde codigo (consulte :ref:`tutorials/animation/animation_tree:controlling from code`). Por ejemplo, is :ref:`AnimationTree.tree_root<class_AnimationTree_property_tree_root>` es un :ref:`AnimationNodeStateMachine<class_AnimationNodeStateMachine>` y :ref:`advance_condition<class_AnimationNodeStateMachineTransition_property_advance_condition>` es colocado a ``"idle"``.
 
 ::
 
-    $animation_tree["parameters/conditions/idle"] = is_on_floor and (linear_velocity.x == 0)
+    $animation_tree["parameters/conditions/idle"] = is_on_floor and (linear_velocity.x == 0).
 
 ----
 

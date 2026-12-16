@@ -114,9 +114,9 @@ Signals
 
 - **animation_changed** **(** :ref:`String<class_String>` old_name, :ref:`String<class_String>` new_name **)**
 
-Emitted when a queued animation plays after the previous animation was finished. See :ref:`queue<class_AnimationPlayer_method_queue>`.
+Se emite cuando se reproduce una animación en cola tras que la animación anterior haya finalizado. Consulte :ref:`queue<class_AnimationPlayer_method_queue>`.
 
-**Note:** The signal is not emitted when the animation is changed via :ref:`play<class_AnimationPlayer_method_play>` or from :ref:`AnimationTree<class_AnimationTree>`.
+**Nota:** La señal no se emite cuando se cambia la animación mediante :ref:`play<class_AnimationPlayer_method_play>` o desde :ref:`AnimationTree<class_AnimationTree>`.
 
 ----
 
@@ -220,9 +220,9 @@ El nombre de la animación que se reproducirá cuando se cargue la escena.
 | *Getter*  | get_current_animation()      |
 +-----------+------------------------------+
 
-The name of the currently playing animation. If no animation is playing, the property's value is an empty string. Changing this value does not restart the animation. See :ref:`play<class_AnimationPlayer_method_play>` for more information on playing animations.
+Nombre de la animación que se está reproduciendo. Si no se está reproduciendo ninguna animación, el valor de la propiedad es una cadena vacía. Cambiar este valor no reinicia la animación. Consulte :ref:`play<class_AnimationPlayer_method_play>` para obtener más información sobre la reproducción de animaciones.
 
-**Note:** While this property appears in the inspector, it's not meant to be edited, and it's not saved in the scene. This property is mainly used to get the currently playing animation, and internally for animation playback tracks. For more information, see :ref:`Animation<class_Animation>`.
+**Nota:** Aunque esta propiedad aparece en el inspector, no se debe editar ni se guarda en la escena. Esta propiedad se utiliza principalmente para obtener la animación que se está reproduciendo y, internamente, para las pistas de reproducción de animación. Para obtener más información, consulte :ref:`Animation<class_Animation>`.
 
 ----
 
@@ -340,9 +340,9 @@ La relación de escala de velocidad. Por ejemplo, si este valor es 1, entonces l
 | *Getter*  | is_reset_on_save_enabled()       |
 +-----------+----------------------------------+
 
-This is used by the editor. If set to ``true``, the scene will be saved with the effects of the reset animation applied (as if it had been seeked to time 0), then reverted after saving.
+Esto lo utiliza el editor. Si se establece en ``true``, la escena se guardará con los efectos de la animación de reinicio aplicados (como si se hubiera movido al tiempo 0), y luego se revertirá después de guardar.
 
-In other words, the saved scene file will contain the "default pose", as defined by the reset animation, if any, with the editor keeping the values that the nodes had before saving.
+En otras palabras, el archivo de escena guardado contendrá la "pose predeterminada", definida por la animación de reinicio, si la hubiera, y el editor conservará los valores que tenían los nodos antes de guardar.
 
 ----
 
@@ -358,7 +358,7 @@ In other words, the saved scene file will contain the "default pose", as defined
 | *Getter*  | get_root()         |
 +-----------+--------------------+
 
-El nodo desde el cual viajarán las referencias de la ruta de nodos.
+El nodo desde el cual viajarán las referencias de la ruta del nodo.
 
 Method Descriptions
 -------------------
@@ -407,7 +407,7 @@ Lanza la animacion ``anim_to`` cuando la animacion ``anim_from`` se completa.
 
 - void **clear_queue** **(** **)**
 
-Limpia todas las colas, animaciones no reproducidas.
+Vacía todas las colas, animaciones no reproducidas.
 
 ----
 

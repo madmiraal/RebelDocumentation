@@ -14,11 +14,11 @@ Caja bordeada alineada con el eje.
 Description
 -----------
 
-``AABB`` consists of a position, a size, and several utility functions. It is typically used for fast overlap tests.
+``AABB`` consta de una posición, un tamaño y varias funciones de utilidad. Se utiliza típicamente para pruebas de superposición rápida.
 
-It uses floating-point coordinates. The 2D counterpart to ``AABB`` is :ref:`Rect2<class_Rect2>`.
+Utiliza coordenadas reales. La contraparte 2D de ``AABB`` es :ref:`Rect2<class_Rect2>`.
 
-**Note:** Unlike :ref:`Rect2<class_Rect2>`, ``AABB`` does not have a variant that uses integer coordinates.
+**Nota:** A diferencia de :ref:`Rect2<class_Rect2>`, ``AABB`` no tiene una variante que utiliza coordenadas de entero.
 
 Tutorials
 ---------
@@ -126,9 +126,9 @@ Esquina de inicio. Normalmente tiene valores inferiores a :ref:`end<class_AABB_p
 | *Default* | ``Vector3( 0, 0, 0 )`` |
 +-----------+------------------------+
 
-Size from :ref:`position<class_AABB_property_position>` to :ref:`end<class_AABB_property_end>`. Typically, all components are positive.
+Tamaño desde :ref:`position<class_AABB_property_position>` hasta :ref:`end<class_AABB_property_end>`. Típicamente, todos los componentes son positivos.
 
-If the size is negative, you can use :ref:`abs<class_AABB_method_abs>` to fix it.
+Si el tamaño es negativo, puedes usar :ref:`abs<class_AABB_method_abs>` para repararlo.
 
 Method Descriptions
 -------------------
@@ -161,15 +161,15 @@ Devuelve ``true`` si este ``AABB`` contiene completamente a otro.
 
 - :ref:`AABB<class_AABB>` **expand** **(** :ref:`Vector3<class_Vector3>` to_point **)**
 
-Returns a copy of this ``AABB`` expanded to include a given point.
+Devuelve una copia de este ``AABB`` ampliada para incluir un punto determinado.
 
-**Example:**
+**Ejemplo:**
 
 ::
 
-    # position (-3, 2, 0), size (1, 1, 1)
+    # posición (-3, 2, 0), tamaño (1, 1, 1)
     var box = AABB(Vector3(-3, 2, 0), Vector3(1, 1, 1))
-    # position (-3, -1, 0), size (3, 4, 2), so we fit both the original AABB and Vector3(0, -1, 2)
+    # posición (-3, -1, 0), size (3, 4, 2), por tanto cabemos ambos el original AABB y Vector3(0, -1, 2)
     var box2 = box.expand(Vector3(0, -1, 2))
 
 ----

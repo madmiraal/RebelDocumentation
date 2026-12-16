@@ -139,7 +139,7 @@ Compruebe si ha cambiado la fuente de algún recurso importado.
 
 - void **update_file** **(** :ref:`String<class_String>` path **)**
 
-Update a file information. Call this if an external program (not Rebel Engine) modified the file.
+Actualizar la información de un archivo. Llámalo si un programa externo (no Rebel Engine) modificó el archivo.
 
 ----
 

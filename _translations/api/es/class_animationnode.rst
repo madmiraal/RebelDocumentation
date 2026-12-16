@@ -82,7 +82,7 @@ Signals
 
 - **removed_from_graph** **(** **)**
 
-Emitted when the node was removed from the graph.
+Emitido cuando el nodo fue retirado desde el gráfico.
 
 ----
 
@@ -128,7 +128,7 @@ Property Descriptions
 | *Getter* | is_filter_enabled()       |
 +----------+---------------------------+
 
-Si ``true``, el filtrado está activado.
+Si ``true``, el filtrado está habilitado.
 
 Method Descriptions
 -------------------
@@ -145,7 +145,7 @@ Añade una entrada al nodo. Esto sólo es útil para los nodos creados para su u
 
 - void **blend_animation** **(** :ref:`String<class_String>` animation, :ref:`float<class_float>` time, :ref:`float<class_float>` delta, :ref:`bool<class_bool>` seeked, :ref:`float<class_float>` blend **)**
 
-Mezclar una animación por cantidad de ``blend`` (el nombre debe ser válido en el :ref:`AnimationPlayer<class_AnimationPlayer>` vinculado). Se puede pasar un ``time`` y un ``delta``, así como el ``seek``.
+Mezclar una animación por cantidad de ``blend`` (el nombre debe ser válido en el :ref:`AnimationPlayer<class_AnimationPlayer>` vinculado). Se puede pasar un ``time`` y un ``delta``, así como si sucediese ``seek``.
 
 ----
 
@@ -241,7 +241,7 @@ Devuelve ``true`` si quieres que el editor del árbol de mezcla muestre la edici
 
 - :ref:`bool<class_bool>` **is_path_filtered** **(** :ref:`NodePath<class_NodePath>` path **)** |const|
 
-Returns whether the given path is filtered.
+Devuelve si la ruta dada está filtrada.
 
 ----
 
@@ -261,7 +261,7 @@ Esta función debería devolver el tiempo que queda para que termine la animaci�
 
 - void **remove_input** **(** :ref:`int<class_int>` index **)**
 
-Elimina una entrada, llama a esto sólo cuando está inactivo.
+Retira una entrada, llama a esto sólo cuando está inactivo.
 
 ----
 
@@ -277,7 +277,7 @@ Añade o elimina una ruta para el filtro.
 
 - void **set_parameter** **(** :ref:`String<class_String>` name, :ref:`Variant<class_Variant>` value **)**
 
-Sets a custom parameter. These are used as local memory, because resources can be reused across the tree or scenes.
+Establece un parámetro adaptado. Estos se usan como memoria local, porque los recursos pueden ser reutilizados a través del árbol o escenas.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`

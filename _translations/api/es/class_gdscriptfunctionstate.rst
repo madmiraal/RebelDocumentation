@@ -51,11 +51,11 @@ Si ``extended_check`` está activado, también comprueba si el script y el objet
 
 - :ref:`Variant<class_Variant>` **resume** **(** :ref:`Variant<class_Variant>` arg=null **)**
 
-Resume execution of the yielded function call.
+Reanudar la ejecución de la llamada de la función cedida.
 
-If handed an argument, return the argument from the :ref:`@GDScript.yield<class_@GDScript_method_yield>` call in the yielded function call. You can pass e.g. an :ref:`Array<class_Array>` to hand multiple arguments.
+Si se le entrega un argumento, devuelva el argumento de la llamada ``yield`` en la llamada a la función cedida. Puedes pasar es decir un :ref:`Array<class_Array>` para entregar múltiples argumentos.
 
-This function returns what the resumed function call returns, possibly another function state if yielded again.
+Esta función devuelve lo que devuelve la llamada a la función reanudada, posiblemente otro estado de la función si se cede de nuevo.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`

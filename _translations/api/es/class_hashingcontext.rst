@@ -89,7 +89,7 @@ Cierra el contexto actual, y devuelve el hash calculado.
 
 - :ref:`Error<enum_@GlobalScope_Error>` **start** **(** :ref:`HashType<enum_HashingContext_HashType>` type **)**
 
-Inicia un nuevo cálculo de hash del ``tipo`` dado (por ejemplo, :ref:`HASH_SHA256<class_HashingContext_constant_HASH_SHA256>` para iniciar el cálculo de un SHA-256).
+Inicia un nuevo cálculo de hash del ``tipo`` dado (es decir, :ref:`HASH_SHA256<class_HashingContext_constant_HASH_SHA256>` para iniciar el cálculo de un SHA-256).
 
 ----
 

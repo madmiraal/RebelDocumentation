@@ -881,7 +881,7 @@ Adds color region (given the delimiters) and its colors.
 
 - void **add_keyword_color** **(** :ref:`String<class_String>` keyword, :ref:`Color<class_Color>` color **)**
 
-Adds a ``keyword`` and its :ref:`Color<class_Color>`.
+Agrega una ``palabra clave`` y su :ref:`Color<class_Color>`.
 
 ----
 
@@ -889,7 +889,7 @@ Adds a ``keyword`` and its :ref:`Color<class_Color>`.
 
 - :ref:`bool<class_bool>` **can_fold** **(** :ref:`int<class_int>` line **)** |const|
 
-Regresa si la línea dada es plegable, es decir, tiene líneas indentadas justo debajo de ella.
+Regresa si la línea dada es plegable, es decir, tiene líneas sangradas justo debajo de ella.
 
 ----
 
@@ -905,7 +905,7 @@ Centra la vista en la línea en la que se encuentra el cursor de edición. Esto 
 
 - void **clear_colors** **(** **)**
 
-Clears all custom syntax coloring information previously added with :ref:`add_color_region<class_TextEdit_method_add_color_region>` or :ref:`add_keyword_color<class_TextEdit_method_add_keyword_color>`.
+Purga toda la información de coloración de sintaxis personalizada añadida previamente con :ref:`add_color_region<class_TextEdit_method_add_color_region>` o :ref:`add_keyword_color<class_TextEdit_method_add_keyword_color>`.
 
 ----
 
@@ -913,7 +913,7 @@ Clears all custom syntax coloring information previously added with :ref:`add_co
 
 - void **clear_undo_history** **(** **)**
 
-Limpia el historial de deshacer.
+Purga el historial de deshacer.
 
 ----
 

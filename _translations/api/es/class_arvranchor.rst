@@ -16,11 +16,11 @@ Un punto de anclaje en el espacio AR.
 Description
 -----------
 
-The ``ARVRAnchor`` point is a spatial node that maps a real world location identified by the AR platform to a position within the game world. For example, as long as plane detection in ARKit is on, ARKit will identify and update the position of planes (tables, floors, etc) and create anchors for them.
+El punto ``ARVRAnchor`` es un nodo espacial que mapea una ubicación en el mundo real identificada por la plataforma AR a una posición dentro del mundo del juego. Por ejemplo, mientras la detección de aviones en ARKit esté activada, ARKit identificará y actualizará la posición de los aviones (mesas, pisos, etc.) y creará anclajes para ellos.
 
-This node is mapped to one of the anchors through its unique ID. When you receive a signal that a new anchor is available, you should add this node to your scene for that anchor. You can predefine nodes and set the ID; the nodes will simply remain on 0,0,0 until a plane is recognized.
+Este nodo se asigna a una de las anclas a través de su identificación única. Cuando reciba la señal de que un nuevo ancla está disponible, deberá añadir este nodo a su escena para ese ancla. Puedes predefinir los nodos y establecer el ID; los nodos simplemente permanecerán en 0,0,0 hasta que se reconozca un plano.
 
-Keep in mind that, as long as plane detection is enabled, the size, placing and orientation of an anchor will be updated as the detection logic learns more about the real world out there especially if only part of the surface is in view.
+Ten en cuenta que, mientras la detección de planos esté activada, el tamaño, la colocación y la orientación de un ancla se actualizarán a medida que la lógica de detección aprenda más sobre el mundo real de ahí fuera, especialmente si sólo se ve una parte de la superficie.
 
 Properties
 ----------

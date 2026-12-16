@@ -14,9 +14,9 @@ Constantes y variables de alcance global.
 Description
 -----------
 
-Global scope constants and variables. This is all that resides in the globals, constants regarding error codes, scancodes, property hints, etc.
+Constantes y variables de alcance global. Esto es todo lo que reside en las globales, las constantes de los códigos de error, los códigos de teclas, las sugerencias de propiedades, etc.
 
-Singletons are also documented here, since they can be accessed from anywhere.
+Los singletons también están documentados aquí, ya que se puede acceder a ellos desde cualquier lugar.
 
 Properties
 ----------
@@ -660,15 +660,15 @@ enum **KeyList**:
 
 - **KEY_TAB** = **16777218** --- Tecla Tabulador.
 
-- **KEY_BACKTAB** = **16777219** --- Shift+Tab key.
+- **KEY_BACKTAB** = **16777219** --- Tecla Mayús + Tab.
 
-- **KEY_BACKSPACE** = **16777220** --- Tecla retorno.
+- **KEY_BACKSPACE** = **16777220** --- Tecla Retroceso.
 
-- **KEY_ENTER** = **16777221** --- Devuelve la tecla (en el teclado principal).
+- **KEY_ENTER** = **16777221** --- Tecla Retorno (en el teclado principal).
 
-- **KEY_KP_ENTER** = **16777222** --- Pulsa la tecla en el teclado numerico.
+- **KEY_KP_ENTER** = **16777222** --- Pulsa la tecla en el teclado numérico.
 
-- **KEY_INSERT** = **16777223** --- Tecla Insert.
+- **KEY_INSERT** = **16777223** --- Tecla Insertar.
 
 - **KEY_DELETE** = **16777224** --- Tecla Suprimir.
 
@@ -676,9 +676,9 @@ enum **KeyList**:
 
 - **KEY_PRINT** = **16777226** --- Tecla Imprimir Pantalla.
 
-- **KEY_SYSREQ** = **16777227** --- Tecla Peticion de Sistema.
+- **KEY_SYSREQ** = **16777227** --- Tecla Petición del Sistema.
 
-- **KEY_CLEAR** = **16777228** --- Tecla Clear.
+- **KEY_CLEAR** = **16777228** --- Tecla Vaciar.
 
 - **KEY_HOME** = **16777229** --- Tecla Inicio.
 
@@ -708,7 +708,7 @@ enum **KeyList**:
 
 - **KEY_NUMLOCK** = **16777242** --- Tecla Bloque numerico.
 
-- **KEY_SCROLLLOCK** = **16777243** --- Tecla Bloqueo Scroll.
+- **KEY_SCROLLLOCK** = **16777243** --- Tecla Bloqueo Arrastre.
 
 - **KEY_F1** = **16777244** --- Tecla F1.
 
@@ -752,25 +752,25 @@ enum **KeyList**:
 
 - **KEY_KP_ADD** = **16777349** --- Tecla Suma(+) del teclado numérico.
 
-- **KEY_KP_0** = **16777350** --- Tecla 0 del teclado numérico.
+- **KEY_KP_0** = **16777350** --- Número 0 del teclado numérico.
 
-- **KEY_KP_1** = **16777351** --- Tecla 1 del teclado numérico.
+- **KEY_KP_1** = **16777351** --- Número 1 del teclado numérico.
 
-- **KEY_KP_2** = **16777352** --- Tecla 2 del teclado numérico.
+- **KEY_KP_2** = **16777352** --- Número 2 del teclado numérico.
 
-- **KEY_KP_3** = **16777353** --- Tecla 3 del teclado numérico.
+- **KEY_KP_3** = **16777353** --- Número 3 del teclado numérico.
 
-- **KEY_KP_4** = **16777354** --- Tecla 4 del teclado numérico.
+- **KEY_KP_4** = **16777354** --- Número 4 del teclado numérico.
 
-- **KEY_KP_5** = **16777355** --- Tecla 5 del teclado numérico.
+- **KEY_KP_5** = **16777355** --- Número 5 del teclado numérico.
 
-- **KEY_KP_6** = **16777356** --- Tecla 6 del teclado numérico.
+- **KEY_KP_6** = **16777356** --- Número 6 del teclado numérico.
 
-- **KEY_KP_7** = **16777357** --- Tecla 7 del teclado numérico.
+- **KEY_KP_7** = **16777357** --- Número 7 del teclado numérico.
 
-- **KEY_KP_8** = **16777358** --- Tecla 8 del teclado numérico.
+- **KEY_KP_8** = **16777358** --- Número 8 del teclado numérico.
 
-- **KEY_KP_9** = **16777359** --- Tecla 9 del teclado numérico.
+- **KEY_KP_9** = **16777359** --- Número 9 del teclado numérico.
 
 - **KEY_SUPER_L** = **16777260** --- Tecla super izquierda (Tecla Windows).
 
@@ -790,17 +790,17 @@ enum **KeyList**:
 
 - **KEY_BACK** = **16777280** --- Tecla para atrás en multimedia. No confundirlo con el botón hacia atrás en un dispositivo Android.
 
-- **KEY_FORWARD** = **16777281** --- Media forward key.
+- **KEY_FORWARD** = **16777281** --- Tecla avanzar medio.
 
-- **KEY_STOP** = **16777282** --- Tecla reproduccion parar.
+- **KEY_STOP** = **16777282** --- Tecla detener medio.
 
-- **KEY_REFRESH** = **16777283** --- Media refresh key.
+- **KEY_REFRESH** = **16777283** --- Tecla refrescar medio.
 
-- **KEY_VOLUMEDOWN** = **16777284** --- Tecla Bajar Volumen.
+- **KEY_VOLUMEDOWN** = **16777284** --- Tecla bajar volumen.
 
-- **KEY_VOLUMEMUTE** = **16777285** --- Tecla Quitar Volumen.
+- **KEY_VOLUMEMUTE** = **16777285** --- Tecla enmudecer volumen.
 
-- **KEY_VOLUMEUP** = **16777286** --- Tecla Subir Volumen.
+- **KEY_VOLUMEUP** = **16777286** --- Tecla subir volumen.
 
 - **KEY_BASSBOOST** = **16777287** --- Tecla Bass Boost.
 
@@ -814,7 +814,7 @@ enum **KeyList**:
 
 - **KEY_MEDIAPLAY** = **16777292** --- Tecla reproduccion play.
 
-- **KEY_MEDIASTOP** = **16777293** --- Tecla reproduccion parar.
+- **KEY_MEDIASTOP** = **16777293** --- Tecla detener medio.
 
 - **KEY_MEDIAPREVIOUS** = **16777294** --- Tecla cancion previa.
 
@@ -832,9 +832,9 @@ enum **KeyList**:
 
 - **KEY_OPENURL** = **16777301** --- Tecla Abrir URL/Abrir el navegador.
 
-- **KEY_LAUNCHMAIL** = **16777302** --- Tecla Abrir el Correo.
+- **KEY_LAUNCHMAIL** = **16777302** --- Tecla Abrir Correo.
 
-- **KEY_LAUNCHMEDIA** = **16777303** --- Tecla lanzar Media.
+- **KEY_LAUNCHMEDIA** = **16777303** --- Tecla Lanzar Media.
 
 - **KEY_LAUNCH0** = **16777304** --- Tecla Acceso Directo 0.
 
@@ -1174,7 +1174,7 @@ enum **KeyModifierMask**:
 
 - **KEY_MASK_META** = **134217728** --- Tecla meta máscara.
 
-- **KEY_MASK_CTRL** = **268435456** --- Tecla Control máscara.
+- **KEY_MASK_CTRL** = **268435456** --- Tecla Ctrl máscara.
 
 - **KEY_MASK_CMD** = **platform-dependent** --- Tecla de máscara de comando. En macOS, esto equivale a :ref:`KEY_MASK_META<class_@GlobalScope_constant_KEY_MASK_META>`. En otras plataformas, esto es equivalente a :ref:`KEY_MASK_CTRL<class_@GlobalScope_constant_KEY_MASK_CTRL>`. Esta máscara debe ser preferida a :ref:`KEY_MASK_META<class_@GlobalScope_constant_KEY_MASK_META>` o :ref:`KEY_MASK_CTRL<class_@GlobalScope_constant_KEY_MASK_CTRL>` para los atajos del sistema ya que maneja correctamente todas las plataformas.Tecla Mascara Comandos. En macOS, esto es equivalente a :ref:`KEY_MASK_META<class_@GlobalScope_constant_KEY_MASK_META>`. En otras plataformas, esto es equivalente a :ref:`KEY_MASK_CTRL<class_@GlobalScope_constant_KEY_MASK_CTRL>`. Esta mascara debe ser preferida a :ref:`KEY_MASK_META<class_@GlobalScope_constant_KEY_MASK_META>` o :ref:`KEY_MASK_CTRL<class_@GlobalScope_constant_KEY_MASK_CTRL>` para atajos de sistema ya que maneja todas las plataformas correctamente.
 
@@ -1418,7 +1418,7 @@ enum **ButtonList**:
 
 enum **JoystickList**:
 
-- **JOY_INVALID_OPTION** = **-1** --- Invalid button or axis.
+- **JOY_INVALID_OPTION** = **-1** --- Botón o eje inválido.
 
 - **JOY_BUTTON_0** = **0** --- Botón 0 del mando de videojuegos.
 
@@ -1450,29 +1450,29 @@ enum **JoystickList**:
 
 - **JOY_BUTTON_14** = **14** --- Botón 14 del mando de videojuegos.
 
-- **JOY_BUTTON_15** = **15** --- Boton 15 del mando de juegos.
+- **JOY_BUTTON_15** = **15** --- Botón 15 del mando de juegos.
 
-- **JOY_BUTTON_16** = **16** --- Gamepad button 16.
+- **JOY_BUTTON_16** = **16** --- Botón 16 del mando de videojuegos.
 
-- **JOY_BUTTON_17** = **17** --- Gamepad button 17.
+- **JOY_BUTTON_17** = **17** --- Botón 17 del mando de videojuegos.
 
-- **JOY_BUTTON_18** = **18** --- Gamepad button 18.
+- **JOY_BUTTON_18** = **18** --- Botón 18 del mando de videojuegos.
 
-- **JOY_BUTTON_19** = **19** --- Gamepad button 19.
+- **JOY_BUTTON_19** = **19** --- Botón 19 del mando de videojuegos.
 
-- **JOY_BUTTON_20** = **20** --- Gamepad button 20.
+- **JOY_BUTTON_20** = **20** --- Botón 20 del mando de videojuegos.
 
-- **JOY_BUTTON_21** = **21** --- Gamepad button 21.
+- **JOY_BUTTON_21** = **21** --- Botón 21 del mando de videojuegos.
 
-- **JOY_BUTTON_22** = **22** --- Gamepad button 22.
+- **JOY_BUTTON_22** = **22** --- Botón 22 del mando de videojuegos.
 
-- **JOY_BUTTON_MAX** = **128** --- The maximum number of game controller buttons supported by the engine. The actual limit may be lower on specific platforms:
+- **JOY_BUTTON_MAX** = **128** --- El número máximo de botones del mando de juego compatibles con el motor. El límite real puede ser inferior en plataformas específicas:
 
-- Android: Up to 36 buttons.
+- Android: Hasta 36 botones.
 
-- Linux: Up to 80 buttons.
+- Linux: Hasta 80 botones.
 
-- Windows and macOS: Up to 128 buttons.
+- Windows y macOS: Hasta 128 botones.
 
 - **JOY_SONY_CIRCLE** = **1** --- Botón de círculo DualShock.
 
@@ -1482,21 +1482,21 @@ enum **JoystickList**:
 
 - **JOY_SONY_TRIANGLE** = **3** --- Botón triángulo DualShock.
 
-- **JOY_XBOX_B** = **1** --- Xbox controller B button.
+- **JOY_XBOX_B** = **1** --- Botón B del controlador Xbox.
 
-- **JOY_XBOX_A** = **0** --- Xbox controller A button.
+- **JOY_XBOX_A** = **0** --- Botón A del controlador Xbox.
 
-- **JOY_XBOX_X** = **2** --- Xbox controller X button.
+- **JOY_XBOX_X** = **2** --- Botón X del controlador Xbox.
 
-- **JOY_XBOX_Y** = **3** --- Xbox controller Y button.
+- **JOY_XBOX_Y** = **3** --- Botón Y del controlador Xbox.
 
-- **JOY_DS_A** = **1** --- Nintendo controller A button.
+- **JOY_DS_A** = **1** --- Botón A del controlador Nintendo.
 
-- **JOY_DS_B** = **0** --- Botón B del mando de Nintendo.
+- **JOY_DS_B** = **0** --- Botón B del controlador Nintendo.
 
-- **JOY_DS_X** = **3** --- Botón X del mando de Nintendo.
+- **JOY_DS_X** = **3** --- Botón X del controlador Nintendo.
 
-- **JOY_DS_Y** = **2** --- Botón Y del mando de Nintendo.
+- **JOY_DS_Y** = **2** --- Botón Y del controlador Nintendo.
 
 - **JOY_VR_GRIP** = **2** --- Botones de agarre (laterales) en un controlador VR.
 
@@ -1518,53 +1518,53 @@ enum **JoystickList**:
 
 - **JOY_DPAD_UP** = **12** --- DPad arriba en el mando de videojuegos.
 
-- **JOY_DPAD_DOWN** = **13** --- Dpad abajo en el mando de videojuegos.
+- **JOY_DPAD_DOWN** = **13** --- DPad abajo en el mando de videojuegos.
 
 - **JOY_DPAD_LEFT** = **14** --- DPad izquierda en el mando de videojuegos.
 
 - **JOY_DPAD_RIGHT** = **15** --- Dpad derecha en el mando de videojuegos.
 
-- **JOY_GUIDE** = **16** --- Gamepad SDL guide button.
+- **JOY_GUIDE** = **16** --- Botón guía del mando de juego SDL.
 
-- **JOY_MISC1** = **17** --- Gamepad SDL miscellaneous button.
+- **JOY_MISC1** = **17** --- Botón misceláneo SDL de mando de videojuegos.
 
-- **JOY_PADDLE1** = **18** --- Gamepad SDL paddle 1 button.
+- **JOY_PADDLE1** = **18** --- Mando de juego SDL con palanca y 1 botón.
 
-- **JOY_PADDLE2** = **19** --- Gamepad SDL paddle 2 button.
+- **JOY_PADDLE2** = **19** --- Mando de juego SDL con palanca de 2 botones.
 
-- **JOY_PADDLE3** = **20** --- Gamepad SDL paddle 3 button.
+- **JOY_PADDLE3** = **20** --- Mando de juego SDL con palanca de 3 botones.
 
-- **JOY_PADDLE4** = **21** --- Gamepad SDL paddle 4 button.
+- **JOY_PADDLE4** = **21** --- Mando de juego SDL con palanca de 4 botones.
 
-- **JOY_TOUCHPAD** = **22** --- Gamepad SDL touchpad button.
+- **JOY_TOUCHPAD** = **22** --- Botón del panel táctil del mando SDL.
 
-- **JOY_L** = **4** --- Gamepad left Shoulder button.
+- **JOY_L** = **4** --- Botón del hombro izquierdo del mando de juego.
 
 - **JOY_L2** = **6** --- Gatillo izquierdo del mando de videojuegos.
 
 - **JOY_L3** = **8** --- Click en el palo izquierdo del mando de videojuegos.
 
-- **JOY_R** = **5** --- Gamepad right Shoulder button.
+- **JOY_R** = **5** --- Botón del hombro derecho del mando de juego.
 
 - **JOY_R2** = **7** --- Gatillo derecho del mando de videojuegos.
 
 - **JOY_R3** = **9** --- Click derecho del palo del mando de videojuegos.
 
-- **JOY_AXIS_0** = **0** --- Palo izquierdo del eje horizontal del mando de videojuegos.
+- **JOY_AXIS_0** = **0** --- Eje horizontal de stick izquierdo del mando de videojuegos.
 
-- **JOY_AXIS_1** = **1** --- Gamepad left stick vertical axis.
+- **JOY_AXIS_1** = **1** --- Eje vertical de stick izquierdo del mando de videojuegos.
 
-- **JOY_AXIS_2** = **2** --- Palo derecho del eje horizontal del mando de videojuegos.
+- **JOY_AXIS_2** = **2** --- Stick derecho del eje horizontal del mando de videojuegos.
 
-- **JOY_AXIS_3** = **3** --- Gamepad right stick vertical axis.
+- **JOY_AXIS_3** = **3** --- Stick derecho del eje vertical del mando de videojuegos.
 
 - **JOY_AXIS_4** = **4** --- Eje 4 del mando de videojuegos genérico.
 
 - **JOY_AXIS_5** = **5** --- Eje 5 del mando de videojuegos genérico.
 
-- **JOY_AXIS_6** = **6** --- Gamepad left trigger analog axis.
+- **JOY_AXIS_6** = **6** --- Eje analógico del gatillo izquierdo del mando de videojuegos.
 
-- **JOY_AXIS_7** = **7** --- Gamepad right trigger analog axis.
+- **JOY_AXIS_7** = **7** --- Eje analógico del gatillo derecho del mando de videojuegos.
 
 - **JOY_AXIS_8** = **8** --- Eje genérico del mando de videojuegos 8.
 
@@ -1572,13 +1572,13 @@ enum **JoystickList**:
 
 - **JOY_AXIS_MAX** = **10** --- Representa el número máximo de ejes de joystick soportados.
 
-- **JOY_ANALOG_LX** = **0** --- Palo izquierdo del eje horizontal del mando de videojuegos.
+- **JOY_ANALOG_LX** = **0** --- Eje horizontal de stick izquierdo del mando de videojuegos.
 
-- **JOY_ANALOG_LY** = **1** --- Gamepad left stick vertical axis.
+- **JOY_ANALOG_LY** = **1** --- Eje vertical de stick izquierdo del mando de videojuegos.
 
-- **JOY_ANALOG_RX** = **2** --- Palo derecho del eje horizontal del mando de videojuegos.
+- **JOY_ANALOG_RX** = **2** --- Stick derecho del eje horizontal del mando de videojuegos.
 
-- **JOY_ANALOG_RY** = **3** --- Gamepad right stick vertical axis.
+- **JOY_ANALOG_RY** = **3** --- Stick derecho del eje vertical del mando de videojuegos.
 
 - **JOY_ANALOG_L2** = **6** --- Disparador analógico izquierdo del mando de videojuegos.
 
@@ -1612,19 +1612,19 @@ enum **JoystickList**:
 
 enum **MidiMessageList**:
 
-- **MIDI_MESSAGE_NOTE_OFF** = **8** --- Nota Midi Mensaje OFF.
+- **MIDI_MESSAGE_NOTE_OFF** = **8** --- Mensaje nota MIDI OFF.
 
-- **MIDI_MESSAGE_NOTE_ON** = **9** --- Nota MIDI Mensaje ON.
+- **MIDI_MESSAGE_NOTE_ON** = **9** --- Mensaje nota MIDI ON.
 
-- **MIDI_MESSAGE_AFTERTOUCH** = **10** --- Nota MIDI Mensaje Despues de tocar.
+- **MIDI_MESSAGE_AFTERTOUCH** = **10** --- Mensaje MIDI tras tocar.
 
-- **MIDI_MESSAGE_CONTROL_CHANGE** = **11** --- Nota MIDI Control cambiar mensaje.
+- **MIDI_MESSAGE_CONTROL_CHANGE** = **11** --- Mensaje cambio de control MIDI.
 
-- **MIDI_MESSAGE_PROGRAM_CHANGE** = **12** --- Nota MIDI Mensaje cambiar programa.
+- **MIDI_MESSAGE_PROGRAM_CHANGE** = **12** --- Mensaje cambiar programa MIDI.
 
-- **MIDI_MESSAGE_CHANNEL_PRESSURE** = **13** --- Nota MIDI Mensaje presion de canal.
+- **MIDI_MESSAGE_CHANNEL_PRESSURE** = **13** --- Mensaje presión de canal MIDI.
 
-- **MIDI_MESSAGE_PITCH_BEND** = **14** --- Nota MIDI Cambio de Tono.
+- **MIDI_MESSAGE_PITCH_BEND** = **14** --- Mensaje cambio de tono MIDI.
 
 ----
 
@@ -1732,23 +1732,16 @@ enum **Error**:
 
 - **OK** = **0** --- Los métodos que devuelven :ref:`Error<enum_@GlobalScope_Error>` devuelven :ref:`OK<class_@GlobalScope_constant_OK>` cuando no se ha producido ningún error. Tenga en cuenta que muchas funciones no devuelven un código de error, sino que imprimen mensajes de error en la salida estándar.
 
-Dado que :ref:`OK<class_@GlobalScope_constant_OK>` tiene el valor 0, y todos los demás códigos de error son enteros positivos, también se puede utilizar en comprobaciones booleanas, por ejemplo:
+Dado que :ref:`OK<class_@GlobalScope_constant_OK>` tiene el valor 0, y todos los demás códigos de error son enteros positivos, también se puede utilizar en comprobaciones booleanas, es decir:
 
- ::
+::
 
-    
     var err = method_that_returns_error()
-    
     if err != OK:
-    
         print("Fallo")
-    
     # o, equivalente:
-    
     if err:
-    
         print("Todavia fallando")
-    
 
 - **FAILED** = **1** --- Error genérico.
 
@@ -1772,25 +1765,25 @@ Dado que :ref:`OK<class_@GlobalScope_constant_OK>` tiene el valor 0, y todos los
 
 - **ERR_FILE_ALREADY_IN_USE** = **11** --- Archivo: Error archivo ya esta siendo usado.
 
-- **ERR_FILE_CANT_OPEN** = **12** --- Archivo: Error no se puede abrir.
+- **ERR_FILE_CANT_OPEN** = **12** --- Archivo: Error no puede abrir.
 
-- **ERR_FILE_CANT_WRITE** = **13** --- Archivo: Error no se puede escribir.
+- **ERR_FILE_CANT_WRITE** = **13** --- Archivo: Error no puede escribir.
 
-- **ERR_FILE_CANT_READ** = **14** --- Archivo: Error no se puede leer.
+- **ERR_FILE_CANT_READ** = **14** --- Archivo: Error no puede leer.
 
 - **ERR_FILE_UNRECOGNIZED** = **15** --- Archivo: Error no reconocido.
 
 - **ERR_FILE_CORRUPT** = **16** --- Archivo: Error de corrupción.
 
-- **ERR_FILE_MISSING_DEPENDENCIES** = **17** --- Archivo: Error no se encuentran las dependencias.
+- **ERR_FILE_MISSING_DEPENDENCIES** = **17** --- Archivo: Error de dependencia ausente.
 
-- **ERR_FILE_EOF** = **18** --- Archivo: Error Fin de fichero (EOF).
+- **ERR_FILE_EOF** = **18** --- Archivo: Error Fin de archivo (EFA).
 
-- **ERR_CANT_OPEN** = **19** --- Error no se puede abrir.
+- **ERR_CANT_OPEN** = **19** --- Error no puede abrir.
 
-- **ERR_CANT_CREATE** = **20** --- Error no se puede crear.
+- **ERR_CANT_CREATE** = **20** --- Error no puede crear.
 
-- **ERR_QUERY_FAILED** = **21** --- Error fallo la consulta.
+- **ERR_QUERY_FAILED** = **21** --- Error por fallo de consulta.
 
 - **ERR_ALREADY_IN_USE** = **22** --- Error ya se esta usando.
 
@@ -1798,15 +1791,15 @@ Dado que :ref:`OK<class_@GlobalScope_constant_OK>` tiene el valor 0, y todos los
 
 - **ERR_TIMEOUT** = **24** --- Error tiempo sobrepasado.
 
-- **ERR_CANT_CONNECT** = **25** --- Error no se puede conectar.
+- **ERR_CANT_CONNECT** = **25** --- Error no puede conectar.
 
-- **ERR_CANT_RESOLVE** = **26** --- Error no se puede resolver.
+- **ERR_CANT_RESOLVE** = **26** --- Error no puede resolver.
 
 - **ERR_CONNECTION_ERROR** = **27** --- Error de conexión.
 
-- **ERR_CANT_ACQUIRE_RESOURCE** = **28** --- Error, no se pudo adquirir el recurso.
+- **ERR_CANT_ACQUIRE_RESOURCE** = **28** --- Error, no puede adquirir recurso.
 
-- **ERR_CANT_FORK** = **29** --- Error, no se pudo dividir el proceso.
+- **ERR_CANT_FORK** = **29** --- Error, no puede bifurcar proceso.
 
 - **ERR_INVALID_DATA** = **30** --- Error de datos inválidos.
 
@@ -1836,7 +1829,7 @@ Dado que :ref:`OK<class_@GlobalScope_constant_OK>` tiene el valor 0, y todos los
 
 - **ERR_PARSE_ERROR** = **43** --- Error de parseo.
 
-- **ERR_BUSY** = **44** --- Error recurso ocupado.
+- **ERR_BUSY** = **44** --- Error: recurso ocupado.
 
 - **ERR_SKIP** = **45** --- Error de salto(Skip error).
 
@@ -1900,11 +1893,11 @@ enum **PropertyHint**:
 
 - **PROPERTY_HINT_RANGE** = **1** --- Sugerencias de que una propiedad entera o real debe estar dentro de un rango especificado mediante la cadena de sugerencias ``"min,max"`` o ``"min,max,step"``. La string de sugerencias puede incluir opcionalmente ``"or_greater"`` y/o ``"or_lesser"`` para permitir la entrada manual que va respectivamente por encima del máximo o por debajo de los valores mínimos. Ejemplo: ``"-360,360,1,or_greater,or_lesser"``.
 
-- **PROPERTY_HINT_EXP_RANGE** = **2** --- Hints that a float property should be within an exponential range specified via the hint string ``"min,max"`` or ``"min,max,step"``. The hint string can optionally include ``"or_greater"`` and/or ``"or_lesser"`` to allow manual input going respectively above the max or below the min values. Example: ``"0.01,100,0.01,or_greater"``.
+- **PROPERTY_HINT_EXP_RANGE** = **2** --- Sugiere que una propiedad entera o real debe estar dentro de un rango exponencial especificado mediante la string de sugerencias ``"min,max"`` o ``"min,max,paso"``. La string de sugerencias puede incluir opcionalmente ``"or_greater"`` y/o ``"or_lesser"`` para permitir la entrada manual que va respectivamente por encima del máximo o por debajo de los valores mínimos. Ejemplo: ``"0.01,100,0.01,or_greater"``.
 
-- **PROPERTY_HINT_ENUM** = **3** --- Hints that an integer, float or string property is an enumerated value to pick in a list specified via a hint string.
+- **PROPERTY_HINT_ENUM** = **3** --- Indica que una propiedad entera, de coma flotante o de cadena es un valor enumerado que se puede seleccionar de una lista especificada mediante una cadena de sugerencia.
 
-The hint string is a comma separated list of names such as ``"Hello,Something,Else"``. For integer and float properties, the first name in the list has value 0, the next 1, and so on. Explicit values can also be specified by appending ``:integer`` to the name, e.g. ``"Zero,One,Three:3,Four,Six:6"``.
+La cadena de sugerencia es una lista de nombres separados por comas, como por ejemplo: ``"Hello,Something,Else"``. Para las propiedades enteras y de punto flotante, el primer nombre del listado tiene el valor 0, el siguiente 1, y así sucesivamente. También se pueden especificar valores explícitos añadiendo ``:entero`` al nombre, es decir, ``"Zero,One,Three:3,Four,Six:6"``.
 
 - **PROPERTY_HINT_EXP_EASING** = **4** --- Sugiere que una propiedad real debe ser editada mediante una función de relajación exponencial. La string de sugerencias puede incluir ``"attenuation"`` para voltear la curva horizontalmente y/o ``"inout"`` para incluir también la flexibilización in/out.
 
@@ -1930,9 +1923,9 @@ The hint string is a comma separated list of names such as ``"Hello,Something,El
 
 - **PROPERTY_HINT_GLOBAL_DIR** = **16** --- Sugiere que una propiedad string es una ruta absoluta a un directorio fuera de la carpeta del proyecto. Al editarla se mostrará un diálogo de archivo para elegir la ruta.
 
-- **PROPERTY_HINT_RESOURCE_TYPE** = **17** --- Hints that a property is an instance of a :ref:`Resource<class_Resource>`-derived type, optionally specified via the hint string (e.g. ``"Texture"``). Editing it will show a popup menu of valid resource types to instantiate.
+- **PROPERTY_HINT_RESOURCE_TYPE** = **17** --- Sugiere que una propiedad es una instancia de un tipo derivado de :ref:`Resource<class_Resource>`, opcionalmente especificado a través de la string de sugerencias (es decir, ``"Textura"``). Al editarla se mostrará un menú emergente de tipos de recursos válidos para instanciar.
 
-- **PROPERTY_HINT_MULTILINE_TEXT** = **18** --- Sugiere que una propiedad string es texto con saltos de línea. Al editarla se mostrará un campo de entrada de texto donde se pueden escribir saltos de línea.
+- **PROPERTY_HINT_MULTILINE_TEXT** = **18** --- Sugiere que una propiedad string es texto con saltos de línea. Al editarla se mostrará un campo de entrada de texto donde se pueden teclear saltos de línea.
 
 - **PROPERTY_HINT_PLACEHOLDER_TEXT** = **19** --- Sugiere que una propiedad string debe tener un texto de visible en su campo de entrada(placeholder, siempre que la propiedad esté vacía. La string de sugerencia es el texto a utilizar.
 
@@ -2148,21 +2141,21 @@ enum **Variant.Type**:
 
 - **TYPE_ARRAY** = **19** --- La variable es de tipo :ref:`Array<class_Array>`.
 
-- **TYPE_RAW_ARRAY** = **20** --- Variable is of type :ref:`PoolByteArray<class_PoolByteArray>`.
+- **TYPE_RAW_ARRAY** = **20** --- La variable es de tipo :ref:`PoolByteArray<class_PoolByteArray>`.
 
-- **TYPE_INT_ARRAY** = **21** --- Variable is of type :ref:`PoolIntArray<class_PoolIntArray>`.
+- **TYPE_INT_ARRAY** = **21** --- La variable es de tipo :ref:`PoolIntArray<class_PoolIntArray>`.
 
-- **TYPE_REAL_ARRAY** = **22** --- Variable is of type :ref:`PoolRealArray<class_PoolRealArray>`.
+- **TYPE_REAL_ARRAY** = **22** --- La variable es de tipo :ref:`PoolRealArray<class_PoolRealArray>`.
 
-- **TYPE_STRING_ARRAY** = **23** --- Variable is of type :ref:`PoolStringArray<class_PoolStringArray>`.
+- **TYPE_STRING_ARRAY** = **23** --- La variable es de tipo :ref:`PoolStringArray<class_PoolStringArray>`.
 
-- **TYPE_VECTOR2_ARRAY** = **24** --- Variable is of type :ref:`PoolVector2Array<class_PoolVector2Array>`.
+- **TYPE_VECTOR2_ARRAY** = **24** --- La variable es de tipo :ref:`PoolVector2Array<class_PoolVector2Array>`.
 
-- **TYPE_VECTOR3_ARRAY** = **25** --- Variable is of type :ref:`PoolVector3Array<class_PoolVector3Array>`.
+- **TYPE_VECTOR3_ARRAY** = **25** --- La variable es de tipo :ref:`PoolVector3Array<class_PoolVector3Array>`.
 
-- **TYPE_COLOR_ARRAY** = **26** --- Variable is of type :ref:`PoolColorArray<class_PoolColorArray>`.
+- **TYPE_COLOR_ARRAY** = **26** --- La variable es de tipo :ref:`PoolColorArray<class_PoolColorArray>`.
 
-- **TYPE_MAX** = **27** --- Representa el tamaño del enum :ref:`Variant.Type<enum_@GlobalScope_Variant.Type>`.
+- **TYPE_MAX** = **27** --- Representa el tamaño :ref:`Variant.Type<enum_@GlobalScope_Variant.Type>` del enum.
 
 ----
 
@@ -2272,14 +2265,14 @@ enum **Variant.Operator**:
 
 - **OP_IN** = **24** --- Operador lógico In (``in``).
 
-- **OP_MAX** = **25** --- Representa el tamaño del enum :ref:`Variant.Operator<enum_@GlobalScope_Variant.Operator>`.
+- **OP_MAX** = **25** --- Representa el tamaño :ref:`Variant.Operator<enum_@GlobalScope_Variant.Operator>` del enum.
 
 Constants
 ---------
 
 .. _class_@GlobalScope_constant_SPKEY:
 
-- **SPKEY** = **16777216** --- Scancodes with this bit applied are non-printable.
+- **SPKEY** = **16777216** --- Los códigos de tecla con este bit aplicado no son imprimibles.
 
 Property Descriptions
 ---------------------
@@ -2288,7 +2281,7 @@ Property Descriptions
 
 - :ref:`ARVRServer<class_ARVRServer>` **ARVRServer**
 
-The :ref:`ARVRServer<class_ARVRServer>` singleton.
+El singleton :ref:`ARVRServer<class_ARVRServer>`.
 
 ----
 
@@ -2328,7 +2321,7 @@ El singleton :ref:`Engine<class_Engine>`.
 
 - :ref:`Geometry<class_Geometry>` **Geometry**
 
-The :ref:`Geometry<class_Geometry>` singleton.
+El singleton :ref:`Geometry<class_Geometry>`.
 
 ----
 
@@ -2378,9 +2371,9 @@ El singleton :ref:`JavaClassWrapper<class_JavaClassWrapper>` .
 
 - :ref:`JavaScript<class_JavaScript>` **JavaScript**
 
-The :ref:`JavaScript<class_JavaScript>` singleton.
+El singleton :ref:`JavaScript<class_JavaScript>`.
 
-**Note:** Only implemented on the Web platform.
+**Nota:** Sólo implementado en la plataforma Web.
 
 ----
 
@@ -2396,7 +2389,7 @@ El singleton :ref:`Marshalls<class_Marshalls>`.
 
 - :ref:`EditorNavigationMeshGenerator<class_EditorNavigationMeshGenerator>` **NavigationMeshGenerator**
 
-The :ref:`EditorNavigationMeshGenerator<class_EditorNavigationMeshGenerator>` singleton.
+El singleton :ref:`EditorNavigationMeshGenerator<class_EditorNavigationMeshGenerator>`.
 
 ----
 
@@ -2420,7 +2413,7 @@ El singleton :ref:`Performance<class_Performance>`.
 
 - :ref:`Physics2DServer<class_Physics2DServer>` **Physics2DServer**
 
-The :ref:`Physics2DServer<class_Physics2DServer>` singleton.
+El singleton :ref:`Physics2DServer<class_Physics2DServer>`.
 
 ----
 
@@ -2428,7 +2421,7 @@ The :ref:`Physics2DServer<class_Physics2DServer>` singleton.
 
 - :ref:`PhysicsServer<class_PhysicsServer>` **PhysicsServer**
 
-The :ref:`PhysicsServer<class_PhysicsServer>` singleton.
+El singleton :ref:`PhysicsServer<class_PhysicsServer>`.
 
 ----
 
@@ -2476,7 +2469,7 @@ El singleton :ref:`VisualScriptEditor<class_VisualScriptEditor>`.
 
 - :ref:`VisualServer<class_VisualServer>` **VisualServer**
 
-The :ref:`VisualServer<class_VisualServer>` singleton.
+El singleton :ref:`VisualServer<class_VisualServer>`.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`

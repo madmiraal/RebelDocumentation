@@ -312,7 +312,7 @@ Elimina el punto asociado con el ``id`` dado del grupo(pool) de puntos.
 
 - void **reserve_space** **(** :ref:`int<class_int>` num_nodes **)**
 
-Espacio de reserva interna para puntos ``num_nodes``, util si tu estas añadiendo un gran numero de puntos a la vez, para un grid por ejemplo. Las nuevas capacidades debes ser mayores o iguales que la anterior capacidad.
+Espacio de reserva interna para puntos ``num_nodes``, util si tu estas añadiendo un gran numero de puntos a la vez, para una cuadricula por instancia. Las nuevas capacidades debes ser mayores o iguales que la anterior capacidad.
 
 ----
 

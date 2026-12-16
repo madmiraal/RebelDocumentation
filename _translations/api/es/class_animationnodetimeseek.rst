@@ -16,18 +16,18 @@ Una nodo de animacion de busqueda de tiempo para ser usado con :ref:`AnimationTr
 Description
 -----------
 
-This node can be used to cause a seek command to happen to any sub-children of the animation graph. Use this node type to play an :ref:`Animation<class_Animation>` from the start or a certain playback position inside the :ref:`AnimationNodeBlendTree<class_AnimationNodeBlendTree>`. After setting the time and changing the animation playback, the seek node automatically goes into sleep mode on the next process frame by setting its ``seek_position`` value to ``-1.0``.
+Este nodo se puede usar para aplicar un comando de búsqueda a cualquier subelemento del gráfico de animación. Utilice este tipo de nodo para reproducir una animación :ref:`Animation<class_Animation>` desde el inicio o desde una posición de reproducción específica dentro del árbol de mezcla de nodos de animación. Tras configurar el tiempo y cambiar la reproducción de la animación, el nodo de búsqueda entra automáticamente en modo de suspensión en el siguiente fotograma del proceso, estableciendo su valor de posición de búsqueda ``seek_position`` en ``-1.0``.
 
 ::
 
-    # Play child animation from the start.
+    # Reproducir la animación secundaria desde el inicio.
     animation_tree.set("parameters/Seek/seek_position", 0.0)
-    # Alternative syntax (same result as above).
+    # Sintaxis alternativa (mismo resultado).
     animation_tree["parameters/Seek/seek_position"] = 0.0
     
-    # Play child animation from 12 second timestamp.
+    # Reproducir la animación secundaria desde la marca de tiempo de 12 segundos.
     animation_tree.set("parameters/Seek/seek_position", 12.0)
-    # Alternative syntax (same result as above).
+    # Sintaxis alternativa (mismo resultado).
     animation_tree["parameters/Seek/seek_position"] = 12.0
 
 Tutorials

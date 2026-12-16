@@ -248,7 +248,7 @@ Establece una propiedad. Devuelve ``true`` si existe la ``property``.
 
 - :ref:`String<class_String>` **_to_string** **(** **)** |virtual|
 
-Método virtual que puede ser anulado para personalizar el valor de retorno de :ref:`to_string<class_Object_method_to_string>`, y por lo tanto la representación del objeto donde se convierte en una cadena, por ejemplo con ``print(obj)``.
+Método virtual que puede ser anulado para personalizar el valor de retorno de :ref:`to_string<class_Object_method_to_string>`, y por lo tanto la representación del objeto donde se convierte en una cadena, es decir con ``print(obj)``.
 
 Devuelve una :ref:`String<class_String>` que representa el objeto. Si no se anula, por defecto es ``"[ClassName:RID]"``.
 
@@ -266,13 +266,13 @@ Añade una ``signal`` definida por el usuario. Los argumentos son opcionales, pe
 
 - :ref:`Variant<class_Variant>` **call** **(** :ref:`String<class_String>` method, ... **)** |vararg|
 
-Calls the ``method`` on the object and returns the result. This method supports a variable number of arguments, so parameters are passed as a comma separated list. Example:
+Llama al ``method`` en el objeto y devuelve el resultado. Este método soporta un número variable de argumentos, por lo que los parámetros se pasan como una lista separada por comas. Ejemplo:
 
 ::
 
     call("set", "position", Vector2(42.0, 0.0))
 
-**Note:** In C#, the method name must be specified as snake_case if it is defined by a built-in Rebel Engine node. This doesn't apply to user-defined methods where you should use the same convention as in the C# source (typically PascalCase).
+**Nota:** En C#, el nombre del método debe especificarse como snake_case si está definido por un nodo Rebel Engine incorporado. Esto no se aplica a los métodos definidos por el usuario, en los que se debe utilizar la misma convención que en el código fuente de C# (típicamente PascalCase).
 
 ----
 
@@ -280,13 +280,13 @@ Calls the ``method`` on the object and returns the result. This method supports 
 
 - void **call_deferred** **(** :ref:`String<class_String>` method, ... **)** |vararg|
 
-Calls the ``method`` on the object during idle time. This method supports a variable number of arguments, so parameters are passed as a comma separated list. Example:
+Llama al ``method`` en el objeto durante el tiempo de inactividad. Este método soporta un número variable de argumentos, por lo que los parámetros se pasan como una lista separada por comas. Ejemplo:
 
 ::
 
     call_deferred("set", "position", Vector2(42.0, 0.0))
 
-**Note:** In C#, the method name must be specified as snake_case if it is defined by a built-in Rebel Engine node. This doesn't apply to user-defined methods where you should use the same convention as in the C# source (typically PascalCase).
+**Nota:** En C#, el nombre del método debe especificarse como snake_case si está definido por un nodo Rebel Engine incorporado. Esto no se aplica a los métodos definidos por el usuario, en los que se debe utilizar la misma convención que en el código fuente de C# (típicamente PascalCase).
 
 ----
 

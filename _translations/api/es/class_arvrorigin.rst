@@ -16,13 +16,13 @@ El punto de origen en AR/VR.
 Description
 -----------
 
-This is a special node within the AR/VR system that maps the physical location of the center of our tracking space to the virtual location within our game world.
+Este es un nodo especial dentro del sistema AR/VR que mapea la ubicación física del centro de nuestro espacio de rastreo a la ubicación virtual dentro de nuestro mundo de juego.
 
-There should be only one of these nodes in your scene and you must have one. All the ARVRCamera, ARVRController and ARVRAnchor nodes should be direct children of this node for spatial tracking to work correctly.
+Sólo debe haber uno de estos nodos en tu escena y debes tener uno. Todos los nodos XRCamera3D, XRController3D y XRAnchor3D deben ser herederos directos de este nodo para que el rastreo espacial funcione correctamente.
 
-It is the position of this node that you update when your character needs to move through your game world while we're not moving in the real world. Movement in the real world is always in relation to this origin point.
+Es la posición de este nodo la que se actualiza cuando tu personaje necesita moverse por el mundo del juego mientras que nosotros no nos movemos en el mundo real. El movimiento en el mundo real siempre está en relación con este punto de origen.
 
-For example, if your character is driving a car, the ARVROrigin node should be a child node of this car. Or, if you're implementing a teleport system to move your character, you should change the position of this node.
+Por ejemplo, si tu personaje conduce un coche, el nodo XROrigin3D debería ser un nodo heredado de este carácter. O, si estás implementando un sistema de teletransporte para mover tu personaje, deberías cambiar la posición de este nodo.
 
 Tutorials
 ---------

@@ -20,7 +20,7 @@ Contains global variables accessible from everywhere. Use :ref:`get_setting<clas
 
 When naming a Project Settings property, use the full path to the setting including the category. For example, ``"application/config/name"`` for the project name. Category and property names can be viewed in the Project Settings dialog.
 
-**Feature tags:** Project settings can be overridden for specific platforms and configurations (debug, release, ...) using :doc:`feature tags </tutorials/export/feature_tags>`.
+**Feature tags:** Project settings can be overridden for specific platforms and configurations (debug, release, …) using :doc:`feature tags </tutorials/export/feature_tags>`.
 
 **Overriding:** Any project setting can be overridden by creating a file named ``override.cfg`` in the project's root directory. This can also be used in exported projects by placing this file in the same directory as the project binary. Overriding will still take the base project settings' :doc:`feature tags </tutorials/export/feature_tags>` in account. Therefore, make sure to *also* override the setting with the desired feature tags if you want them to override base project settings on all platforms and configurations.
 
@@ -2145,9 +2145,9 @@ If ``true``, enables vertical synchronization. This eliminates tearing that may 
 | *Default* | ``false`` |
 +-----------+-----------+
 
-Si se activa ``Use Vsync`` y este ajuste es ``true``, permite la sincronización vertical a través del compositor de ventanas del sistema operativo cuando está en modo de ventanas y el compositor está activado. Esto evitará el tartamudeo en ciertas situaciones. (Sólo en Windows).
+If ``Use Vsync`` is enabled and this setting is ``true``, enables vertical synchronization via the operating system's window compositor when in windowed mode and the compositor is enabled. This will prevent stutter in certain situations. (Windows only.)
 
-**Nota:** Esta opción es experimental y está pensada para aliviar el tartamudeo que experimentan algunos usuarios. Sin embargo, algunos usuarios han experimentado una reducción de la mitad de la velocidad de los cuadros Vsync (por ejemplo, de 60 FPS a 30 FPS) al usarla.
+**Note:** This option is experimental and meant to alleviate stutter experienced by some users. However, some users have experienced a Vsync framerate halving (e.g. from 60 FPS to 30 FPS) when using it.
 
 ----
 
@@ -2331,7 +2331,7 @@ Retraso predeterminado para las sugerencias (en segundos).
 
 - :ref:`Dictionary<class_Dictionary>` **input/ui_end**
 
-:ref:`InputEventAction<class_InputEventAction>` por defecto para ir a la posición final de un :ref:`Control<class_Control>` (por ejemplo, el último elemento de una :ref:`ItemList<class_ItemList>` o de un :ref:`Tree<class_Tree>`), que coincide con el comportamiento de la :ref:`@GlobalScope.KEY_END<class_@GlobalScope_constant_KEY_END>` en los típicos sistemas de interfaz de usuario de escritorio.
+:ref:`InputEventAction<class_InputEventAction>` por defecto para ir a la posición final de un :ref:`Control<class_Control>` (es decir, el último elemento de una :ref:`ItemList<class_ItemList>` o de un :ref:`Tree<class_Tree>`), que coincide con el comportamiento de la :ref:`@GlobalScope.KEY_END<class_@GlobalScope_constant_KEY_END>` en los típicos sistemas de interfaz de usuario de escritorio.
 
 **Nota:** Las acciones predeterminadas de ``ui_*`` no se pueden eliminar ya que son necesarias para la lógica interna de varios :ref:`Control<class_Control>`\ s. Sin embargo, los eventos asignados a la acción pueden ser modificados.
 
@@ -2361,7 +2361,7 @@ Retraso predeterminado para las sugerencias (en segundos).
 
 - :ref:`Dictionary<class_Dictionary>` **input/ui_home**
 
-:ref:`InputEventAction<class_InputEventAction>` por defecto para ir a la posición de inicio de un :ref:`Control<class_Control>` (por ejemplo, el primer elemento de una :ref:`ItemList<class_ItemList>` o de un :ref:`Tree<class_Tree>`), que coincide con el comportamiento de :ref:`@GlobalScope.KEY_HOME<class_@GlobalScope_constant_KEY_HOME>` en los típicos sistemas de interfaz de usuario de escritorio.
+:ref:`InputEventAction<class_InputEventAction>` por defecto para ir a la posición de inicio de un :ref:`Control<class_Control>` (es decir, el primer elemento de una :ref:`ItemList<class_ItemList>` o de un :ref:`Tree<class_Tree>`), que coincide con el comportamiento de :ref:`@GlobalScope.KEY_HOME<class_@GlobalScope_constant_KEY_HOME>` en los típicos sistemas de interfaz de usuario de escritorio.
 
 **Nota:** Las acciones predeterminadas de ``ui_*`` no se pueden eliminar ya que son necesarias para la lógica interna de varios :ref:`Control<class_Control>`\ s. Sin embargo, los eventos asignados a la acción pueden ser modificados.
 
@@ -2381,7 +2381,7 @@ Retraso predeterminado para las sugerencias (en segundos).
 
 - :ref:`Dictionary<class_Dictionary>` **input/ui_page_down**
 
-:ref:`InputEventAction<class_InputEventAction>` por defecto para bajar una página en un :ref:`Control<class_Control>` (por ejemplo, en una :ref:`ItemList<class_ItemList>` o un :ref:`Tree<class_Tree>`), coincidiendo con el comportamiento de :ref:`@GlobalScope.KEY_PAGEDOWN<class_@GlobalScope_constant_KEY_PAGEDOWN>` en los típicos sistemas de interfaz de usuario de escritorio.
+:ref:`InputEventAction<class_InputEventAction>` por defecto para bajar una página en un :ref:`Control<class_Control>` (es decir, en una :ref:`ItemList<class_ItemList>` o un :ref:`Tree<class_Tree>`), coincidiendo con el comportamiento de :ref:`@GlobalScope.KEY_PAGEDOWN<class_@GlobalScope_constant_KEY_PAGEDOWN>` en los típicos sistemas de interfaz de usuario de escritorio.
 
 **Nota:** Las acciones predeterminadas de ``ui_*`` no se pueden eliminar ya que son necesarias para la lógica interna de varios :ref:`Control<class_Control>`\ s. Sin embargo, los eventos asignados a la acción pueden ser modificados.
 
@@ -2391,7 +2391,7 @@ Retraso predeterminado para las sugerencias (en segundos).
 
 - :ref:`Dictionary<class_Dictionary>` **input/ui_page_up**
 
-:ref:`InputEventAction<class_InputEventAction>` por defecto para subir una página en un :ref:`Control<class_Control>` (por ejemplo, en una :ref:`ItemList<class_ItemList>` o en un :ref:`Tree<class_Tree>`), que coincida con el comportamiento de :ref:`@GlobalScope.KEY_PAGEUP<class_@GlobalScope_constant_KEY_PAGEUP>` en los típicos sistemas de interfaz de usuario de escritorio.
+:ref:`InputEventAction<class_InputEventAction>` por defecto para subir una página en un :ref:`Control<class_Control>` (es decir, en una :ref:`ItemList<class_ItemList>` o en un :ref:`Tree<class_Tree>`), que coincida con el comportamiento de :ref:`@GlobalScope.KEY_PAGEUP<class_@GlobalScope_constant_KEY_PAGEUP>` en los típicos sistemas de interfaz de usuario de escritorio.
 
 **Nota:** Las acciones predeterminadas de ``ui_*`` no se pueden eliminar ya que son necesarias para la lógica interna de varios :ref:`Control<class_Control>`\ s. Sin embargo, los eventos asignados a la acción pueden ser modificados.
 
@@ -2411,7 +2411,7 @@ Retraso predeterminado para las sugerencias (en segundos).
 
 - :ref:`Dictionary<class_Dictionary>` **input/ui_select**
 
-:ref:`InputEventAction<class_InputEventAction>` por defecto para seleccionar un elemento en un :ref:`Control<class_Control>` (por ejemplo, en una :ref:`ItemList<class_ItemList>` o en un :ref:`Tree<class_Tree>`).
+:ref:`InputEventAction<class_InputEventAction>` por defecto para seleccionar un elemento en un :ref:`Control<class_Control>` (es decir, en una :ref:`ItemList<class_ItemList>` o en un :ref:`Tree<class_Tree>`).
 
 **Nota:** Las acciones de ``ui_*`` por defecto no se pueden eliminar ya que son necesarias para la lógica interna de varios :ref:`Control<class_Control>`\ s. Sin embargo, los eventos asignados a la acción pueden ser modificados.
 

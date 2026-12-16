@@ -654,11 +654,11 @@ Devuelve la posición de scrolling actual.
 
 - :ref:`TreeItem<class_TreeItem>` **get_selected** **(** **)** |const|
 
-Devuelve el elemento enfocado actualmente, o ``null`` si no hay ningún elemento enfocado.
+Returns the currently focused item, or ``null`` if no item is focused.
 
-En los modos :ref:`SELECT_ROW<class_Tree_constant_SELECT_ROW>` y :ref:`SELECT_SINGLE<class_Tree_constant_SELECT_SINGLE>`, el elemento enfocado es el mismo que el elemento seleccionado. En el modo :ref:`SELECT_MULTI<class_Tree_constant_SELECT_MULTI>`, el elemento enfocado es el elemento que se encuentra bajo el cursor de enfoque, no necesariamente seleccionado.
+In :ref:`SELECT_ROW<class_Tree_constant_SELECT_ROW>` and :ref:`SELECT_SINGLE<class_Tree_constant_SELECT_SINGLE>` modes, the focused item is same as the selected item. In :ref:`SELECT_MULTI<class_Tree_constant_SELECT_MULTI>` mode, the focused item is the item under the focus cursor, not necessarily selected.
 
-Para obtener el/los elemento(s) actualmente seleccionado(s), use :ref:`get_next_selected<class_Tree_method_get_next_selected>`.
+To get the currently selected item, use :ref:`get_next_selected<class_Tree_method_get_next_selected>`.
 
 ----
 

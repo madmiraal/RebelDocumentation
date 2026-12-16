@@ -109,7 +109,7 @@ El índice del cuadro de animación mostrado.
 | *Getter* | get_sprite_frames()      |
 +----------+--------------------------+
 
-El recurso :ref:`SpriteFrames<class_SpriteFrames>` que contiene la(s) animación(es).
+El recurso :ref:`SpriteFrames<class_SpriteFrames>` que contiene fotogramas y datos de animación.
 
 ----
 

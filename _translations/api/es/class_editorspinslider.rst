@@ -11,7 +11,7 @@ EditorSpinSlider
 
 **Inherits:** :ref:`Range<class_Range>` **<** :ref:`Control<class_Control>` **<** :ref:`CanvasItem<class_CanvasItem>` **<** :ref:`Node<class_Node>` **<** :ref:`Object<class_Object>`
 
-Rebel Engine editor's control for editing numeric values.
+El control de editor de Rebel Engine para editar valores numéricos.
 
 Description
 -----------

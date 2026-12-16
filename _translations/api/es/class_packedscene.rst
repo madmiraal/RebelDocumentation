@@ -53,7 +53,7 @@ Can be used to save a node to a file. When saving, the node as well as all the n
     # Only `node` and `rigid` are now packed.
     var result = scene.pack(node)
     if result == OK:
-        var error = ResourceSaver.save("res://path/name.scn", scene)  # Or "user://..."
+        var error = ResourceSaver.save("res://path/name.scn", scene)  # Or "user://…"
         if error != OK:
             push_error("An error occurred while saving the scene to disk.")
 
@@ -138,7 +138,7 @@ Devuelve el ``SceneState`` que representa el contenido del archivo de la escena.
 
 - :ref:`Node<class_Node>` **instance** **(** :ref:`GenEditState<enum_PackedScene_GenEditState>` edit_state=0 **)** |const|
 
-Instala la jerarquía de nodos de la escena. Desencadena la(s) instanciación de la(s) escena(s) hij(as). Dispara una notificación :ref:`Node.NOTIFICATION_INSTANCED<class_Node_constant_NOTIFICATION_INSTANCED>` en el nodo raíz.
+Instantiates the scene's node hierarchy. Triggers child scene instantiations. Triggers a :ref:`Node.NOTIFICATION_INSTANCED<class_Node_constant_NOTIFICATION_INSTANCED>` notification on the root node.
 
 ----
 

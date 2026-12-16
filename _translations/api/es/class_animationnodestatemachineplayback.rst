@@ -79,7 +79,7 @@ Devuelve el estado de la animacion que se esta reproduciendo actualmente.
 
 - :ref:`float<class_float>` **get_current_play_position** **(** **)** |const|
 
-Returns the playback position within the current animation state.
+Devuelve la posición de reproducción dentro del estado de animación actual.
 
 ----
 

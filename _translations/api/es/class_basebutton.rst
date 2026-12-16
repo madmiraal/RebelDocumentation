@@ -340,9 +340,9 @@ Devuelve ``true`` si el ratón ha entrado en el botón y no lo ha dejado todaví
 
 - void **set_pressed_no_signal** **(** :ref:`bool<class_bool>` pressed **)**
 
-Changes the :ref:`pressed<class_BaseButton_property_pressed>` state of the button, without emitting :ref:`toggled<class_BaseButton_signal_toggled>`. Use when you just want to change the state of the button without sending the pressed event (e.g. when initializing scene). Only works if :ref:`toggle_mode<class_BaseButton_property_toggle_mode>` is ``true``.
+Cambia el estado :ref:`pressed<class_BaseButton_property_pressed>` del botón, sin emitir :ref:`toggled<class_BaseButton_signal_toggled>`. Úselo cuando solo desee cambiar el estado del botón sin enviar el evento presionado (es decir, al inicializar la escena). Solo funciona si :ref:`toggle_mode<class_BaseButton_property_toggle_mode>` es ``verdadero``.
 
-**Note:** This method doesn't unpress other buttons in its button :ref:`group<class_BaseButton_property_group>`.
+**Nota:** Este método no deja de presionar otros botones en su botón :ref:`group<class_BaseButton_property_group>`.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`

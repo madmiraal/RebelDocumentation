@@ -130,7 +130,7 @@ Si ``bind_address`` se establece en ``"*"`` (por defecto), el par escuchará en 
 
 Si ``bind_address`` está configurado como ``"0.0.0.0"`` (para IPv4) o ``"::"`` (para IPv6), el par escuchará en todas las direcciones disponibles que coincidan con ese tipo de IP.
 
-Si ``bind_address`` se establece en cualquier dirección válida (por ejemplo, ``"192.168.1.101"``, ``"::1"``, etc.), el par sólo escuchará en la interfaz con esas direcciones (o fallará si no existe una interfaz con la dirección dada).
+Si ``bind_address`` se establece en cualquier dirección válida (es decir, ``"192.168.1.101"``, ``"::1"``, etc.), el par sólo escuchará en la interfaz con esas direcciones (o fallará si no existe una interfaz con la dirección dada).
 
 ----
 
@@ -138,9 +138,9 @@ Si ``bind_address`` se establece en cualquier dirección válida (por ejemplo, `
 
 - void **set_broadcast_enabled** **(** :ref:`bool<class_bool>` enabled **)**
 
-Enable or disable sending of broadcast packets (e.g. ``set_dest_address("255.255.255.255", 4343)``. This option is disabled by default.
+Habilitar o deshabilitar el envío de paquetes de emisión (es decir, ``set_dest_address("255.255.255.255", 4343)``. Esta opción está desactivada por defecto.
 
-**Note:** Some Android devices might require the ``CHANGE_WIFI_MULTICAST_STATE`` permission and this option to be enabled to receive broadcast packets too.
+Nota: Algunos dispositivos Android pueden requerir el permiso ``CHANGE_WIFI_MULTICAST_STATE`` y esta opción debe ser habilitada para recibir paquetes de emisión también.
 
 ----
 
@@ -148,9 +148,9 @@ Enable or disable sending of broadcast packets (e.g. ``set_dest_address("255.255
 
 - :ref:`Error<enum_@GlobalScope_Error>` **set_dest_address** **(** :ref:`String<class_String>` host, :ref:`int<class_int>` port **)**
 
-Sets the destination address and port for sending packets and variables. A hostname will be resolved using DNS if needed.
+Establece la dirección y el puerto de destino para el envío de paquetes y variables. Un nombre de host será resuelto usando DNS si es necesario.
 
-**Note:** :ref:`set_broadcast_enabled<class_PacketPeerUDP_method_set_broadcast_enabled>` must be enabled before sending packets to a broadcast address (e.g. ``255.255.255.255``).
+**Nota:** :ref:`set_broadcast_enabled<class_PacketPeerUDP_method_set_broadcast_enabled>` debe estar habilitado antes de enviar paquetes a una dirección de difusión (es decir, ``255.255.255.255``).
 
 ----
 

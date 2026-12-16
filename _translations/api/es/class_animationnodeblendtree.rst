@@ -68,9 +68,9 @@ Constants
 
 .. _class_AnimationNodeBlendTree_constant_CONNECTION_ERROR_CONNECTION_EXISTS:
 
-- **CONNECTION_OK** = **0** --- La conexion tuvo éxito.
+- **CONNECTION_OK** = **0** --- La conexión fue correcta.
 
-- **CONNECTION_ERROR_NO_INPUT** = **1** --- El nodo entrada es ``null``.
+- **CONNECTION_ERROR_NO_INPUT** = **1** --- La entrada del nodo es ``null``.
 
 - **CONNECTION_ERROR_NO_INPUT_INDEX** = **2** --- El puerto de entrada especificado está fuera de rango.
 
@@ -95,7 +95,7 @@ Property Descriptions
 | *Getter*  | get_graph_offset()      |
 +-----------+-------------------------+
 
-El dezplazamiento global de todos los subnodos.
+El desplazamiento global de todos los sub‐nodos.
 
 Method Descriptions
 -------------------
@@ -136,7 +136,7 @@ Devuelve el subnodo con el ``name`` especificado.
 
 - :ref:`Vector2<class_Vector2>` **get_node_position** **(** :ref:`String<class_String>` name **)** |const|
 
-Devuelve la posición del subnodo con el ``name`` especificado.
+Devuelve la posición del sub‐nodo con el ``name`` especificado.
 
 ----
 
@@ -144,7 +144,7 @@ Devuelve la posición del subnodo con el ``name`` especificado.
 
 - :ref:`bool<class_bool>` **has_node** **(** :ref:`String<class_String>` name **)** |const|
 
-Devuelve ``true`` si existe un subnodo con el ``name`` especificado.
+Devuelve ``true`` si existe un sub‐nodo con el ``name`` especificado.
 
 ----
 
@@ -152,7 +152,7 @@ Devuelve ``true`` si existe un subnodo con el ``name`` especificado.
 
 - void **remove_node** **(** :ref:`String<class_String>` name **)**
 
-Elimina un subnodo.
+Retira un sub‐nodo.
 
 ----
 
@@ -160,7 +160,7 @@ Elimina un subnodo.
 
 - void **rename_node** **(** :ref:`String<class_String>` name, :ref:`String<class_String>` new_name **)**
 
-Cambia el nombre de un subnodo.
+Cambia el nombre de un sub‐nodo.
 
 ----
 
@@ -168,7 +168,7 @@ Cambia el nombre de un subnodo.
 
 - void **set_node_position** **(** :ref:`String<class_String>` name, :ref:`Vector2<class_Vector2>` position **)**
 
-Modifica la posición de un subnodo.
+Modifica la posición de un sub‐nodo.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`

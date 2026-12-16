@@ -224,9 +224,9 @@ Tamaño máximo permitido para los cuerpos de la respuesta.
 | *Getter*  | get_download_chunk_size()      |
 +-----------+--------------------------------+
 
-The size of the buffer used and maximum bytes to read per iteration. See :ref:`HTTPClient.read_chunk_size<class_HTTPClient_property_read_chunk_size>`.
+El tamaño del buffer utilizado y el máximo de bytes a leer por iteración. Consulte :ref:`HTTPClient.read_chunk_size<class_HTTPClient_property_read_chunk_size>`.
 
-Set this to a lower value (e.g. 4096 for 4 KiB) when downloading small files to decrease memory usage at the cost of download speeds.
+Ponga este valor más alto (es decir, 4096 para 4 KiB) cuando descargue archivos grandes para lograr mejores velocidades a costa de la memoria.
 
 ----
 

@@ -285,7 +285,7 @@ If ``simplify`` is ``true``, the geometry can be further simplified to reduce th
 
 Calcular una malla de contorno en un desplazamiento definido (margen) de la malla original.
 
-**Nota:** Este método típicamente devuelve los vértices en orden inverso (por ejemplo, de derecha a izquierda).
+**Nota:** Este método típicamente devuelve los vértices en orden inverso (es decir, de derecha a izquierda).
 
 ----
 

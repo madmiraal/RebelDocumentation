@@ -90,19 +90,19 @@ El mensaje de error si la fuente JSON no fue analizada con éxito. Vea las const
 | *Getter* | get_result()      |
 +----------+-------------------+
 
-A :ref:`Variant<class_Variant>` containing the parsed JSON. Use :ref:`@GDScript.typeof<class_@GDScript_method_typeof>` or the ``is`` keyword to check if it is what you expect. For example, if the JSON source starts with curly braces (``{}``), a :ref:`Dictionary<class_Dictionary>` will be returned. If the JSON source starts with brackets (``[]``), an :ref:`Array<class_Array>` will be returned.
+Una :ref:`Variant<class_Variant>` que contiene el JSON analizado. Utilice :ref:`@GDScript.typeof<class_@GDScript_method_typeof>` o la palabra clave ``is`` para comprobar si es lo que espera. Por ejemplo, si la fuente de JSON comienza con llaves rizadas (``{}``), se devolverá un :ref:`Dictionary<class_Dictionary>`. Si la fuente de JSON comienza con paréntesis (``[]``), se devolverá un :ref:`Array<class_Array>`.
 
-**Note:** The JSON specification does not define integer or float types, but only a *number* type. Therefore, parsing a JSON text will convert all numerical values to :ref:`float<class_float>` types.
+**Nota:** La especificación JSON no define los tipos enteros o reales, sino sólo un tipo *number*. Por lo tanto, el análisis sintáctico de un texto JSON convertirá todos los valores numéricos a tipos :ref:`float<class_float>`.
 
-**Note:** JSON objects do not preserve key order like Rebel Engine dictionaries, thus, you should not rely on keys being in a certain order if a dictionary is constructed from JSON. In contrast, JSON arrays retain the order of their elements:
+**Nota:** Los objetos JSON no conservan el orden de las claves como los diccionarios Rebel Engine, por lo tanto, no se debe confiar en que las claves estén en un cierto orden si se construye un diccionario a partir de JSON. Por el contrario, los conjuntos de JSON conservan el orden de sus elementos:
 
 ::
 
-    var p = JSON.parse('["hello", "world", "!"]')
+    var p = JSON.parse('["hola", "mundo", "!"]')
     if typeof(p.result) == TYPE_ARRAY:
-        print(p.result[0]) # Prints "hello"
+        print(p.result[0]) # Imprime "hola"
     else:
-        push_error("Unexpected results.")
+        push_error("Resultados inesperados.")
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`

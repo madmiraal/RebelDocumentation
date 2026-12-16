@@ -172,7 +172,7 @@ For example, ``"Path2D/PathFollow2D/Sprite:texture:load_path"`` has 2 subnames.
 
 - :ref:`bool<class_bool>` **is_absolute** **(** **)**
 
-Devuelve ``true`` si la ruta del nodo es absoluta (en contraposición a la relativa), lo que significa que comienza con un carácter de barra inclinada (``/``). Las rutas de nodo absolutas pueden utilizarse para acceder al nodo raíz (``"/root"``) o a las autocargas (por ejemplo, ``"/global"`` si se registró un autocarga "global").
+Devuelve ``true`` si la ruta del nodo es absoluta (en contraposición a la relativa), lo que significa que comienza con un carácter de barra inclinada (``/``). Las rutas de nodo absolutas pueden utilizarse para acceder al nodo raíz (``"/root"``) o a las autocargas (es decir, ``"/global"`` si se registró un autocarga "global").
 
 ----
 

@@ -172,7 +172,7 @@ Obtiene la prioridad de este plugin para la extensión reconocida. Se preferirá
 
 - :ref:`Array<class_Array>` **get_recognized_extensions** **(** **)** |virtual|
 
-Obtiene la lista de extensiones de archivos para asociar con este cargador (sin distinción de mayúsculas y minúsculas). Por ejemplo, ``["obj"]``.
+Obtiene la lista de extensiones de archivos para asociar con este cargador (sin distinción de mayúsculas y minúsculas). Es decir, ``["obj"]``.
 
 ----
 
@@ -180,7 +180,7 @@ Obtiene la lista de extensiones de archivos para asociar con este cargador (sin 
 
 - :ref:`String<class_String>` **get_resource_type** **(** **)** |virtual|
 
-Gets the Rebel Engine resource type associated with this loader. e.g. ``"Mesh"`` or ``"Animation"``.
+Obtiene el tipo de recurso Rebel Engine asociado a este cargador. Es decir, ``"Mesh"`` o ``"Animation"``.
 
 ----
 

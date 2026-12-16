@@ -274,7 +274,7 @@ Devuelve ``true`` si esta MultiplayerAPI's :ref:`network_peer<class_MultiplayerA
 
 Método utilizado para la votación del MultiplayerAPI. Sólo tienes que preocuparte por esto si utilizas la anulación de :ref:`Node.custom_multiplayer<class_Node_property_custom_multiplayer>` o pones :ref:`SceneTree.multiplayer_poll<class_SceneTree_property_multiplayer_poll>` en ``false``. De forma predeterminada, :ref:`SceneTree<class_SceneTree>` sondeará su API multijugador por ti.
 
-**Nota:** Este método hace que se llamen RPC y RSET, por lo que se ejecutarán en el mismo contexto de esta función (por ejemplo, ``_process``, ``physics``, :ref:`Thread<class_Thread>`).
+**Nota:** Este método hace que se llamen RPC y RSET, por lo que se ejecutarán en el mismo contexto de esta función (es decir, ``_process``, ``physics``, :ref:`Thread<class_Thread>`).
 
 ----
 

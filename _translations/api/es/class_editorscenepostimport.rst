@@ -62,7 +62,7 @@ Method Descriptions
 
 - :ref:`String<class_String>` **get_source_file** **(** **)** |const|
 
-Devuelve la ruta del archivo de origen que se importó (por ejemplo, ``res://scene.dae``).
+Devuelve la ruta del archivo de origen que se importó (es decir, ``res://scene.dae``).
 
 ----
 

@@ -92,7 +92,7 @@ El nodo está desplazado a lo largo de la curva.
 | *Getter*  | get_lookahead()      |
 +-----------+----------------------+
 
-Cuánto hay que mirar por delante de la curva para calcular la tangente si el nodo está rotando. Por ejemplo, miradas hacia delante más cortas llevarán a rotaciones más rápidas.
+Cuánto hay que mirar por delante de la curva para calcular la tangente si el nodo está rotando. Es decir, miradas hacia delante más cortas llevarán a rotaciones más rápidas.
 
 ----
 

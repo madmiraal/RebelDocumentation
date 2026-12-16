@@ -555,7 +555,7 @@ Transforma ``global_point`` del espacio mundial al espacio local de este nodo.
 
 Cambia la posición del nodo por el desplazamiento dado :ref:`Vector3<class_Vector3>`.
 
-Observe que la traslación ``offset`` se ve afectada por la escala del nodo, de modo que si se escalara por ejemplo por ``(10, 1, 1)``, una traslación por un offset de ``(2, 0, 0)`` añadiría en realidad 20 (``2 * 10``) a la coordenada X.
+Observe que la traslación ``offset`` se ve afectada por la escala del nodo, de modo que si se escalara es decir ``(10, 1, 1)``, una traslación por un offset de ``(2, 0, 0)`` añadiría en realidad 20 (``2 * 10``) a la coordenada X.
 
 ----
 

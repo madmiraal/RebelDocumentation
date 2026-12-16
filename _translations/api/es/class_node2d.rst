@@ -337,7 +337,7 @@ Aplica una rotación al nodo, en radianes, a partir de su rotación actual.
 
 - :ref:`Vector2<class_Vector2>` **to_global** **(** :ref:`Vector2<class_Vector2>` local_point **)** |const|
 
-Transforma la posición local proporcionada en una posición en el espacio de coordenadas globales. Se espera que la entrada sea local en relación con el ``Node2D`` al que se llama. Por ejemplo, aplicar este método a las posiciones de los nodos hijos transformará correctamente sus posiciones en el espacio de coordenadas globales, pero aplicarlo a la propia posición de un nodo dará un resultado incorrecto, ya que incorporará la propia transformación del nodo en su posición global.
+Transforma la posición local proporcionada en una posición en el espacio de coordenadas globales. Se espera que la entrada sea local en relación con el ``Node2D`` al que se llama. Es decir, aplicar este método a las posiciones de los nodos hijos transformará correctamente sus posiciones en el espacio de coordenadas globales, pero aplicarlo a la propia posición de un nodo dará un resultado incorrecto, ya que incorporará la propia transformación del nodo en su posición global.
 
 ----
 
@@ -345,7 +345,7 @@ Transforma la posición local proporcionada en una posición en el espacio de co
 
 - :ref:`Vector2<class_Vector2>` **to_local** **(** :ref:`Vector2<class_Vector2>` global_point **)** |const|
 
-Transforma la posición global proporcionada en una posición en el espacio de coordenadas locales. La salida será local en relación con el ``Node2D`` al que se llama. Por ejemplo, es apropiado para determinar las posiciones de los nodos hijos, pero no es apropiado para determinar su propia posición en relación con su padre.
+Transforma la posición global proporcionada en una posición en el espacio de coordenadas locales. La salida será local en relación con el ``Node2D`` al que se llama. Es decir, es apropiado para determinar las posiciones de los nodos hijos, pero no es apropiado para determinar su propia posición en relación con su padre.
 
 ----
 

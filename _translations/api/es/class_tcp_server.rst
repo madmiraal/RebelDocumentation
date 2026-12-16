@@ -56,13 +56,13 @@ Devuelve ``true`` si el servidor está actualmente a la escucha de las conexione
 
 - :ref:`Error<enum_@GlobalScope_Error>` **listen** **(** :ref:`int<class_int>` port, :ref:`String<class_String>` bind_address="*" **)**
 
-Escucha en el ``port`` que se une a ``bind_address``.
+Escucha en el puerto ``port`` que se vincula a ``bind_address``.
 
-Si ``bind_address`` está configurado como ``"*"`` (por defecto), el servidor escuchará en todas las direcciones disponibles (tanto IPv4 como IPv6).
+Si ``bind_address`` está puesto como ``"*"`` (por defecto), el servidor escuchará en todas las direcciones disponibles (tanto IPv4 como IPv6).
 
-Si ``bind_address`` está configurado como ``"0.0.0.0"`` (para IPv4) o ``"::"`` (para IPv6), el servidor escuchará todas las direcciones disponibles que coincidan con ese tipo de IP.
+Si ``bind_address`` está puesto como ``"0.0.0.0"`` (para IPv4) o ``"::"`` (para IPv6), el servidor escuchará todas las direcciones disponibles que coincidan con ese tipo de IP.
 
-Si ``bind_address`` se establece en cualquier dirección válida (por ejemplo, ``"192.168.1.101"``, ``"::1"``, etc.), el servidor sólo escuchará en la interfaz con esas direcciones (o fallará si no existe una interfaz con la dirección indicada).
+Si ``bind_address`` se establece en cualquier dirección válida (es decir, ``"192.168.1.101"``, ``"::1"``, etc.), el servidor sólo escuchará en la interfaz con esas direcciones (o fallará si no existe una interfaz con la dirección indicada).
 
 ----
 

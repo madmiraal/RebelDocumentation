@@ -93,7 +93,7 @@ Method Descriptions
 
 - :ref:`Error<enum_@GlobalScope_Error>` **change_dir** **(** :ref:`String<class_String>` todir **)**
 
-Cambia el directorio actualmente abierto por el que se pasa como argumento. El argumento puede ser una ruta relativa al directorio actual (por ejemplo, ``newdir`` o ``../newdir``), o una ruta absoluta (por ejemplo, ``/tmp/newdir`` o ``res://somedir/newdir``).
+Cambia el directorio actualmente abierto por el que se pasa como argumento. El argumento puede ser una ruta relativa al directorio actual (por ejemplo, ``newdir`` o ``../newdir``), o una ruta absoluta (es decir, ``/tmp/newdir`` o ``res://somedir/newdir``).
 
 Devuelve una de las constantes del código :ref:`Error<enum_@GlobalScope_Error>` o si tiene éxito ``OK``.
 
@@ -153,7 +153,7 @@ Devuelve el índice de la unidad de disco del directorio abierto actualmente. Ve
 
 - :ref:`String<class_String>` **get_drive** **(** :ref:`int<class_int>` idx **)**
 
-On Windows, returns the name of the drive (partition) passed as an argument (e.g. ``C:``). On other platforms, or if the requested drive does not exist, the method returns an empty String.
+En Windows, devuelve el nombre de la unidad (partición) pasado como argumento (es decir, ``C:``). En otras plataformas, o si la unidad de disco solicitada no existe, el método devuelve un String vacío.
 
 ----
 

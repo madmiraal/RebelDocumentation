@@ -291,7 +291,7 @@ Si ``true``, el efecto de la luz se invierte, oscureciendo áreas y proyectando 
 | *Getter*  | get_param()      |
 +-----------+------------------+
 
-The size of the light in Rebel Engine units. Only considered in baked lightmaps and only if :ref:`light_bake_mode<class_Light_property_light_bake_mode>` is set to :ref:`BAKE_ALL<class_Light_constant_BAKE_ALL>`. Increasing this value will make the shadows appear blurrier. This can be used to simulate area lights to an extent.
+El tamaño de la luz en unidades Rebel Engine. Sólo disponible para :ref:`OmniLight<class_OmniLight>` y :ref:`SpotLight<class_SpotLight>`. Aumentar este valor hará que la luz se desvanezca más lentamente y que las sombras se vean más borrosas. Esto puede ser usado para simular las luces del área hasta cierto punto.
 
 ----
 

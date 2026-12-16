@@ -60,15 +60,15 @@ enum **PortalMode**:
 
 **Note:** If you attempt to delete a ``PORTAL_MODE_STATIC`` instance while the room graph is loaded (converted), it will unload the room graph and deactivate portal culling. This is because the **room graph** data has been invalidated. You will need to reconvert the rooms using the :ref:`RoomManager<class_RoomManager>` to activate the system again.
 
-- **PORTAL_MODE_DYNAMIC** = **1** --- Use for instances within rooms that will move but **not change room** - e.g. moving platforms.
+- **PORTAL_MODE_DYNAMIC** = **1** --- Úselo para instancias dentro de salas que se moverán pero **no cambiarán de sala**; es decir, plataformas móviles.
 
-**Note:** If you attempt to delete a ``PORTAL_MODE_DYNAMIC`` instance while the room graph is loaded (converted), it will unload the room graph and deactivate portal culling. This is because the **room graph** data has been invalidated. You will need to reconvert the rooms using the :ref:`RoomManager<class_RoomManager>` to activate the system again.
+**Nota:** Si intenta eliminar una instancia de ``PORTAL_MODE_DYNAMIC`` mientras el gráfico de salas está cargado (convertido), se descargará el gráfico de salas y se desactivará la eliminación de portales. Esto se debe a que los datos del **gráfico de salas** se han invalidado. Deberá volver a convertir las salas usando el :ref:`RoomManager<class_RoomManager>` para reactivar el sistema.
 
-- **PORTAL_MODE_ROAMING** = **2** --- Use for instances that will move **between** :ref:`Room<class_Room>`\ s - e.g. players.
+- **PORTAL_MODE_ROAMING** = **2** --- Úselo para instancias que se moverán **entre** :ref:`Room<class_Room>`\ s; es decir, jugadores.
 
-- **PORTAL_MODE_GLOBAL** = **3** --- Use for instances that will be frustum culled only - e.g. first person weapon, debug.
+- **PORTAL_MODE_GLOBAL** = **3** --- Utilizar para instancias que solo se eliminarán mediante frustum; es decir, armas en primera persona, depuración.
 
-- **PORTAL_MODE_IGNORE** = **4** --- Use for instances that will not be shown at all - e.g. **manual room bounds** (specified by prefix *'Bound\_'*).
+- **PORTAL_MODE_IGNORE** = **4** --- Úselo para casos que no se mostrarán en absoluto; es decir, **acotaciones manuales de habitación** (especificados por el prefijo *'Bound\_'*).
 
 Property Descriptions
 ---------------------

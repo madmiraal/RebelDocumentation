@@ -160,7 +160,7 @@ Devuelve el valor del eje dado para cosas como disparadores, touchpads, etc. que
 
 - :ref:`int<class_int>` **get_joystick_id** **(** **)** |const|
 
-Returns the ID of the joystick object bound to this. Every controller tracked by the :ref:`ARVRServer<class_ARVRServer>` that has buttons and axis will also be registered as a joystick within Rebel Engine. This means that all the normal joystick tracking and input mapping will work for buttons and axis found on the AR/VR controllers. This ID is purely offered as information so you can link up the controller with its joystick entry.
+Devuelve la identificación del objeto del joystick de mando unido a esto. Cada controlador rastreado por el :ref:`ARVRServer<class_ARVRServer>` que tiene botones y eje también será registrado como un joystick dentro de Rebel Engine. Esto significa que todo el seguimiento normal del joystick y el mapeo de entrada funcionará para los botones y el eje que se encuentran en los controladores AR/VR. Esta identificación se ofrece únicamente como información para poder enlazar el controlador con su entrada de joystick.
 
 ----
 

@@ -296,7 +296,7 @@ Method Descriptions
 
 - void **add_node** **(** :ref:`NodeType<enum_AnimationTreePlayer_NodeType>` type, :ref:`String<class_String>` id **)**
 
-Adds a ``type`` node to the graph with name ``id``.
+Agrega un nodo ``title`` para el gráfico con el nombre ``id``.
 
 ----
 

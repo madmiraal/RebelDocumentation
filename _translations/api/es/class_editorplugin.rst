@@ -578,7 +578,7 @@ Esto es para los editores que editan objetos basados en scripts. Puede devolver 
 
 - :ref:`EditorInterface<class_EditorInterface>` **get_editor_interface** **(** **)**
 
-Returns the :ref:`EditorInterface<class_EditorInterface>` object that gives you control over Rebel Engine editor's window and its functionalities.
+Devuelve el objeto :ref:`EditorInterface<class_EditorInterface>` que le da el control sobre la ventana del editor de Rebel Engine y sus funcionalidades.
 
 ----
 
@@ -606,9 +606,9 @@ Ideally, the plugin icon should be white with a transparent background and 16x16
 
 - :ref:`String<class_String>` **get_plugin_name** **(** **)** |virtual|
 
-Override this method in your plugin to provide the name of the plugin when displayed in the Rebel Engine editor.
+Sobrescribe este método en tu plugin para proporcionar el nombre del plugin cuando se muestra en el editor de Rebel Engine.
 
-For main screen plugins, this appears at the top of the screen, to the right of the "2D", "3D", "Script", and "AssetLib" buttons.
+Para los plugins de la pantalla principal, esto aparece en la parte superior de la pantalla, a la derecha de los botones "2D", "3D", "Script" y "AssetLib".
 
 ----
 

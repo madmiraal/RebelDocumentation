@@ -16,39 +16,39 @@ Clase de ayuda para implementar un servidor DTLS.
 Description
 -----------
 
-Esta clase se utiliza para almacenar el estado de un servidor DTLS. Al :ref:`setup<class_DTLSServer_method_setup>` convierte los :ref:`PacketPeerUDP<class_PacketPeerUDP>` conectados a :ref:`PacketPeerDTLS<class_PacketPeerDTLS>` aceptándolos a través del :ref:`take_connection<class_DTLSServer_method_take_connection>` como clientes DTLS. Bajo el capó, esta clase se utiliza para almacenar el estado de DTLS y las cookies del servidor. La razón por la que el estado y las cookies son necesarios está fuera del alcance de esta documentación.
+This class is used to store the state of a DTLS server. Upon :ref:`setup<class_DTLSServer_method_setup>` it converts connected :ref:`PacketPeerUDP<class_PacketPeerUDP>` to :ref:`PacketPeerDTLS<class_PacketPeerDTLS>` accepting them via :ref:`take_connection<class_DTLSServer_method_take_connection>` as DTLS clients. Under the hood, this class is used to store the DTLS state and cookies of the server. The reason of why the state and cookies are needed is outside of the scope of this documentation.
 
-A continuación un pequeño ejemplo de cómo utilizarlo:
+Below a small example of how to use it:
 
 ::
 
     # server.gd
     extends Node
     
-    var dtlsServidor := DTLSServer.new()
-    var udpServidor := UDPServer.new()
-    var pares = []
+    var dtls := DTLSServer.new()
+    var server := UDPServer.new()
+    var peers = []
     
     func _ready():
-        UDPServidor.listen(4242)
-        var clave = load("clave.key") # Tu clave privada.
-        var certificado = load("certificado.crt") # Tu certificado X509.
-        dtlsServidor.setup(clave, certificado)
+        server.listen(4242)
+        var key = load("key.key") # Your private key.
+        var cert = load("cert.crt") # Your X509 certificate.
+        dtls.setup(key, cert)
     
     func _process(delta):
-        while udpServidor.is_connection_available():
-            var par : PacketPeerUDP = udpServidor.take_connection()
-            var dtls_par : PacketPeerDTLS = dtlsServidor.take_connection(par)
-            if dtls_par.get_status() != PacketPeerDTLS.STATUS_HANDSHAKING:
-                continue # Es normal que aproximadamente la mitad de las conexiones fallen debido al intercambio de cookies.
-            print("Par conectado!")
-            pares.append(dtls_par)
-        for p in pares:
-            p.poll() # Debe hacer poll para actualizar el estado.
+        while server.is_connection_available():
+            var peer : PacketPeerUDP = server.take_connection()
+            var dtls_peer : PacketPeerDTLS = dtls.take_connection(peer)
+            if dtls_peer.get_status() != PacketPeerDTLS.STATUS_HANDSHAKING:
+                continue # It is normal that 50% of the connections fails due to cookie exchange.
+            print("Peer connected!")
+            peers.append(dtls_peer)
+        for p in peers:
+            p.poll() # Must poll to update the state.
             if p.get_status() == PacketPeerDTLS.STATUS_CONNECTED:
                 while p.get_available_packet_count() > 0:
-                    print("Mensaje recibido desde el cliente: %s" % p.get_packet().get_string_from_utf8())
-                    p.put_packet("Hola cliente DTLS".to_utf8())
+                    print("Received message from client: %s" % p.get_packet().get_string_from_utf8())
+                    p.put_packet("Hello DTLS client".to_utf8())
 
 ::
 
@@ -57,21 +57,21 @@ A continuación un pequeño ejemplo de cómo utilizarlo:
     
     var dtls := PacketPeerDTLS.new()
     var udp := PacketPeerUDP.new()
-    var conectado = false
+    var connected = false
     
     func _ready():
         udp.connect_to_host("127.0.0.1", 4242)
-        dtls.connect_to_peer(udp, false) # Usa verdadero en producción para la validación del certifícado!
+        dtls.connect_to_peer(udp, false) # Use true in production for certificate validation!
     
     func _process(delta):
         dtls.poll()
         if dtls.get_status() == PacketPeerDTLS.STATUS_CONNECTED:
-            if !conectado:
-                # Intenta conectar con el servidor
-                dtls.put_packet("La respuesta es ... 42!".to_utf8())
+            if !connected:
+                # Try to contact server
+                dtls.put_packet("The answer is 42!".to_utf8())
             while dtls.get_available_packet_count() > 0:
-                print("Conectado: %s" % dtls.get_packet().get_string_from_utf8())
-                conectado = true
+                print("Connected: %s" % dtls.get_packet().get_string_from_utf8())
+                connected = true
 
 Methods
 -------

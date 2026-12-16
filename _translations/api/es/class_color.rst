@@ -1054,12 +1054,12 @@ Poniendo ``with_alpha`` en ``false`` se excluye el alfa de la cadena hexadecimal
 
 - :ref:`int<class_int>` **to_rgba32** **(** **)**
 
-Returns the color converted to a 32-bit integer in RGBA format (each byte represents a color channel). RGBA is Rebel Engine's default format.
+Devuelve el entero de 32-bit del color en formato RGBA (cada byte representa un componente del perfil RGBA). RGBA es el formato por defecto de Rebel Engine.
 
 ::
 
-    var color = Color(1, 0.5, 0.2)
-    print(color.to_rgba32()) # Prints 4286526463
+    var c = Color(1, 0.5, 0.2)
+    print(c.to_rgba32()) # Imprime 4286526463
 
 ----
 
@@ -1067,12 +1067,12 @@ Returns the color converted to a 32-bit integer in RGBA format (each byte repres
 
 - :ref:`int<class_int>` **to_rgba64** **(** **)**
 
-Returns the color converted to a 64-bit integer in RGBA format (each word represents a color channel). RGBA is Rebel Engine's default format.
+Devuelve el entero de 64-bit del color en formato RGBA (cada palabra representa un componente del perfil RGBA). RGBA es el formato por defecto de Rebel Engine.
 
 ::
 
-    var color = Color(1, 0.5, 0.2)
-    print(color.to_rgba64()) # Prints -140736629309441
+    var c = Color(1, 0.5, 0.2)
+    print(c.to_rgba64()) # Imprime -140736629309441
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`

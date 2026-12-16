@@ -170,7 +170,7 @@ Specifies an optional second set of UV coordinates to use for the *next* vertex.
 
 - void **add_vertex** **(** :ref:`Vector3<class_Vector3>` vertex **)**
 
-Especifica la posición del vértice actual. Debe ser llamado después de especificar otras propiedades del vértice (por ejemplo, Color, UV).
+Especifica la posición del vértice actual. Debe ser llamado después de especificar otras propiedades del vértice (es decir, Color, UV).
 
 ----
 
@@ -196,7 +196,7 @@ Append vertices from a given :ref:`Mesh<class_Mesh>` surface onto the current ve
 
 - void **begin** **(** :ref:`PrimitiveType<enum_Mesh_PrimitiveType>` primitive **)**
 
-Llamado antes de añadir cualquier vértice. Toma el tipo primitivo como argumento (por ejemplo, :ref:`Mesh.PRIMITIVE_TRIANGLES<class_Mesh_constant_PRIMITIVE_TRIANGLES>`).
+Llamado antes de añadir cualquier vértice. Toma el tipo primitivo como argumento (es decir, :ref:`Mesh.PRIMITIVE_TRIANGLES<class_Mesh_constant_PRIMITIVE_TRIANGLES>`).
 
 ----
 

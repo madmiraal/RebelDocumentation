@@ -11,18 +11,18 @@ AnimatedTexture
 
 **Inherits:** :ref:`Texture<class_Texture>` **<** :ref:`Resource<class_Resource>` **<** :ref:`Reference<class_Reference>` **<** :ref:`Object<class_Object>`
 
-Textura de conexión para animaciones simples basadas en fotogramas.
+Textura de apoderado para animaciones simples basadas en fotogramas.
 
 Description
 -----------
 
-``AnimatedTexture`` is a resource format for frame-based animations, where multiple textures can be chained automatically with a predefined delay for each frame. Unlike :ref:`AnimationPlayer<class_AnimationPlayer>` or :ref:`AnimatedSprite<class_AnimatedSprite>`, it isn't a :ref:`Node<class_Node>`, but has the advantage of being usable anywhere a :ref:`Texture<class_Texture>` resource can be used, e.g. in a :ref:`TileSet<class_TileSet>`.
+``AnimatedTexture`` es un formato de recursos para animaciones basadas en fotogramas, en el que se pueden encadenar múltiples texturas automáticamente con un retardo predefinido para cada fotograma. A diferencia de :ref:`AnimationPlayer<class_AnimationPlayer>` o :ref:`AnimatedSprite<class_AnimatedSprite>`, no es un :ref:`Node<class_Node>`, pero tiene la ventaja de ser utilizable en cualquier lugar donde se pueda usar un recurso :ref:`Texture<class_Texture>`, es decir, en un :ref:`TileSet<class_TileSet>`.
 
-The playback of the animation is controlled by the :ref:`fps<class_AnimatedTexture_property_fps>` property as well as each frame's optional delay (see :ref:`set_frame_delay<class_AnimatedTexture_method_set_frame_delay>`). The animation loops, i.e. it will restart at frame 0 automatically after playing the last frame.
+La reproducción de la animación está controlada por la propiedad :ref:`fps<class_AnimatedTexture_property_fps>`, así como por el retardo opcional de cada fotograma (consulte :ref:`set_frame_delay<class_AnimatedTexture_method_set_frame_delay>`). La animación se repite, es decir, se reiniciará en el fotograma 0 automáticamente tras reproducir el último fotograma.
 
-``AnimatedTexture`` currently requires all frame textures to have the same size, otherwise the bigger ones will be cropped to match the smallest one.
+``AnimatedTexture`` actualmente requiere que todas las texturas de los fotogramas tengan el mismo tamaño, de lo contrario las más grandes serán recortadas para que coincidan con la más pequeña.
 
-**Note:** AnimatedTexture doesn't support using :ref:`AtlasTexture<class_AtlasTexture>`\ s. Each frame needs to be a separate :ref:`Texture<class_Texture>`.
+**Nota:** AnimatedTexture no admite no admite utilizar :ref:`AtlasTexture<class_AtlasTexture>`. Cada fotograma necesita ser una :ref:`Texture<class_Texture>` separada.
 
 Properties
 ----------
@@ -59,7 +59,7 @@ Constants
 
 .. _class_AnimatedTexture_constant_MAX_FRAMES:
 
-- **MAX_FRAMES** = **256** --- The maximum number of frames supported by ``AnimatedTexture``. If you need more frames in your animation, use :ref:`AnimationPlayer<class_AnimationPlayer>` or :ref:`AnimatedSprite<class_AnimatedSprite>`.
+- **MAX_FRAMES** = **256** --- El número máximo de fotogramas soportados por ``AnimatedTexture``. Si necesitas más fotogramas en tu animación, utiliza :ref:`AnimationPlayer<class_AnimationPlayer>` o :ref:`AnimatedSprite<class_AnimatedSprite>`.
 
 Property Descriptions
 ---------------------
@@ -90,7 +90,7 @@ Establece el fotograma actualmente visible de la textura.
 | *Getter*  | get_fps()      |
 +-----------+----------------+
 
-Velocidad de animación en fotogramas por segundo. Este valor define el intervalo de tiempo por defecto entre dos fotogramas de la animación, y por lo tanto la duración total del bucle de animación basado en la propiedad :ref:`frames<class_AnimatedTexture_property_frames>`. Un valor de 0 significa que no hay un número predefinido de fotogramas por segundo, la animación se reproducirá de acuerdo con el retardo de fotogramas de cada fotograma (ver :ref:`set_frame_delay<class_AnimatedTexture_method_set_frame_delay>`).
+Velocidad de animación en fotogramas por segundo. Este valor define el intervalo de tiempo por defecto entre dos fotogramas de la animación, y por lo tanto la duración total del bucle de animación basado en la propiedad :ref:`frames<class_AnimatedTexture_property_frames>`. Un valor de 0 significa que no hay un número predefinido de fotogramas por segundo, la animación se reproducirá de acuerdo con el retardo de fotogramas de cada fotograma (consulte :ref:`set_frame_delay<class_AnimatedTexture_method_set_frame_delay>`).
 
 Por ejemplo, una animación con 8 fotogramas, sin retardo de fotograma y un valor ``fps`` de 2 se ejecutará durante 4 segundos, y cada fotograma durará 0,5 segundos.
 
@@ -157,7 +157,7 @@ Devuelve el valor de retardo del fotograma dado.
 
 - :ref:`Texture<class_Texture>` **get_frame_texture** **(** :ref:`int<class_int>` frame **)** |const|
 
-Returns the given frame's :ref:`Texture<class_Texture>`.
+Devuelve la :ref:`Texture<class_Texture>` del fotograma dado.
 
 ----
 
@@ -182,9 +182,9 @@ Por ejemplo, para una animación con 3 cuadros, 2 FPS y un retardo de fotograma 
 
 - void **set_frame_texture** **(** :ref:`int<class_int>` frame, :ref:`Texture<class_Texture>` texture **)**
 
-Assigns a :ref:`Texture<class_Texture>` to the given frame. Frame IDs start at 0, so the first frame has ID 0, and the last frame of the animation has ID :ref:`frames<class_AnimatedTexture_property_frames>` - 1.
+Asigna una :ref:`Texture<class_Texture>` al fotograma dado. Los ID de los fotogramas empiezan en 0, así que el primer fotograma tiene ID 0, y el último fotograma de la animación tiene ID :ref:`frames<class_AnimatedTexture_property_frames>` - 1.
 
-You can define any number of textures up to :ref:`MAX_FRAMES<class_AnimatedTexture_constant_MAX_FRAMES>`, but keep in mind that only frames from 0 to :ref:`frames<class_AnimatedTexture_property_frames>` - 1 will be part of the animation.
+Puedes definir cualquier número de texturas hasta :ref:`MAX_FRAMES<class_AnimatedTexture_constant_MAX_FRAMES>`, pero ten en cuenta que sólo los fotogramas de 0 a :ref:`frames<class_AnimatedTexture_property_frames>` - 1 formarán parte de la animación.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`

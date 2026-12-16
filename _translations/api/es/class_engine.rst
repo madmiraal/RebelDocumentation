@@ -85,7 +85,7 @@ Property Descriptions
 | *Getter*  | is_editor_hint()       |
 +-----------+------------------------+
 
-If ``true``, the script is currently running inside the editor. This is useful for ``tool`` scripts to conditionally draw editor helpers, or prevent accidentally running "game" code that would affect the scene state while in the editor:
+Si ``true``, el script se está ejecutando actualmente dentro del editor. Esto es útil para que los scripts de ``tool`` dibujen condicionalmente los ayudantes del editor o eviten ejecutar accidentalmente código de "juego" que afectaría el estado de la escena mientras se está en el editor:
 
 ::
 
@@ -94,9 +94,9 @@ If ``true``, the script is currently running inside the editor. This is useful f
     else:
         simulate_physics()
 
-See :doc:`Running code in the editor </tutorials/plugins/running_code_in_the_editor>` in the documentation for more information.
+Consulte :doc:`Ejecutar código en el editor </tutorials/plugins/running_code_in_the_editor>` en la documentación para obtener más información.
 
-**Note:** To detect whether the script is run from an editor *build* (e.g. when pressing ``F5``), use :ref:`OS.has_feature<class_OS_method_has_feature>` with the ``"editor"`` argument instead. ``OS.has_feature("editor")`` will evaluate to ``true`` both when the code is running in the editor and when running the project from the editor, but it will evaluate to ``false`` when the code is run from an exported project.
+**Nota:** Para detectar si el script se ejecuta desde una compilación del editor (es decir, al presionar ``F5``), use :ref:`OS.has_feature<class_OS_method_has_feature>` con el argumento ``"editor"``. ``OS.has_feature("editor")`` se evaluará como ``true`` tanto cuando el código se ejecuta en el editor como cuando se ejecuta el proyecto desde el editor, pero se evaluará como ``false`` cuando el código se ejecuta desde un proyecto exportado.
 
 ----
 
@@ -263,7 +263,7 @@ Returns the total number of frames passed since engine initialization which is a
 
 - :ref:`Dictionary<class_Dictionary>` **get_license_info** **(** **)** |const|
 
-Returns Dictionary of licenses used by Rebel Engine and included third party components.
+Devuelve el diccionario de licencias utilizado por Rebel Engine e incluye componentes de terceros.
 
 ----
 
@@ -271,7 +271,7 @@ Returns Dictionary of licenses used by Rebel Engine and included third party com
 
 - :ref:`String<class_String>` **get_license_text** **(** **)** |const|
 
-Returns Rebel Engine license text.
+Devuelve el texto de la licencia de Rebel Engine.
 
 ----
 
@@ -311,7 +311,7 @@ Devuelve la fracción a través de la marca de la física actual en la que estam
 
 - :ref:`Object<class_Object>` **get_singleton** **(** :ref:`String<class_String>` name **)** |const|
 
-Returns a global singleton with given ``name``. Often used for plugins on Android.
+Devuelve un singleton global con un ``name`` dado. A menudo se utiliza para los plugins en Android.
 
 ----
 

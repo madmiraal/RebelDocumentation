@@ -1164,7 +1164,7 @@ El color de las partículas de rastro variará a lo largo de esta :ref:`Gradient
 | *Getter*  | get_trail_divisor()      |
 +-----------+--------------------------+
 
-El emisor emitirá ``amount`` dividido por ``trail_divisor`` partículas. Las partículas restantes se utilizarán como rastro(s).
+Emitter will emit ``amount`` divided by ``trail_divisor`` particles. The remaining particles will be used as trails.
 
 ----
 

@@ -88,7 +88,7 @@ Method Descriptions
 
 - void **add_node** **(** :ref:`String<class_String>` name, :ref:`AnimationNode<class_AnimationNode>` node, :ref:`Vector2<class_Vector2>` position=Vector2( 0, 0 ) **)**
 
-Añade un nuevo nodo al grafico. La ``position`` es usado para la visualizacion en el editor.
+Añade un nuevo nodo al gráfico. La ``position`` es usado para la visualización en el editor.
 
 ----
 
@@ -232,7 +232,7 @@ Renombra en nodo dado.
 
 - void **replace_node** **(** :ref:`String<class_String>` name, :ref:`AnimationNode<class_AnimationNode>` node **)**
 
-Replaces the node and keeps its transitions unchanged.
+Remplaza el nodo y mantiene sus transiciones no modificadas.
 
 ----
 

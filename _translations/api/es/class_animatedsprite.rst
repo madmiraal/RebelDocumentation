@@ -16,9 +16,9 @@ Nodo Sprite que puede usar múltiples texturas para la animación.
 Description
 -----------
 
-Animations are created using a :ref:`SpriteFrames<class_SpriteFrames>` resource, which can be configured in the editor via the SpriteFrames panel.
+Las animaciones se crean utilizando un recurso de :ref:`SpriteFrames<class_SpriteFrames>`, los cuales pueden ser configurados en el editor por medio del panel SpriteFrames.
 
-**Note:** You can associate a set of normal maps by creating additional :ref:`SpriteFrames<class_SpriteFrames>` resources with a ``_normal`` suffix. For example, having 2 :ref:`SpriteFrames<class_SpriteFrames>` resources ``run`` and ``run_normal`` will make it so the ``run`` animation uses the normal map.
+**Nota:** Puede asociar un conjunto de mapas usuales creando recursos :ref:`SpriteFrames<class_SpriteFrames>` adicionales con un sufijo ``_normal``. Por ejemplo, teniendo 2 recursos :ref:`SpriteFrames<class_SpriteFrames>` ``run`` y ``run_normal`` lo creará tal que la animación ``run`` utiliza el mapa normal.
 
 Tutorials
 ---------
@@ -169,7 +169,7 @@ El índice del cuadro de animación mostrado.
 | *Getter* | get_sprite_frames()      |
 +----------+--------------------------+
 
-El recurso :ref:`SpriteFrames<class_SpriteFrames>` que contiene la(s) animación(es).
+El recurso :ref:`SpriteFrames<class_SpriteFrames>` que contiene fotogramas y datos de animación.
 
 ----
 

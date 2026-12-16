@@ -18,44 +18,46 @@ Clase base abstracta para el bucle principal del juego.
 Description
 -----------
 
-``MainLoop`` is the abstract base class for a Rebel Engine project's game loop. It is inherited by :ref:`SceneTree<class_SceneTree>`, which is the default game loop implementation used in Rebel Engine projects, though it is also possible to write and use one's own ``MainLoop`` subclass instead of the scene tree.
+``MainLoop`` es la clase base abstracta para el bucle de juego de un proyecto Rebel Engine. Es heredada por :ref:`SceneTree<class_SceneTree>`, que es la implementación por defecto del bucle del juego usado en los proyectos de Rebel Engine, aunque también es posible escribir y usar su propia subclase ``MainLoop`` en lugar del árbol de la escena.
 
-Upon the application start, a ``MainLoop`` implementation must be provided to the OS; otherwise, the application will exit. This happens automatically (and a :ref:`SceneTree<class_SceneTree>` is created) unless a main :ref:`Script<class_Script>` is provided from the command line (with e.g. ``rebel -s my_loop.gd``, which should then be a ``MainLoop`` implementation.
+Al iniciar la aplicación, se debe proporcionar una implementación ``MainLoop`` al SO; de lo contrario, la aplicación terminará. Esto sucede automáticamente (y se crea un :ref:`SceneTree<class_SceneTree>`) a menos que se proporcione un :ref:`Script<class_Script>` principal desde la línea de comandos (con, es decir, ``godot -s my_loop.gd``, que entonces debería ser una implementación ``MainLoop``.
 
-Here is an example script implementing a simple ``MainLoop``:
+Aquí hay un ejemplo de script que implementa un simple ``MainLoop``:
+
+**Arreglame:** Ya no es válido después de la división del DisplayServer y la re-factorización de la entrada.
 
 ::
 
     extends MainLoop
     
-    var time_elapsed = 0
-    var keys_typed = []
-    var quit = false
+    var tiempo_pasado = 0
+    var teclas_escritas = []
+    var quitar = false
     
     func _initialize():
-        print("Initialized:")
-        print("  Starting time: %s" % str(time_elapsed))
+        print("Iniciado:")
+        print("  Tiempo de comienzo: %s" % str(tiempo_pasado))
     
     func _idle(delta):
         time_elapsed += delta
-        # Return true to end the main loop.
-        return quit
+        # Devuelve verdadero al finalizar el bucle principal.
+        return quitar
     
     func _input_event(event):
-        # Record keys.
+        # Graba claves.
         if event is InputEventKey and event.pressed and !event.echo:
-            keys_typed.append(OS.get_scancode_string(event.scancode))
-            # Quit on Escape press.
-            if event.scancode == KEY_ESCAPE:
-                quit = true
-        # Quit on any mouse click.
+            keys_typed.append(OS.get_keycode_string(event.keycode))
+            # Sale del bucle si se pulsa Escape.
+            if event.keycode == KEY_ESCAPE:
+                quitar = true
+        # Si se pulsa cualquier click con el ratón.
         if event is InputEventMouseButton:
-            quit = true
+            quitar = true
     
     func _finalize():
-        print("Finalized:")
-        print("  End time: %s" % str(time_elapsed))
-        print("  Keys typed: %s" % var2str(keys_typed))
+        print("Finalizado:")
+        print("  Tiempo final: %s" % str(tiempo_pasado))
+        print("  Teclas pulsadas:  %s" % var2str(keys_typed))
 
 Methods
 -------
@@ -146,17 +148,17 @@ Implementado en todas las plataformas.
 
 Implementado en todas las plataformas.
 
-- **NOTIFICATION_WM_QUIT_REQUEST** = **1006** --- Notification received from the OS when a quit request is sent (e.g. closing the window with a "Close" button or Alt+F4).
+- **NOTIFICATION_WM_QUIT_REQUEST** = **1006** --- Notificación recibida del sistema operativo cuando se envía una solicitud de cierre (es decir, cerrando la ventana con un botón de "Cerrar" o ``Alt + F4``).
 
-Implemented on desktop platforms.
+Implementado en plataformas de escritorio.
 
-- **NOTIFICATION_WM_GO_BACK_REQUEST** = **1007** --- Notificación recibida del sistema operativo cuando se envía una solicitud de retroceso (por ejemplo, pulsando el botón "Back" en Android).
+- **NOTIFICATION_WM_GO_BACK_REQUEST** = **1007** --- Notificación recibida del sistema operativo cuando se envía una solicitud de retroceso (es decir, pulsando el botón "Back" en Android).
 
 Específico de la plataforma Android.
 
-- **NOTIFICATION_WM_UNFOCUS_REQUEST** = **1008** --- Notification received from the OS when an unfocus request is sent (e.g. another OS window wants to take the focus).
+- **NOTIFICATION_WM_UNFOCUS_REQUEST** = **1008** --- Notificación recibida del sistema operativo cuando se envía una solicitud de no foco (es decir, una ventana del SO desea tomar el foco).
 
-No supported platforms currently send this notification.
+Actualmente las plataformas no admitieron enviar esta notificación.
 
 - **NOTIFICATION_OS_MEMORY_WARNING** = **1009** --- Notificación recibida del sistema operativo cuando la aplicación supera su memoria asignada.
 
@@ -168,13 +170,13 @@ Específico de la plataforma iOS.
 
 Específico de la plataforma MacOS.
 
-- **NOTIFICATION_CRASH** = **1012** --- Notification received from Rebel Engine's crash handler when the engine is about to crash.
+- **NOTIFICATION_CRASH** = **1012** --- Notificación recibida del controlador de fallos de Rebel Engine cuando el motor está a punto de fallar.
 
-Implemented on desktop platforms if the crash handler is enabled.
+Implementado en las plataformas de escritorio si el manejador de fallos está habilitado.
 
-- **NOTIFICATION_OS_IME_UPDATE** = **1013** --- Notificación recibida del sistema operativo cuando se produce una actualización del motor del método de entrada (por ejemplo, cambio de la posición del cursor de la IME o de la string de composición).
+- **NOTIFICATION_OS_IME_UPDATE** = **1013** --- Notificación recibida del sistema operativo cuando se produce una actualización del motor del método de entrada (es decir, cambio de la posición del cursor de la IME o de la string de composición).
 
-Específico de la plataforma MacOS.
+Específico de la plataforma macOS.
 
 - **NOTIFICATION_APP_RESUMED** = **1014** --- Notification received from the OS when the app is resumed.
 
@@ -259,7 +261,7 @@ If implemented, the method must return a boolean value. ``true`` ends the main l
 
 - void **finish** **(** **)**
 
-Should not be called manually, override :ref:`_finalize<class_MainLoop_method__finalize>` instead.
+No debe llamarse manualmente, en su lugar, anular :ref:`_finalize<class_MainLoop_method__finalize>`.
 
 ----
 
@@ -267,7 +269,7 @@ Should not be called manually, override :ref:`_finalize<class_MainLoop_method__f
 
 - :ref:`bool<class_bool>` **idle** **(** :ref:`float<class_float>` delta **)**
 
-Should not be called manually, override :ref:`_idle<class_MainLoop_method__idle>` instead.
+No se debe llamar manualmente, anular :ref:`_idle<class_MainLoop_method__idle>` en su lugar.
 
 ----
 
@@ -275,7 +277,7 @@ Should not be called manually, override :ref:`_idle<class_MainLoop_method__idle>
 
 - void **init** **(** **)**
 
-Should not be called manually, override :ref:`_initialize<class_MainLoop_method__initialize>` instead.
+No se debe llamar manualmente, anular :ref:`_initialize<class_MainLoop_method__initialize>` en su lugar.
 
 ----
 
@@ -283,7 +285,7 @@ Should not be called manually, override :ref:`_initialize<class_MainLoop_method_
 
 - void **input_event** **(** :ref:`InputEvent<class_InputEvent>` event **)**
 
-Should not be called manually, override :ref:`_input_event<class_MainLoop_method__input_event>` instead.
+No se debe llamar manualmente, anular :ref:`_input_event<class_MainLoop_method__input_event>` en su lugar.
 
 ----
 
@@ -291,7 +293,7 @@ Should not be called manually, override :ref:`_input_event<class_MainLoop_method
 
 - void **input_text** **(** :ref:`String<class_String>` text **)**
 
-Should not be called manually, override :ref:`_input_text<class_MainLoop_method__input_text>` instead.
+No se debe llamar manualmente, anular :ref:`_input_text<class_MainLoop_method__input_text>` en su lugar.
 
 ----
 
@@ -299,7 +301,7 @@ Should not be called manually, override :ref:`_input_text<class_MainLoop_method_
 
 - :ref:`bool<class_bool>` **iteration** **(** :ref:`float<class_float>` delta **)**
 
-Should not be called manually, override :ref:`_iteration<class_MainLoop_method__iteration>` instead.
+No se debe llamar manualmente, anular :ref:`_iteration<class_MainLoop_method__iteration>` en su lugar.
 
 .. |virtual| replace:: :abbr:`virtual (This method should typically be overridden by the user to have any effect.)`
 .. |const| replace:: :abbr:`const (This method has no side effects. It doesn't modify any of the instance's member variables.)`

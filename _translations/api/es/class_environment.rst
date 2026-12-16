@@ -16,7 +16,7 @@ Recurso para nodos del entorno (como :ref:`WorldEnvironment<class_WorldEnvironme
 Description
 -----------
 
-Resource for environment nodes (like :ref:`WorldEnvironment<class_WorldEnvironment>`) that define multiple environment operations (such as background :ref:`Sky<class_Sky>` or :ref:`Color<class_Color>`, ambient light, fog, depth-of-field...). These parameters affect the final render of the scene. The order of these operations is:
+Resource for environment nodes (like :ref:`WorldEnvironment<class_WorldEnvironment>`) that define multiple environment operations (such as background :ref:`Sky<class_Sky>` or :ref:`Color<class_Color>`, ambient light, fog, depth-of-field…). These parameters affect the final render of the scene. The order of these operations is:
 
 - Depth of Field Blur
 
@@ -260,7 +260,7 @@ It can only be safely used in fully-interior scenes (no visible sky or sky refle
 
 - **BG_SKY** = **2** --- Muestra un cielo definido por el usuario en el fondo.
 
-- **BG_COLOR_SKY** = **3** --- Clears the background using a custom clear color and allows defining a sky for shading and reflection. This mode is slightly faster than :ref:`BG_SKY<class_Environment_constant_BG_SKY>` and should be preferred in scenes where reflections can be visible, but the sky itself never is (e.g. top-down camera).
+- **BG_COLOR_SKY** = **3** --- Vacía el fondo con un color personalizado y permite definir un cielo para sombreado y reflexión. Este modo es ligeramente más rápido que :ref:`BG_SKY<class_Environment_constant_BG_SKY>` y se recomienda en escenas donde se aprecian reflejos, pero el cielo nunca es visible (es decir, con una cámara cenital).
 
 - **BG_CANVAS** = **4** --- Muestra una :ref:`CanvasLayer<class_CanvasLayer>` en el fondo.
 
@@ -1721,7 +1721,7 @@ La exposición predeterminada que se utiliza para el mapeo de tonos.
 | *Getter*  | get_tonemapper()      |
 +-----------+-----------------------+
 
-The tonemapping mode to use. Tonemapping is the process that "converts" HDR values to be suitable for rendering on a LDR display. (Rebel Engine doesn't support rendering on HDR displays yet.)
+El modo de mapeo de tonos a utilizar. El "tonemapping" es el proceso que "convierte" los valores HDR para que sean adecuados para su representación en una pantalla LDR. (Rebel Engine todavía no soporta la renderización en pantallas HDR.)
 
 ----
 

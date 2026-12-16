@@ -210,7 +210,7 @@ enum **CursorShape**:
 
 - **CURSOR_WAIT** = **4** --- Espera el cursor. Indica que la aplicación está ocupada realizando una operación. La forma del cursor indica que la aplicación sigue siendo utilizable durante la operación.
 
-- **CURSOR_BUSY** = **5** --- Cursor ocupado. Indica que la aplicación está ocupada realizando una operación. Esta forma de cursor denota que la aplicación no es utilizable durante la operación (por ejemplo, algo está bloqueando su hilo principal).
+- **CURSOR_BUSY** = **5** --- Cursor ocupado. Indica que la aplicación está ocupada realizando una operación. Esta forma de cursor denota que la aplicación no es utilizable durante la operación (es decir, algo está bloqueando su hilo principal).
 
 - **CURSOR_DRAG** = **6** --- Cursor de arrastre. Normalmente se muestra cuando se arrastra algo.
 

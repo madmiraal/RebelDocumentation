@@ -220,15 +220,15 @@ Constants
 
 - **PI** = **3.141593** --- Constante que representa cuántas veces el diámetro de un círculo se encuentra contenido en su perímetro.Esto equivale a ``TAU / 2``.
 
-- **TAU** = **6.283185** --- The circle constant, the circumference of the unit circle in radians. This is equivalent to ``PI * 2``, or 360 degrees in rotations.
+- **TAU** = **6.283185** --- La constante del círculo, la circunferencia de la unidad círculo en radianes. Esto es equivalente a ``PI * 2``, o 360 grados de rotación.
 
-- **INF** = **inf** --- Positive floating-point infinity. This is the result of floating-point division when the divisor is ``0.0``. For negative infinity, use ``-INF``. Dividing by ``-0.0`` will result in negative infinity if the numerator is positive, so dividing by ``0.0`` is not the same as dividing by ``-0.0`` (despite ``0.0 == -0.0`` returning ``true``).
+- **INF** = **inf** --- Infinito positivo de punto flotante. Este es el resultado de la división de punto flotante cuando el divisor es ``0.0``. Para infinito negativo, utilice ``-INF``. Dividiendo por ``-0.0`` dará como resultado un infinito negativo si el numerador es positivo, por lo que dividir por ``0.0`` no es lo mismo que dividir entre ``-0.0`` (a pesar que ``0.0 == -0.0`` devolviendo ``true``).
 
-**Note:** Numeric infinity is only a concept with floating-point numbers, and has no equivalent for integers. Dividing an integer number by ``0`` will not result in :ref:`INF<class_@GDScript_constant_INF>` and will result in a run-time error instead.
+**Nota:** El infinito numérico es un concepto que solo existe con números de coma flotante y no tiene equivalente para los enteros. Dividir un número entero por ``0`` no resultará en :ref:`INF<class_@GDScript_constant_INF>` y dará como resultado un error en tiempo de ejecución.
 
-- **NAN** = **nan** --- "Not a Number", an invalid floating-point value. :ref:`NAN<class_@GDScript_constant_NAN>` has special properties, including that it is not equal to itself (``NAN == NAN`` returns ``false``). It is output by some invalid operations, such as dividing floating-point ``0.0`` by ``0.0``.
+- **NAN** = **nan** --- "No un Número", un valor de coma flotante no válido. :ref:`NAN<class_@GDScript_constant_NAN>` tiene propiedades especiales, entre ellas que no es igual a sí mismo (``NAN == NAN`` devuelve ``false``). Se produce por algunas operaciones no válidas, como la división de números de coma flotante. ``0.0`` por ``0.0``.
 
-**Note:** "Not a Number" is only a concept with floating-point numbers, and has no equivalent for integers. Dividing an integer ``0`` by ``0`` will not result in :ref:`NAN<class_@GDScript_constant_NAN>` and will result in a run-time error instead.
+**Nota:** "No un Número" es un concepto que solo se aplica a los números de coma flotante y no tiene equivalente para los enteros. Dividir un entero ``0`` entre ``0`` no resultará en :ref:`NAN<class_@GDScript_constant_NAN>` y dará como resultado un error en tiempo de ejecución..
 
 Method Descriptions
 -------------------
@@ -287,8 +287,9 @@ Devuelve el arco coseno de ``s`` en radianes. Se usa para obtener el ángulo del
 
 ::
 
-    # c es 0.523599 o 30 grados si se convierte con rad2deg(s)
     c = acos(0.866025)
+
+``s`` es 0.523599 o 30 grados si se convierte con :ref:`rad2deg<class_@GDScript_method_rad2deg>`
 
 ----
 
@@ -296,12 +297,13 @@ Devuelve el arco coseno de ``s`` en radianes. Se usa para obtener el ángulo del
 
 - :ref:`float<class_float>` **asin** **(** :ref:`float<class_float>` s **)**
 
-Devuelve el arcoseno de ``s`` en radianes. Se usa para obtener el ángulo del seno de ``s``. ``s`` debe estar entre ``-1.0`` y ``1.0`` (inclusive), en otro caso, :ref:`asin<class_@GDScript_method_asin>` devolverá :ref:`NAN<class_@GDScript_constant_NAN>`.
+Devuelve el arco seno de ``s`` en radianes. Se usa para obtener el ángulo del seno de ``s``. ``s`` debe estar entre ``-1.0`` y ``1.0`` (inclusive), en otro caso, :ref:`asin<class_@GDScript_method_asin>` devolverá :ref:`NAN<class_@GDScript_constant_NAN>`.
 
 ::
 
-    # s es 0.523599 o 30 grados si se convierte conrad2deg(s)
     s = asin(0.5)
+
+``s`` es 0.523599 o 30 grados si se convierte a :ref:`rad2deg<class_@GDScript_method_rad2deg>`
 
 ----
 
@@ -382,6 +384,8 @@ Redondea ``s`` por encima, devolviendo el valor entero más pequeño que no es m
 
     a = ceil(1.45)  # a es 2
     a = ceil(1.001) # a es 2
+
+Además consulte :ref:`floor<class_@GDScript_method_floor>`, :ref:`round<class_@GDScript_method_round>`, :ref:`stepify<class_@GDScript_method_stepify>`, e :ref:`int<class_int>`.
 
 ----
 
@@ -477,13 +481,13 @@ Alias obsoleto del :ref:`step_decimals<class_@GDScript_method_step_decimals>`.
 
 - :ref:`float<class_float>` **dectime** **(** :ref:`float<class_float>` value, :ref:`float<class_float>` amount, :ref:`float<class_float>` step **)**
 
-**Note:** ``dectime`` has been deprecated, please use :ref:`move_toward<class_@GDScript_method_move_toward>` instead.
+**Nota:** ``dectime`` ha quedado obsoleto, utilice :ref:`move_toward<class_@GDScript_method_move_toward>` en su lugar.
 
-Returns the result of ``value`` decreased by ``step`` \* ``amount``.
+Devuelve el resultado de ``value`` restado por ``step`` \* ``amount``.
 
 ::
 
-    a = dectime(60, 10, 0.1)) # a is 59.0
+    a = dectime(60, 10, 0.1)) # a es 59.0
 
 ----
 
@@ -495,8 +499,7 @@ Convierte un ángulo expresado en grados a radianes.
 
 ::
 
-    # r es 3.141593
-    r = deg2rad(180)
+    r = deg2rad(180) # r es 3.141593
 
 ----
 
@@ -512,23 +515,21 @@ Convierte un diccionario (que fue creado previamente con :ref:`inst2dict<class_@
 
 - :ref:`float<class_float>` **ease** **(** :ref:`float<class_float>` s, :ref:`float<class_float>` curve **)**
 
-Returns an "eased" value of ``x`` based on an easing function defined with ``curve``. This easing function is based on an exponent. The ``curve`` can be any floating-point number, with specific values leading to the following behaviors:
+Devuelve un valor "desplazado" de ``x`` basado en una función de desplazamiento definida con ``curve``. Esta función de aceleración se basa en un exponente. La curva ``curve`` puede ser cualquier número de punto flotante, con valores específicos que conducen a los siguientes comportamientos:
 
 ::
 
-    - Lower than -1.0 (exclusive): Ease in-out
-    - 1.0: Linear
-    - Between -1.0 and 0.0 (exclusive): Ease out-in
-    - 0.0: Constant
-    - Between 0.0 to 1.0 (exclusive): Ease out
-    - 1.0: Linear
-    - Greater than 1.0 (exclusive): Ease in
+    - Menor que -1.0 (exclusive): Desplazamiento de entrada-salida
+    - 1.0: lineal
+    - Entre -1.0 y 0.0 (exclusive): Desplazamiento de salida-entrada
+    - 0.0: constante
+    - Entre 0.0 a 1.0 (exclusive): Desplazamiento de salida
+    - 1.0: lineal
+    - Mayor que 1.0 (exclusive): Desplazamiento de entrada
 
-.. figure:: /img/ease_cheatsheet.png
+`hoja de referencia de valores de ease() curve <https://raw.githubusercontent.com/godotengine/godot-docs/3.4/img/ease_cheatsheet.png>`__
 
-    ease() curve values cheatsheet
-
-See also :ref:`smoothstep<class_@GDScript_method_smoothstep>`. If you need to perform more advanced transitions, use :ref:`Tween<class_Tween>` or :ref:`AnimationPlayer<class_AnimationPlayer>`.
+Consulte también :ref:`smoothstep<class_@GDScript_method_smoothstep>`. Si necesita realizar transiciones más avanzadas, utilice :ref:`Tween<class_Tween>` o :ref:`AnimationPlayer<class_AnimationPlayer>`.
 
 ----
 
@@ -552,7 +553,7 @@ Para los exponentes a otras bases se utiliza el método :ref:`pow<class_@GDScrip
 
 - :ref:`float<class_float>` **floor** **(** :ref:`float<class_float>` s **)**
 
-Redondea ``s`` por debajo, devolviendo el número entero más grande que no es mayor que ``s``.
+Redondea ``s`` por debajo, (devolviendo infinito negativ), devolviendo el más último cuyo número que no sea más que ``s``.
 
 ::
 
@@ -560,9 +561,9 @@ Redondea ``s`` por debajo, devolviendo el número entero más grande que no es m
     a = floor(2.99)  # a es 2.0
     a = floor(-2.99) # a es -3.0
 
-Véase también :ref:`ceil<class_@GDScript_method_ceil>`, :ref:`round<class_@GDScript_method_round>`, :ref:`stepify<class_@GDScript_method_stepify>`, y :ref:`int<class_int>`.
+Consulte también :ref:`ceil<class_@GDScript_method_ceil>`, :ref:`round<class_@GDScript_method_round>`, :ref:`stepify<class_@GDScript_method_stepify>`, e :ref:`int<class_int>`.
 
-**Nota:** Este método devuelve un valor en punto flotante. Si necesita uno entero y ``s`` no lo es, use ``int(s)`` directamente.
+**Nota:** Este método devuelve un valor en coma flotante. Si necesita uno entero y ``s`` es un número no negativo, puede utilizar :ref:`int<class_int>`\ ``(s)`` directamente.
 
 ----
 
@@ -702,18 +703,18 @@ Devuelve el objeto que corresponde a ``instance_id``. Todos los Objetos tienen u
 
 - :ref:`float<class_float>` **inverse_lerp** **(** :ref:`float<class_float>` from, :ref:`float<class_float>` to, :ref:`float<class_float>` weight **)**
 
-Returns an interpolation or extrapolation factor considering the range specified in ``from`` and ``to``, and the interpolated value specified in ``weight``. The returned value will be between ``0.0`` and ``1.0`` if ``weight`` is between ``from`` and ``to`` (inclusive). If ``weight`` is located outside this range, then an extrapolation factor will be returned (return value lower than ``0.0`` or greater than ``1.0``).
+Devuelve un factor de interpolación o extrapolación considerando el rango especificado en ``from`` y ``to``, y el valor interpolado especificado en ``weight``. El valor devuelto estará entre ``0.0`` y ``1.0`` si ``weight`` está entre ``from`` y ``to`` (inclusive). Si ``weight`` se encuentra fuera de este rango, se devolverá un factor de extrapolación (valor inferior a ``0.0`` o superior a ``1.0``
 
 ::
 
-    # The interpolation ratio in the `lerp()` call below is 0.75.
+    # La relación de interpolación en la llamada a `lerp()` a continuación es 0.75.
     var middle = lerp(20, 30, 0.75)
-    # `middle` is now 27.5.
-    # Now, we pretend to have forgotten the original ratio and want to get it back.
+    # `middle` ahora es 27.5.
+    # Ahora, simulamos haber olvidado la proporción original y queremos recuperarla.
     var ratio = inverse_lerp(20, 30, 27.5)
-    # `ratio` is now 0.75.
+    # `ratio` ahora es 0.75.
 
-See also :ref:`lerp<class_@GDScript_method_lerp>` which performs the reverse of this operation.
+Consulte también :ref:`lerp<class_@GDScript_method_lerp>`, que realiza la operación inversa.
 
 ----
 
@@ -741,7 +742,7 @@ Devuelve si ``s`` es un valor de infinito (positivo o negativo).
 
 - :ref:`bool<class_bool>` **is_instance_valid** **(** :ref:`Object<class_Object>` instance **)**
 
-Devuelve si ``instance`` es un objeto válido (por ejemplo, no ha sido borrado de la memoria).
+Devuelve si ``instance`` es un objeto válido (es decir, no ha sido borrado de la memoria).
 
 ----
 
@@ -782,18 +783,18 @@ Devuelve la longitud de la variable ``var``. La longitud es el número de caract
 
 - :ref:`Variant<class_Variant>` **lerp** **(** :ref:`Variant<class_Variant>` from, :ref:`Variant<class_Variant>` to, :ref:`float<class_float>` weight **)**
 
-Linearly interpolates between two values by the factor defined in ``weight``. To perform interpolation, ``weight`` should be between ``0.0`` and ``1.0`` (inclusive). However, values outside this range are allowed and can be used to perform *extrapolation*.
+Interpola linealmente entre dos valores mediante el factor definido en ``weight``. Para realizar la interpolación, ``weight`` debe estar entre ``0.0`` y ``1.0`` (inclusive). Sin embargo, se permiten valores fuera de este rango, los cuales pueden usarse para realizar una *extrapolación*.
 
-If the ``from`` and ``to`` arguments are of type :ref:`int<class_int>` or :ref:`float<class_float>`, the return value is a :ref:`float<class_float>`.
+Si los argumentos ``from`` y ``to`` son de tipo :ref:`int<class_int>` o :ref:`float<class_float>`, el valor devuelto es un :ref:`float<class_float>`.
 
-If both are of the same vector type (:ref:`Vector2<class_Vector2>`, :ref:`Vector3<class_Vector3>` or :ref:`Color<class_Color>`), the return value will be of the same type (``lerp`` then calls the vector type's ``linear_interpolate`` method).
+Si ambos son del mismo tipo de vector (:ref:`Vector2<class_Vector2>`, :ref:`Vector3<class_Vector3>` o :ref:`Color<class_Color>`), el valor devuelto será del mismo tipo (en ese caso, ``lerp`` llama al método ``linear_interpolate`` del tipo de vector).
 
 ::
 
-    lerp(0, 4, 0.75) # Returns 3.0
-    lerp(Vector2(1, 5), Vector2(3, 2), 0.5) # Returns Vector2(2, 3.5)
+    lerp(0, 4, 0.75) # Devuelve 3.0
+    lerp(Vector2(1, 5), Vector2(3, 2), 0.5) # Devuelve Vector2(2, 3.5)
 
-See also :ref:`inverse_lerp<class_@GDScript_method_inverse_lerp>` which performs the reverse of this operation. To perform eased interpolation with :ref:`lerp<class_@GDScript_method_lerp>`, combine it with :ref:`ease<class_@GDScript_method_ease>` or :ref:`smoothstep<class_@GDScript_method_smoothstep>`.
+Consulte también :ref:`inverse_lerp<class_@GDScript_method_inverse_lerp>`, que realiza la operación inversa. Para realizar una interpolación suavizada con :ref:`lerp<class_@GDScript_method_lerp>`, combínelo con :ref:`ease<class_@GDScript_method_ease>` o :ref:`smoothstep<class_@GDScript_method_smoothstep>`.
 
 ----
 
@@ -801,9 +802,9 @@ See also :ref:`inverse_lerp<class_@GDScript_method_inverse_lerp>` which performs
 
 - :ref:`float<class_float>` **lerp_angle** **(** :ref:`float<class_float>` from, :ref:`float<class_float>` to, :ref:`float<class_float>` weight **)**
 
-Linearly interpolates between two angles (in radians) by a normalized value.
+Interpola linealmente entre dos ángulos (en radianes) por un valor normalizado.
 
-Similar to :ref:`lerp<class_@GDScript_method_lerp>`, but interpolates correctly when the angles wrap around :ref:`TAU<class_@GDScript_constant_TAU>`. To perform eased interpolation with :ref:`lerp_angle<class_@GDScript_method_lerp_angle>`, combine it with :ref:`ease<class_@GDScript_method_ease>` or :ref:`smoothstep<class_@GDScript_method_smoothstep>`.
+Similar al :ref:`lerp<class_@GDScript_method_lerp>`, pero interpola correctamente cuando los ángulos se envuelven alrededor de :ref:`TAU<class_@GDScript_constant_TAU>`. Para realizar una interpolación suavizada con :ref:`lerp_angle<class_@GDScript_method_lerp_angle>`, combínelo con :ref:`ease<class_@GDScript_method_ease>` o :ref:`smoothstep<class_@GDScript_method_smoothstep>`.
 
 ::
 
@@ -836,9 +837,9 @@ Convierte la energia lineal a decibelios (audio). Esto puede ser utilizado para 
 
 - :ref:`Resource<class_Resource>` **load** **(** :ref:`String<class_String>` path **)**
 
-Carga un recurso del sistema de archivos ubicado en ``path``. El recurso es cargado en la llamada al método (a menos que ya esté referenciado en otro lugar, por ejemplo, en otro script o en la escena), lo que puede causar un ligero retraso, especialmente al cargar escenas. Para evitar retrasos innecesarios al cargar algo varias veces, almacena el recurso en una variable o utiliza :ref:`preload<class_@GDScript_method_preload>`.
+Carga un recurso del sistema de archivos ubicado en ``path``. El recurso es cargado en la llamada al método (a menos que ya esté referenciado en otro lugar, es decir, en otro script o en la escena), lo que puede causar un ligero retraso, especialmente al cargar escenas. Para evitar retrasos innecesarios al cargar algo varias veces, almacena el recurso en una variable o utiliza :ref:`preload<class_@GDScript_method_preload>`.
 
-**Nota:** Las rutas de los recursos pueden obtenerse haciendo clic derecho sobre un recurso en la pestaña FileSystem y eligiendo "Copy Path" o arrastrando el archivo de la pestaña FileSystem al script.
+**Nota:** Las rutas de los recursos pueden obtenerse pulsando a la derecha sobre un recurso en la pestaña FileSystem y eligiendo "Copy Path" o arrastrando el archivo de la pestaña FileSystem al script.
 
 ::
 
@@ -950,21 +951,21 @@ Este es el metodo inverso a :ref:`char<class_@GDScript_method_char>`.
 
 - :ref:`Variant<class_Variant>` **parse_json** **(** :ref:`String<class_String>` json **)**
 
-Parse JSON text to a Variant. (Use :ref:`typeof<class_@GDScript_method_typeof>` to check if the Variant's type is what you expect.)
+Parsea el texto de JSON a una variable. (Use :ref:`typeof<class_@GDScript_method_typeof>` para comprobar si el tipo de la variable es el que usted espera.)
 
-**Note:** The JSON specification does not define integer or float types, but only a *number* type. Therefore, parsing a JSON text will convert all numerical values to :ref:`float<class_float>` types.
+**Nota:** La especificación JSON no define tipos enteros o flotantes, sino sólo un tipo *number*. Por lo tanto, el análisis sintáctico de un texto JSON convertirá todos los valores numéricos a tipo :ref:`float<class_float>`.
 
-**Note:** JSON objects do not preserve key order like Rebel Engine dictionaries, thus, you should not rely on keys being in a certain order if a dictionary is constructed from JSON. In contrast, JSON arrays retain the order of their elements:
+**Nota:** Los objetos JSON no conservan el orden de las claves como los diccionarios Rebel Engine , por lo tanto, no se debe confiar en que las claves estén en un cierto orden si se construye un diccionario a partir de JSON. Por el contrario, los conjuntos de JSON conservan el orden de sus elementos:
 
 ::
 
-    var p = JSON.parse('["hello", "world", "!"]')
+    var p = JSON.parse('["hola", "mundo", "!"]')
     if typeof(p.result) == TYPE_ARRAY:
-        print(p.result[0]) # Prints "hello"
+        print(p.result[0]) # Imprime 'Hola'
     else:
-        push_error("Unexpected results.")
+        print("resultados inesperados")
 
-See also :ref:`JSON<class_JSON>` for an alternative way to parse JSON text.
+Consulte también :ref:`JSON<class_JSON>` para una forma alternativa de analizar el texto de JSON.
 
 ----
 
@@ -1081,15 +1082,15 @@ Imprime uno o más argumentos a strings de la mejor manera posible a la línea d
 
 - void **printraw** **(** ... **)** |vararg|
 
-Prints one or more arguments to strings in the best way possible to console. No newline is added at the end.
+Imprime uno o más argumentos a strings de la mejor manera posible a consola . No se añade ninguna línea nueva al final.
 
 ::
 
     printraw("A")
     printraw("B")
-    # Prints AB
+    # Imprime AB
 
-**Note:** Due to limitations with Rebel Engine's built-in console, this only prints to the terminal. If you need to print in the editor, use another method, such as :ref:`print<class_@GDScript_method_print>`.
+**Nota:** Debido a las limitaciones con la consola incorporada de Rebel Engine, esto sólo imprime a la terminal. Si necesita imprimir en el editor, utilice otro método, como :ref:`print<class_@GDScript_method_print>`.
 
 ----
 
@@ -1121,13 +1122,13 @@ Imprime uno o más argumentos en la consola con un tabulador entre cada argument
 
 - void **push_error** **(** :ref:`String<class_String>` message **)**
 
-Pushes an error message to Rebel Engine's built-in debugger and to the OS terminal.
+Envía un mensaje de error al depurador incorporado de Rebel Engine y al terminal del sistema operativo.
 
 ::
 
-    push_error("test error") # Prints "test error" to debugger and terminal as error call
+    push_error("test error) # Imprime "test error" al depurador y a la terminal como una llamada de error
 
-**Note:** Errors printed this way will not pause project execution. To print an error message and pause project execution in debug builds, use ``assert(false, "test error")`` instead.
+**Nota:** Los errores imprimidos de esta manera no pausaran la ejecución del proyecto. Para imprimir un mensaje de error y pausar la ejecución del proyecto en compilaciones de depuración, usa ``assert(false, "test error")`` en su lugar.
 
 ----
 
@@ -1135,11 +1136,11 @@ Pushes an error message to Rebel Engine's built-in debugger and to the OS termin
 
 - void **push_warning** **(** :ref:`String<class_String>` message **)**
 
-Pushes a warning message to Rebel Engine's built-in debugger and to the OS terminal.
+Envía un mensaje de aviso al depurador incorporado de Rebel Engine y al terminal del sistema operativo.
 
 ::
 
-    push_warning("test warning") # Prints "test warning" to debugger and terminal as warning call
+    push_warning("test warning) # Imprime "test warning" al depurador y a la terminal como una llamada de aviso.
 
 ----
 
@@ -1159,13 +1160,13 @@ Convierte un ángulo expresado en radianes a grados.
 
 - :ref:`float<class_float>` **rand_range** **(** :ref:`float<class_float>` from, :ref:`float<class_float>` to **)**
 
-Returns a random floating point value between ``from`` and ``to`` (both endpoints inclusive).
+Devuelve un valor de coma flotante aleatoria entre ``from`` y ``to`` (ambos puntos finales inclusivos).
 
 ::
 
-    prints(rand_range(0, 1), rand_range(0, 1)) # Prints e.g. 0.135591 0.405263
+    prints(rand_range(0, 1), rand_range(0, 1)) # Imprime, es decir, 0.135591 0.405263
 
-**Note:** This is equivalent to ``randf() * (to - from) + from``.
+**Note:** Esto es equivalente a ``randf() * (to - from) + from``.
 
 ----
 
@@ -1185,7 +1186,7 @@ Devuelve un aleatorio real en el intervalo ``[0, 1]``
 
 ::
 
-    randf() # Devuelve un aleatorio entre 0 y 1 como 0.375671
+    randf() # Es decir, devuelve un aleatorio entre 0 y 1 como 0.375671
 
 ----
 
@@ -1193,7 +1194,7 @@ Devuelve un aleatorio real en el intervalo ``[0, 1]``
 
 - :ref:`int<class_int>` **randi** **(** **)**
 
-Devuelve un entero aleatorio sin signo de 32 bits. Utiliza el resto para obtener un valor aleatorio en el intervalo ``[0, N - 1]`` (donde N es menor que 2^32).
+Devuelve un entero aleatorio sin signo de 32-bit. Utiliza el resto para obtener un valor aleatorio en el intervalo ``[0, N - 1]`` (donde N es menor que 2^32).
 
 ::
 
@@ -1221,9 +1222,9 @@ Aleatoriza la semilla (o el estado interno) del generador de números aleatorios
 
 - :ref:`Array<class_Array>` **range** **(** ... **)** |vararg|
 
-Devuelve una formación con el rango dado. El método ``range()`` puede tener un argumento ``N`` (0 a ``N`` - 1), dos argumentos (``initial``, ``final - 1``) o tres argumentos (``initial``, ``final - 1``, ``increment``). ``increment`` puede ser negativo, y en tal caso, ``final - 1`` llega a ser ``final + 1``. También, el valor incial debe ser mayor que el valor final para que se ejecute la iteración.
+Devuelve una matriz con el rango especificado. El rango puede ser 1 argumento\ ``N`` (de 0 a ``N`` - 1), dos argumentos (``initial``, ``final - 1``) o tres argumentos (``initial``, ``final - 1``, ``increment``). Devuelve una formación vacía si el rango no es válido (es decir, ``range(2, 5, -1)`` o ``range(5, 5, 1)``).
 
-Devuelve una formación vacía si el rango no es válido (por ejemplo, ``range(2, 5, -1)`` o ``range(5, 5, 1)``).
+Devuelve una formación con el rango especificado. ``range()`` puede tener 1 argumento N (``0`` a ``N - 1``), dos argumentos (``initial``, ``final - 1``) o tres argumentos (``initial``, ``final - 1``, ``increment``). ``increment`` puede ser negativo. Si ``increment`` es negativo, ``final - 1`` se volverá ``final + 1``. Además, el valor inicial debe ser mayor que el valor final para el bucle a ejecutar.
 
 ::
 
@@ -1239,7 +1240,7 @@ Salida:
     [2, 3, 4]
     [0, 2, 4]
 
-Para iterar sobre un :ref:`Array<class_Array>` al revés, utilice:
+Para iterar sobre un formación :ref:`Array<class_Array>` al revés, utilice:
 
 ::
 
@@ -1275,15 +1276,15 @@ Transforma un ``value`` entre los rangos ``(istart, istop]`` a los rangos ``[ost
 
 - :ref:`float<class_float>` **round** **(** :ref:`float<class_float>` s **)**
 
-Rounds ``s`` to the nearest whole number, with halfway cases rounded away from zero.
+Redondea ``s`` al número entero más cercano, con los casos intermedios redondeados desde el cero.
 
 ::
 
-    a = round(2.49) # a is 2.0
-    a = round(2.5)  # a is 3.0
-    a = round(2.51) # a is 3.0
+    a = round(2.49) # a es 2.0
+    a = round(2.5)  # a es 3.0
+    a = round(2.51) # a es 3.0
 
-See also :ref:`floor<class_@GDScript_method_floor>`, :ref:`ceil<class_@GDScript_method_ceil>`, :ref:`stepify<class_@GDScript_method_stepify>`, and :ref:`int<class_int>`.
+Consulte además :ref:`floor<class_@GDScript_method_floor>`, :ref:`ceil<class_@GDScript_method_ceil>`, :ref:`stepify<class_@GDScript_method_stepify>`, e :ref:`int<class_int>`.
 
 ----
 
@@ -1291,12 +1292,12 @@ See also :ref:`floor<class_@GDScript_method_floor>`, :ref:`ceil<class_@GDScript_
 
 - void **seed** **(** :ref:`int<class_int>` seed **)**
 
-Sets seed for the random number generator.
+Establece la semilla para el generador de números aleatorios.
 
 ::
 
-    my_seed = "Rebel Engine Rocks"
-    seed(my_seed.hash())
+    mi_semilla = "Rebel Engine Rocks"
+    seed(mi_semilla.hash())
 
 ----
 
@@ -1309,8 +1310,8 @@ Devuelve el signo de ``s``: -1 o 1. Devuelve 0 si ``s`` es 0.
 ::
 
     sign(-6) # Devuelve -1
-    sign(0) # Devuelve 0
-    sign(6) # Devuelve 1
+    sign(0)   # Devuelve 0
+    sign(6)   # Devuelve 1
 
 ----
 
@@ -1343,24 +1344,24 @@ Devuelve el seno hiperbolico de ``s``.
 
 - :ref:`float<class_float>` **smoothstep** **(** :ref:`float<class_float>` from, :ref:`float<class_float>` to, :ref:`float<class_float>` s **)**
 
-Returns the result of smoothly interpolating the value of ``s`` between ``0`` and ``1``, based on the where ``s`` lies with respect to the edges ``from`` and ``to``.
+Devuelve el resultado de interpolar suavemente el valor de ``s`` entre ``0`` y ``1``, basándose en el lugar donde se encuentra ``s`` con respecto a los bordes ``from`` y ``to``.
 
-The return value is ``0`` if ``s <= from``, and ``1`` if ``s >= to``. If ``s`` lies between ``from`` and ``to``, the returned value follows an S-shaped curve that maps ``s`` between ``0`` and ``1``.
+El valor de retorno es ``0`` si ``s <= from``, y ``1`` si ``s >= a``. Si ``s`` se encuentra entre ``from`` y ``to``, el valor devuelto sigue una curva en forma de S que mapea ``s`` entre ``0`` y ``1``.
 
-This S-shaped curve is the cubic Hermite interpolator, given by ``f(y) = 3*y^2 - 2*y^3`` where ``y = (x-from) / (to-from)``.
+Esta curva en forma de S es el interpolador cúbico de Hermite, dado por ``f(s) = 3*s^2 - 2*s^3``.
 
 ::
 
-    smoothstep(0, 2, -5.0) # Returns 0.0
-    smoothstep(0, 2, 0.5) # Returns 0.15625
-    smoothstep(0, 2, 1.0) # Returns 0.5
-    smoothstep(0, 2, 2.0) # Returns 1.0
+    smoothstep(0, 2, -5.0) # Devuelve 0.0
+    smoothstep(0, 2, 0.5) # Devuelve 0.15625
+    smoothstep(0, 2, 1.0) # Devuelve 0.5
+    smoothstep(0, 2, 2.0) # Devuelve 1.0
 
-Compared to :ref:`ease<class_@GDScript_method_ease>` with a curve value of ``-1.6521``, :ref:`smoothstep<class_@GDScript_method_smoothstep>` returns the smoothest possible curve with no sudden changes in the derivative. If you need to perform more advanced transitions, use :ref:`Tween<class_Tween>` or :ref:`AnimationPlayer<class_AnimationPlayer>`.
+En comparación con :ref:`ease<class_@GDScript_method_ease>` con un valor de curva de ``-1.6521``, :ref:`smoothstep<class_@GDScript_method_smoothstep>` devuelve la curva más suave posible sin cambios bruscos en la derivada. Si necesita realizar transiciones más avanzadas, utilice :ref:`Tween<class_Tween>` o :ref:`AnimationPlayer<class_AnimationPlayer>`.
 
 .. figure:: /img/smoothstep_ease_comparison.png
 
-    Comparison between smoothstep() and ease(x, -1.6521) return values
+    Comparación entre smoothstep() y ease(x, -1.6521) devuelve valores
 
 ----
 
@@ -1368,13 +1369,13 @@ Compared to :ref:`ease<class_@GDScript_method_ease>` with a curve value of ``-1.
 
 - :ref:`float<class_float>` **sqrt** **(** :ref:`float<class_float>` s **)**
 
-Returns the square root of ``s``, where ``s`` is a non-negative number.
+Devuelve la raíz cuadrada de ``s``, donde ``s`` es un número no negativo.
 
 ::
 
-    sqrt(9) # Returns 3
+    sqrt(9) # Devuelve 3
 
-**Note:** Negative values of ``s`` return NaN. If you need negative inputs, use ``System.Numerics.Complex`` in C#.
+**Nota:** Los valores negativos de ``s`` devuelven NaN. Si necesita entradas negativas, emplee ``System.Numerics.Complex`` en C#.
 
 ----
 
@@ -1382,13 +1383,13 @@ Returns the square root of ``s``, where ``s`` is a non-negative number.
 
 - :ref:`int<class_int>` **step_decimals** **(** :ref:`float<class_float>` step **)**
 
-Returns the position of the first non-zero digit, after the decimal point. Note that the maximum return value is 10, which is a design decision in the implementation.
+Devuelve la posición del primer dígito no cero, después del punto decimal. Observe que el valor máximo de retorno es 10, el cual es una decisión de diseño en la implementación.
 
 ::
 
-    n = step_decimals(5)           # n is 0
-    n = step_decimals(1.0005)      # n is 4
-    n = step_decimals(0.000000005) # n is 9
+    n = step_decimals(5) # n es 0
+    n = step_decimals(1.0005) # n es 4
+    n = step_decimals(0.000000005) # n es 9
 
 ----
 
@@ -1396,14 +1397,14 @@ Returns the position of the first non-zero digit, after the decimal point. Note 
 
 - :ref:`float<class_float>` **stepify** **(** :ref:`float<class_float>` s, :ref:`float<class_float>` step **)**
 
-Snaps float value ``s`` to a given ``step``. This can also be used to round a floating point number to an arbitrary number of decimals.
+Ajusta el valor real ``s`` a un determinado ``step``. También puede utilizarse para redondear un número real a un número variable de decimales.
 
 ::
 
-    stepify(100, 32) # Returns 96.0
-    stepify(3.14159, 0.01) # Returns 3.14
+    stepify(100, 32) # Devuelve 96
+    stepify(3.14159, 0.01) # Devuelve 3.14
 
-See also :ref:`ceil<class_@GDScript_method_ceil>`, :ref:`floor<class_@GDScript_method_floor>`, :ref:`round<class_@GDScript_method_round>`, and :ref:`int<class_int>`.
+Consulte además :ref:`ceil<class_@GDScript_method_ceil>`, :ref:`floor<class_@GDScript_method_floor>`, :ref:`round<class_@GDScript_method_round>`, e :ref:`int<class_int>`.
 
 ----
 
@@ -1411,14 +1412,14 @@ See also :ref:`ceil<class_@GDScript_method_ceil>`, :ref:`floor<class_@GDScript_m
 
 - :ref:`String<class_String>` **str** **(** ... **)** |vararg|
 
-Converts one or more arguments of any type to string in the best way possible.
+Convierte uno o mas argumentos a string de la mejor manera posible.
 
 ::
 
     var a = [10, 20, 30]
     var b = str(a);
-    len(a) # Returns 3
-    len(b) # Returns 12
+    len(a) # Devuelve 3
+    len(b) # Devuelve 12
 
 ----
 
@@ -1452,12 +1453,12 @@ Devuelve la tangente del ángulo ``s`` en radianes.
 
 - :ref:`float<class_float>` **tanh** **(** :ref:`float<class_float>` s **)**
 
-Returns the hyperbolic tangent of ``s``.
+Devuelve la tangente hiperbólica de\ ``s``.
 
 ::
 
-    a = log(2.0) # a is 0.693147
-    b = tanh(a)  # b is 0.6
+    a = log(2.0) # a es 0.693147
+    b = tanh(a) #  b es 0.6
 
 ----
 
@@ -1477,7 +1478,7 @@ Convierte una :ref:`Variant<class_Variant>` ``var`` en texto JSON y devuelve el 
 
 **Nota:** La especificación JSON no define los tipos enteros o de reales, sino sólo un tipo *número*. Por lo tanto, al convertir un texto de :ref:`Variant<class_Variant>` a JSON se convertirán todos los valores numéricos a tipos :ref:`float<class_float>`.
 
-Véase también :ref:`JSON<class_JSON>` para una forma alternativa de convertir un texto :ref:`Variant<class_Variant>` a JSON.
+Consulte también :ref:`JSON<class_JSON>` para una forma alternativa de convertir un texto :ref:`Variant<class_Variant>` a JSON.
 
 ----
 
@@ -1485,12 +1486,12 @@ Véase también :ref:`JSON<class_JSON>` para una forma alternativa de convertir 
 
 - :ref:`bool<class_bool>` **type_exists** **(** :ref:`String<class_String>` type **)**
 
-Returns whether the given class exists in :ref:`ClassDB<class_ClassDB>`.
+Devuelve si la clase dada existe en :ref:`ClassDB<class_ClassDB>`.
 
 ::
 
-    type_exists("Sprite") # Returns true
-    type_exists("Variant") # Returns false
+    type_exists("Sprite2D") # Devuelve true
+    type_exists("Variant") # Devuelve false
 
 ----
 
@@ -1635,11 +1636,11 @@ También puedes usar ``yield`` para esperar a que una función termine:
 ::
 
     func _ready():
-        yield(cuentaAtras(), "completed") #  esperando por la funcion cuentaAtras() a que termine
+        yield(cuentaAtras(), "completed") # esperando por la funcion cuentaAtras() a que termine
         print('Preparado')
     
     func cuentaAtras():
-        yield(get_tree(), "idle_frame") #  devuelve un objeto GDScriptFunctionState a _ready()
+        yield(get_tree(), "idle_frame") # devuelve un objeto GDScriptFunctionState a _ready()
         print(3)
         yield(get_tree().create_timer(1.0), "timeout")
         print(2)

@@ -16,11 +16,11 @@ Maneja el bucle del juego a través de una jerarquía de nodos.
 Description
 -----------
 
-As one of the most important classes, the ``SceneTree`` manages the hierarchy of nodes in a scene as well as scenes themselves. Nodes can be added, retrieved and removed. The whole scene tree (and thus the current scene) can be paused. Scenes can be loaded, switched and reloaded.
+Como una de las clases más importantes, el ``SceneTree`` maneja la jerarquía de nodos en una escena así como las escenas mismas. Los nodos pueden ser añadidos, recuperados y eliminados. Todo el árbol de la escena (y por lo tanto la escena actual) puede ser pausado. Las escenas pueden ser cargadas, conmutadas y recargadas.
 
-You can also use the ``SceneTree`` to organize your nodes into groups: every node can be assigned as many groups as you want to create, e.g. an "enemy" group. You can then iterate these groups or even call methods and set properties on all the group's members at once.
+También puede usar el ``SceneTree`` para organizar sus nodos en grupos: a cada nodo se le pueden asignar tantos grupos como desee crear, es decir, un grupo "enemigo". Puede entonces iterar estos grupos o incluso llamar a métodos y establecer propiedades en todos los miembros del grupo a la vez.
 
-``SceneTree`` is the default :ref:`MainLoop<class_MainLoop>` implementation used by scenes, and is thus in charge of the game loop.
+``SceneTree`` es la implementación por defecto del :ref:`MainLoop<class_MainLoop>` que utilizan las escenas, y por lo tanto se encarga del bucle del juego.
 
 Tutorials
 ---------
@@ -392,7 +392,7 @@ La instancia por defecto :ref:`MultiplayerAPI<class_MultiplayerAPI>` para este `
 
 Si ``true`` (valor por defecto), habilita el sondeo automático de la :ref:`MultiplayerAPI<class_MultiplayerAPI>` para este Árbol de Escenas durante :ref:`idle_frame<class_SceneTree_signal_idle_frame>`.
 
-Si ``false``, necesita llamar manualmente al :ref:`MultiplayerAPI.poll<class_MultiplayerAPI_method_poll>` para procesar los paquetes de red y entregar los RPCs/RSETs. Esto permite ejecutar RPCs/RSETs en un bucle diferente (por ejemplo, física, hilo, paso de tiempo específico) y para la protección manual :ref:`Mutex<class_Mutex>` cuando se accede a la :ref:`MultiplayerAPI<class_MultiplayerAPI>` desde los hilos.
+Si ``false``, necesita llamar manualmente al :ref:`MultiplayerAPI.poll<class_MultiplayerAPI_method_poll>` para procesar los paquetes de red y entregar los RPCs/RSETs. Esto permite ejecutar RPCs/RSETs en un bucle diferente (es decir, física, hilo, paso de tiempo específico) y para la protección manual :ref:`Mutex<class_Mutex>` cuando se accede a la :ref:`MultiplayerAPI<class_MultiplayerAPI>` desde los hilos.
 
 ----
 
@@ -717,9 +717,9 @@ Marks the most recent :ref:`InputEvent<class_InputEvent>` as handled.
 
 - void **set_quit_on_go_back** **(** :ref:`bool<class_bool>` enabled **)**
 
-If ``true``, the application quits automatically on going back (e.g. on Android). Enabled by default.
+Si ``true``, la aplicación se cierra automáticamente al volver (es decir, en Android). Habilitado por defecto.
 
-To handle 'Go Back' button when this option is disabled, use :ref:`MainLoop.NOTIFICATION_WM_GO_BACK_REQUEST<class_MainLoop_constant_NOTIFICATION_WM_GO_BACK_REQUEST>`.
+Para manejar el botón 'Retroceder' cuando esta opción está desactivada, usa :ref:`MainLoop.NOTIFICATION_WM_GO_BACK_REQUEST<class_MainLoop_constant_NOTIFICATION_WM_GO_BACK_REQUEST>`.
 
 ----
 

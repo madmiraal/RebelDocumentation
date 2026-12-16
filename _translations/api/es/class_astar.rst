@@ -16,15 +16,15 @@ An implementation of A\* to find the shortest paths among connected points in sp
 Description
 -----------
 
-A\* (A star) is a computer algorithm that is widely used in pathfinding and graph traversal, the process of plotting short paths among vertices (points), passing through a given set of edges (segments). It enjoys widespread use due to its performance and accuracy. Rebel Engine's A\* implementation uses points in three-dimensional space and Euclidean distances by default.
+A\* (A estrella) en un algoritmo informatico que es ampliamente utilizado para busqueda de rutas y movimiento entre grafos, el proceso de trazar rutas cortas entre vertices(puntos), pasando a traves de un serie de lados dados(segmentos). Disfruta de un amplio uso debido a su rendimiento y precision. La implementacion de Rebel Engine utiliza puntos en un espacio tridimensional y distancias euclideas por defecto.
 
-You must add points manually with :ref:`add_point<class_AStar_method_add_point>` and create segments manually with :ref:`connect_points<class_AStar_method_connect_points>`. Then you can test if there is a path between two points with the :ref:`are_points_connected<class_AStar_method_are_points_connected>` function, get a path containing indices by :ref:`get_id_path<class_AStar_method_get_id_path>`, or one containing actual coordinates with :ref:`get_point_path<class_AStar_method_get_point_path>`.
+Tu debes añadir puntos manulamente con :ref:`add_point<class_AStar_method_add_point>` y crear segmentos manualment con :ref:`connect_points<class_AStar_method_connect_points>`. Entonces tu podras probar is hay una ruta entre dos puntos con la funcion :ref:`are_points_connected<class_AStar_method_are_points_connected>`, tomar una ruta conteniendo los indices por :ref:`get_id_path<class_AStar_method_get_id_path>`, o un conteniendo las coordenadas actuales con :ref:`get_point_path<class_AStar_method_get_point_path>`.
 
-It is also possible to use non-Euclidean distances. To do so, create a class that extends ``AStar`` and override methods :ref:`_compute_cost<class_AStar_method__compute_cost>` and :ref:`_estimate_cost<class_AStar_method__estimate_cost>`. Both take two indices and return a length, as is shown in the following example.
+Tambien es posible usar distancias no euclideas. Para hacer eso, crea una clase que extieda ``AStar`` y sobreescriba los metodos :ref:`_compute_cost<class_AStar_method__compute_cost>` y :ref:`_estimate_cost<class_AStar_method__estimate_cost>`. Ambos toman dos indices y devuelven una longitud, como se muestra en el siguiente ejemplo.
 
 ::
 
-    class MyAStar:
+    class MiAEstrella:
         extends AStar
     
         func _compute_cost(u, v):
@@ -33,9 +33,7 @@ It is also possible to use non-Euclidean distances. To do so, create a class tha
         func _estimate_cost(u, v):
             return min(0, abs(u - v) - 1)
 
-:ref:`_estimate_cost<class_AStar_method__estimate_cost>` should return a lower bound of the distance, i.e. ``_estimate_cost(u, v) <= _compute_cost(u, v)``. This serves as a hint to the algorithm because the custom ``_compute_cost`` might be computation-heavy. If this is not the case, make :ref:`_estimate_cost<class_AStar_method__estimate_cost>` return the same value as :ref:`_compute_cost<class_AStar_method__compute_cost>` to provide the algorithm with the most accurate information.
-
-If the default :ref:`_estimate_cost<class_AStar_method__estimate_cost>` and :ref:`_compute_cost<class_AStar_method__compute_cost>` methods are used, or if the supplied :ref:`_estimate_cost<class_AStar_method__estimate_cost>` method returns a lower bound of the cost, then the paths returned by A\* will be the lowest-cost paths. Here, the cost of a path equals the sum of the :ref:`_compute_cost<class_AStar_method__compute_cost>` results of all segments in the path multiplied by the ``weight_scale``\ s of the endpoints of the respective segments. If the default methods are used and the ``weight_scale``\ s of all points are set to ``1.0``, then this equals the sum of Euclidean distances of all segments in the path.
+:ref:`_estimate_cost<class_AStar_method__estimate_cost>` debe devolver un limite inferior de la distancia, es decir, ``_estimate_cost(u, v) <= _compute_cost(u, v)``. Esto sirve como una sugerencia al algoritmo porque el personalizado\ ``_compute_cost`` puede ser costoso en tiempo. Si este no es el caso, haz :ref:`_estimate_cost<class_AStar_method__estimate_cost>` que devuelva el mismo valor que :ref:`_compute_cost<class_AStar_method__compute_cost>` para suministrar el algoritmo con la informacion mas precisa.
 
 Methods
 -------
@@ -331,7 +329,7 @@ Elimina el punto asociado con el ``id`` dado del grupo(pool) de puntos.
 
 - void **reserve_space** **(** :ref:`int<class_int>` num_nodes **)**
 
-Espacio de reserva interna para puntos ``num_nodes``, util si tu estas añadiendo un gran numero de puntos a la vez, para un grid por ejemplo. Las nuevas capacidades debes ser mayores o iguales que la anterior capacidad.
+Espacio de reserva interna para puntos ``num_nodes``, util si tu estas añadiendo un gran numero de puntos a la vez, para una cuadricula por instancia. Las nuevas capacidades debes ser mayores o iguales que la anterior capacidad.
 
 ----
 

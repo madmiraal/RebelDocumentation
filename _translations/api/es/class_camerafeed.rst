@@ -16,9 +16,9 @@ La alimentación de la cámara le da acceso a una única cámara física conecta
 Description
 -----------
 
-A camera feed gives you access to a single physical camera attached to your device. When enabled, Rebel Engine will start capturing frames from the camera which can then be used. See also :ref:`CameraServer<class_CameraServer>`.
+La alimentación de la cámara le da acceso a una única cámara física conectada a su dispositivo. Cuando se habilita, Rebel Engine comenzará a capturar fotogramas de la cámara que luego pueden ser utilizados. Consulte también :ref:`CameraServer<class_CameraServer>`.
 
-**Note:** Many cameras will return YCbCr images which are split into two textures and need to be combined in a shader. Rebel Engine does this automatically for you if you set the environment to show the camera image in the background.
+**Nota:** Muchas cámaras devolverán imágenes YCbCr que están divididas en dos texturas y necesitan ser combinadas en un sombreador. Rebel Engine hace esto automáticamente para ti, si configuras el entorno para mostrar la imagen de la cámara en el fondo.
 
 Properties
 ----------

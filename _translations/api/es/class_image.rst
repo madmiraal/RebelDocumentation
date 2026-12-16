@@ -424,7 +424,7 @@ enum **CompressSource**:
 
 - **COMPRESS_SOURCE_SRGB** = **1** --- La textura de la fuente (antes de la compresión) está en el espacio sRGB.
 
-- **COMPRESS_SOURCE_NORMAL** = **2** --- La textura de la fuente (antes de la compresión) es una textura normal (por ejemplo, puede ser comprimida en dos canales).
+- **COMPRESS_SOURCE_NORMAL** = **2** --- La textura de la fuente (antes de la compresión) es una textura normal (es decir, puede ser comprimida en dos canales).
 
 - **COMPRESS_SOURCE_LAYERED** = **3** --- Source texture (before compression) is a :ref:`TextureLayered<class_TextureLayered>`.
 

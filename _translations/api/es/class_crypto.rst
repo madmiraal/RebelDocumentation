@@ -16,40 +16,40 @@ Acceso a funcionalidades criptográficas avanzadas.
 Description
 -----------
 
-The Crypto class allows you to access some more advanced cryptographic functionalities in Rebel Engine.
+La clase Criptográfica le permite acceder a algunas funcionalidades criptográficas más avanzadas en Rebel Engine.
 
-For now, this includes generating cryptographically secure random bytes, RSA keys and self-signed X509 certificates generation, asymmetric key encryption/decryption, and signing/verification.
+Por ahora, esto incluye la generación de bytes aleatorios criptográficamente seguros, claves RSA y generación de certificados X509 autofirmados, encriptación/desencriptación de claves asimétricas y firma/verificación.
 
 ::
 
     extends Node
     
     var crypto = Crypto.new()
-    var key = CryptoKey.new()
-    var cert = X509Certificate.new()
+    var clave = CryptoKey.new()
+    var certificado = X509Certificate.new()
     
     func _ready():
-        # Generate new RSA key.
-        key = crypto.generate_rsa(4096)
-        # Generate new self-signed certificate with the given key.
-        cert = crypto.generate_self_signed_certificate(key, "CN=mydomain.com,O=My Game Company,C=IT")
-        # Save key and certificate in the user folder.
-        key.save("user://generated.key")
-        cert.save("user://generated.crt")
-        # Encryption
-        var data = "Some data"
-        var encrypted = crypto.encrypt(key, data.to_utf8())
-        # Decryption
-        var decrypted = crypto.decrypt(key, encrypted)
-        # Signing
-        var signature = crypto.sign(HashingContext.HASH_SHA256, data.sha256_buffer(), key)
-        # Verifying
-        var verified = crypto.verify(HashingContext.HASH_SHA256, data.sha256_buffer(), signature, key)
-        # Checks
-        assert(verified)
-        assert(data.to_utf8() == decrypted)
+        # Genera una clave nueva RSA.
+        clave = crypto.generate_rsa(4096)
+        # Genera un certificado autofirmado con la clave dada.
+        certificado = crypto.generate_self_signed_certificate(clave, "CN=mydomain.com,O=My Game Company,C=IT")
+        # Guarda la clave y el certificado en un directorio del usuario.
+        clave.save("user://generada.key")
+        certificado.save("user://generada.crt")
+        # Encripción
+        var datos = "Algunos datos"
+        var encriptado = crypto.encrypt(clave, datos.to_utf8())
+        # Desencriptado
+        var desencriptado = crypto.decrypt(clave, encriptado)
+        # Firmada
+        var firma = crypto.sign(HashingContext.HASH_SHA256, datos.sha256_buffer(), clave)
+        # Verificar
+        var verificado = crypto.verify(HashingContext.HASH_SHA256, datos.sha256_buffer(), firma, clave)
+        # Cheque
+        assert(verificado)
+        assert(datos.to_utf8() == desencriptado)
 
-**Note:** Not available in Web exports.
+**Nota:** No disponible en los exportables HTML5.
 
 Methods
 -------

@@ -18,27 +18,27 @@ Clase base para todos los objetos *escena*.
 Description
 -----------
 
-Nodes are Rebel Engine's building blocks. They can be assigned as the child of another node, resulting in a tree arrangement. A given node can contain any number of nodes as children with the requirement that all siblings (direct children of a node) should have unique names.
+Los nodos son los componentes básicos de Rebel Engine. Se pueden asignar como hijos de otro nodo, lo que da como resultado una disposición de árbol. Un nodo dado puede contener cualquier número de nodos como hijos con el requisito de que todos los hermanos (hijos directos de un nodo) deben tener nombres únicos.
 
-A tree of nodes is called a *scene*. Scenes can be saved to the disk and then instanced into other scenes. This allows for very high flexibility in the architecture and data model of Rebel Engine projects.
+Un árbol de nodos se llama *escena*. Las escenas se pueden guardar en el disco y luego instanciarlas en otras escenas. Esto permite una gran flexibilidad en la arquitectura y el modelo de datos de los proyectos de Rebel Engine.
 
-**Scene tree:** The :ref:`SceneTree<class_SceneTree>` contains the active tree of nodes. When a node is added to the scene tree, it receives the :ref:`NOTIFICATION_ENTER_TREE<class_Node_constant_NOTIFICATION_ENTER_TREE>` notification and its :ref:`_enter_tree<class_Node_method__enter_tree>` callback is triggered. Child nodes are always added *after* their parent node, i.e. the :ref:`_enter_tree<class_Node_method__enter_tree>` callback of a parent node will be triggered before its child's.
+**Árbol de escenas:** El :ref:`SceneTree<class_SceneTree>` contiene el árbol activo de nodos. Cuando se agrega un nodo al árbol de la escena, recibe la notificación :ref:`NOTIFICATION_ENTER_TREE<class_Node_constant_NOTIFICATION_ENTER_TREE>` constante y se activa su devolución de llamada :ref:`_enter_tree<class_Node_method__enter_tree>`. Los nodos secundarios siempre se agregan *después de* su nodo principal, es decir, la devolución de llamada del :ref:`_enter_tree<class_Node_method__enter_tree>` de un nodo principal se activará antes que su nodo principal.
 
-Once all nodes have been added in the scene tree, they receive the :ref:`NOTIFICATION_READY<class_Node_constant_NOTIFICATION_READY>` notification and their respective :ref:`_ready<class_Node_method__ready>` callbacks are triggered. For groups of nodes, the :ref:`_ready<class_Node_method__ready>` callback is called in reverse order, starting with the children and moving up to the parent nodes.
+Una vez que se han agregado todos los nodos en el árbol de escenas, reciben la notificación :ref:`NOTIFICATION_READY<class_Node_constant_NOTIFICATION_READY>` y se activan sus respectivas devoluciones de llamada de :ref:`_ready<class_Node_method__ready>`. Para grupos de nodos, la devolución de llamada :ref:`_ready<class_Node_method__ready>` se llama en orden inverso, comenzando con los nodos secundarios y subiendo a los nodos principales.
 
-This means that when adding a node to the scene tree, the following order will be used for the callbacks: :ref:`_enter_tree<class_Node_method__enter_tree>` of the parent, :ref:`_enter_tree<class_Node_method__enter_tree>` of the children, :ref:`_ready<class_Node_method__ready>` of the children and finally :ref:`_ready<class_Node_method__ready>` of the parent (recursively for the entire scene tree).
+Esto significa que al agregar un nodo al árbol de la escena, se usará el siguiente orden para las devoluciones de llamada: :ref:`_enter_tree<class_Node_method__enter_tree>` del padre, :ref:`_enter_tree<class_Node_method__enter_tree>` de los hijos, :ref:`_ready<class_Node_method__ready>` de los hijos y finalmente :ref:`_ready<class_Node_method__ready>` del padre (recursivamente para todo el árbol de escenas).
 
-**Processing:** Nodes can override the "process" state, so that they receive a callback on each frame requesting them to process (do something). Normal processing (callback :ref:`_process<class_Node_method__process>`, toggled with :ref:`set_process<class_Node_method_set_process>`) happens as fast as possible and is dependent on the frame rate, so the processing time *delta* (in seconds) is passed as an argument. Physics processing (callback :ref:`_physics_process<class_Node_method__physics_process>`, toggled with :ref:`set_physics_process<class_Node_method_set_physics_process>`) happens a fixed number of times per second (60 by default) and is useful for code related to the physics engine.
+**Procesamiento:** Los nodos pueden anular el estado de "proceso", para que reciban una devolución de llamada en cada marco solicitándoles que procesen (hagan algo). El procesamiento normal (devolución de llamada :ref:`_process<class_Node_method__process>`, conmutado con :ref:`set_process<class_Node_method_set_process>`) ocurre lo más rápido posible y depende de la velocidad de fotogramas, por lo que el tiempo de procesamiento *delta* se pasa como argumento. El procesamiento de física (devolución de llamada :ref:`_physics_process<class_Node_method__physics_process>`, alternado con :ref:`set_physics_process<class_Node_method_set_physics_process>`) ocurre un número fijo de veces por segundo (60 por defecto) y es útil para el código relacionado con el motor de física.
 
-Nodes can also process input events. When present, the :ref:`_input<class_Node_method__input>` function will be called for each input that the program receives. In many cases, this can be overkill (unless used for simple projects), and the :ref:`_unhandled_input<class_Node_method__unhandled_input>` function might be preferred; it is called when the input event was not handled by anyone else (typically, GUI :ref:`Control<class_Control>` nodes), ensuring that the node only receives the events that were meant for it.
+Los nodos también pueden procesar eventos de entrada. Cuando esté presente, se llamará a la función :ref:`_input<class_Node_method__input>` para cada entrada que reciba el programa. En muchos casos, esto puede ser excesivo (a menos que se use para proyectos simples), y la función :ref:`_unhandled_input<class_Node_method__unhandled_input>` podría ser preferible; se llama cuando el evento de entrada no fue manejado por nadie más (típicamente, nodos GUI :ref:`Control<class_Control>`), asegurando que el nodo solo reciba los eventos que estaban destinados a él.
 
-To keep track of the scene hierarchy (especially when instancing scenes into other scenes), an "owner" can be set for the node with the :ref:`owner<class_Node_property_owner>` property. This keeps track of who instanced what. This is mostly useful when writing editors and tools, though.
+Para realizar un seguimiento de la jerarquía de escenas (especialmente cuando se instalan escenas en otras escenas), se puede establecer un "propietario" para el nodo con la propiedad :ref:`owner<class_Node_property_owner>`. Esto realiza un seguimiento de quién instancia qué. Sin embargo, esto es sobre todo útil cuando se escriben editores y herramientas.
 
-Finally, when a node is freed with :ref:`Object.free<class_Object_method_free>` or :ref:`queue_free<class_Node_method_queue_free>`, it will also free all its children.
+Finalmente, cuando un nodo se libera con :ref:`Object.free<class_Object_method_free>` o :ref:`queue_free<class_Node_method_queue_free>`, también liberará a todos sus hijos.
 
-**Groups:** Nodes can be added to as many groups as you want to be easy to manage, you could create groups like "enemies" or "collectables" for example, depending on your game. See :ref:`add_to_group<class_Node_method_add_to_group>`, :ref:`is_in_group<class_Node_method_is_in_group>` and :ref:`remove_from_group<class_Node_method_remove_from_group>`. You can then retrieve all nodes in these groups, iterate them and even call methods on groups via the methods on :ref:`SceneTree<class_SceneTree>`.
+**Grupos:** Los nodos se pueden agregar a tantos grupos como quieras para que sea fácil de administrar, puedes crear grupos como "enemigos" o "coleccionables", por ejemplo, dependiendo de tu juego. Consulte :ref:`add_to_group<class_Node_method_add_to_group>`, :ref:`is_in_group<class_Node_method_is_in_group>` y :ref:`remove_from_group<class_Node_method_remove_from_group>`. A continuación, puede recuperar todos los nodos de estos grupos, iterarlos e incluso llamar a métodos en grupos a través de los métodos en :ref:`SceneTree<class_SceneTree>`.
 
-**Networking with nodes:** After connecting to a server (or making one, see :ref:`NetworkedMultiplayerENet<class_NetworkedMultiplayerENet>`), it is possible to use the built-in RPC (remote procedure call) system to communicate over the network. By calling :ref:`rpc<class_Node_method_rpc>` with a method name, it will be called locally and in all connected peers (peers = clients and the server that accepts connections). To identify which node receives the RPC call, Rebel Engine will use its :ref:`NodePath<class_NodePath>` (make sure node names are the same on all peers). Also, take a look at the high-level networking tutorial and corresponding demos.
+**Conexión en red con nodos:** Después de conectarse a un servidor (o crear uno, consulte :ref:`NetworkedMultiplayerENet<class_NetworkedMultiplayerENet>`), es posible utilizar el sistema integrado RPC (llamada a procedimiento remoto) para comunicarse a través de la red. Al llamar a :ref:`rpc<class_Node_method_rpc>` con un nombre de método, se llamará localmente y en todos los pares conectados (pares = clientes y el servidor que acepta conexiones). Para identificar qué nodo recibe la llamada RPC, Rebel Engine usará su :ref:`NodePath<class_NodePath>` (asegúrese de que los nombres de los nodos sean los mismos en todos los pares). Además, eche un vistazo al tutorial de redes de alto nivel y las demostraciones correspondientes.
 
 Tutorials
 ---------
@@ -436,17 +436,17 @@ Implementado en todas las plataformas.
 
 Implementado en todas las plataformas.
 
-- **NOTIFICATION_WM_QUIT_REQUEST** = **1006** --- Notification received from the OS when a quit request is sent (e.g. closing the window with a "Close" button or Alt+F4).
+- **NOTIFICATION_WM_QUIT_REQUEST** = **1006** --- Notificación recibida del sistema operativo cuando se envía una solicitud de cierre (es decir, cerrando la ventana con un botón de "Cerrar" o ``Alt + F4``).
 
-Implemented on desktop platforms.
+Implementado en plataformas de escritorio.
 
-- **NOTIFICATION_WM_GO_BACK_REQUEST** = **1007** --- Notificación recibida del sistema operativo cuando se envía una solicitud de retroceso (por ejemplo, pulsando el botón "Back" en Android).
+- **NOTIFICATION_WM_GO_BACK_REQUEST** = **1007** --- Notificación recibida del sistema operativo cuando se envía una solicitud de retroceso (es decir, pulsando el botón "Back" en Android).
 
 Específico de la plataforma Android.
 
-- **NOTIFICATION_WM_UNFOCUS_REQUEST** = **1008** --- Notification received from the OS when an unfocus request is sent (e.g. another OS window wants to take the focus).
+- **NOTIFICATION_WM_UNFOCUS_REQUEST** = **1008** --- Notificación recibida del sistema operativo cuando se envía una solicitud de no foco (es decir, una ventana del SO desea tomar el foco).
 
-No supported platforms currently send this notification.
+Actualmente las plataformas no admitieron enviar esta notificación.
 
 - **NOTIFICATION_OS_MEMORY_WARNING** = **1009** --- Notificación recibida del sistema operativo cuando la aplicación supera su memoria asignada.
 
@@ -458,13 +458,13 @@ Específico de la plataforma iOS.
 
 Específico de la plataforma MacOS.
 
-- **NOTIFICATION_CRASH** = **1012** --- Notification received from Rebel Engine's crash handler when the engine is about to crash.
+- **NOTIFICATION_CRASH** = **1012** --- Notificación recibida del controlador de fallos de Rebel Engine cuando el motor está a punto de fallar.
 
-Implemented on desktop platforms if the crash handler is enabled.
+Implementado en las plataformas de escritorio si el manejador de fallos está habilitado.
 
-- **NOTIFICATION_OS_IME_UPDATE** = **1013** --- Notificación recibida del sistema operativo cuando se produce una actualización del motor del método de entrada (por ejemplo, cambio de la posición del cursor de la IME o de la string de composición).
+- **NOTIFICATION_OS_IME_UPDATE** = **1013** --- Notificación recibida del sistema operativo cuando se produce una actualización del motor del método de entrada (es decir, cambio de la posición del cursor de la IME o de la string de composición).
 
-Específico de la plataforma MacOS.
+Específico de la plataforma macOS.
 
 - **NOTIFICATION_APP_RESUMED** = **1014** --- Notification received from the OS when the app is resumed.
 
@@ -586,7 +586,7 @@ Method Descriptions
 
 - void **_enter_tree** **(** **)** |virtual|
 
-Llamado cuando el nodo entra en el :ref:`SceneTree<class_SceneTree>` (por ejemplo, al instalarse, al cambiar de escena o después de llamar a :ref:`add_child<class_Node_method_add_child>` en un script). Si el nodo tiene hijos, su llamada a :ref:`_enter_tree<class_Node_method__enter_tree>` se llamará primero, y luego la de los hijos.
+Llamado cuando el nodo entra en el :ref:`SceneTree<class_SceneTree>` (es decir, al instalarse, al cambiar de escena o después de llamar a :ref:`add_child<class_Node_method_add_child>` en un script). Si el nodo tiene hijos, su llamada a :ref:`_enter_tree<class_Node_method__enter_tree>` se llamará primero, y luego la de los hijos.
 
 Corresponde a la notificación :ref:`NOTIFICATION_ENTER_TREE<class_Node_constant_NOTIFICATION_ENTER_TREE>` en :ref:`Object._notification<class_Object_method__notification>`.
 
@@ -596,7 +596,7 @@ Corresponde a la notificación :ref:`NOTIFICATION_ENTER_TREE<class_Node_constant
 
 - void **_exit_tree** **(** **)** |virtual|
 
-Llamado cuando el nodo está a punto de salir del :ref:`SceneTree<class_SceneTree>` (por ejemplo, al liberarse, al cambiar de escena o después de llamar a :ref:`remove_child<class_Node_method_remove_child>` en un script). Si el nodo tiene hijos, su llamada a :ref:`_exit_tree<class_Node_method__exit_tree>` se llamará al final, después de que todos sus hijos hayan dejado el árbol.
+Llamado cuando el nodo está a punto de salir del :ref:`SceneTree<class_SceneTree>` (es decir, al liberarse, al cambiar de escena o después de llamar a :ref:`remove_child<class_Node_method_remove_child>` en un script). Si el nodo tiene hijos, su llamada a :ref:`_exit_tree<class_Node_method__exit_tree>` se llamará al final, después de que todos sus hijos hayan dejado el árbol.
 
 Corresponde a la notificación :ref:`NOTIFICATION_EXIT_TREE<class_Node_constant_NOTIFICATION_EXIT_TREE>` en :ref:`Object._notification<class_Object_method__notification>` y a la señal :ref:`tree_exiting<class_Node_signal_tree_exiting>`. Para ser notificado cuando el nodo ya ha dejado el árbol activo, conéctese al :ref:`tree_exited<class_Node_signal_tree_exited>`.
 
@@ -708,11 +708,11 @@ For gameplay input, this and :ref:`_unhandled_input<class_Node_method__unhandled
 
 - void **add_child** **(** :ref:`Node<class_Node>` node, :ref:`bool<class_bool>` legible_unique_name=false **)**
 
-Adds a child node. Nodes can have any number of children, but every child must have a unique name. Child nodes are automatically deleted when the parent node is deleted, so an entire scene can be removed by deleting its topmost node.
+Añade un nodo infantil. Los nodos pueden tener cualquier número de niños, pero cada niño debe tener un nombre único. Los nodos hijos se eliminan automáticamente cuando se elimina el nodo padre, por lo que una escena entera puede ser eliminada eliminando su nodo superior.
 
-If ``legible_unique_name`` is ``true``, the child node will have a human-readable name based on the name of the node being instanced instead of its type.
+Si ``legible_unique_name`` es ``true``, el nodo hijo tendrá un nombre legible para los humanos basado en el nombre del nodo que se instale en lugar de su tipo.
 
-**Note:** If the child node already has a parent, the function will fail. Use :ref:`remove_child<class_Node_method_remove_child>` first to remove the node from its current parent. For example:
+**Nota:** Si el nodo hijo ya tiene un padre, la función fallará. Use :ref:`remove_child<class_Node_method_remove_child>` primero para eliminar el nodo de su padre actual. Por ejemplo:
 
 ::
 
@@ -720,7 +720,9 @@ If ``legible_unique_name`` is ``true``, the child node will have a human-readabl
         child_node.get_parent().remove_child(child_node)
     add_child(child_node)
 
-**Note:** If you want a child to be persisted to a :ref:`PackedScene<class_PackedScene>`, you must set :ref:`owner<class_Node_property_owner>` in addition to calling :ref:`add_child<class_Node_method_add_child>`. This is typically relevant for :doc:`tool scripts </tutorials/plugins/running_code_in_the_editor>` and :doc:`editor plugins </tutorials/plugins/editor/index>`. If :ref:`add_child<class_Node_method_add_child>` is called without setting :ref:`owner<class_Node_property_owner>`, the newly added ``Node`` will not be visible in the scene tree, though it will be visible in the 2D/3D view.
+Si necesita que el nodo hijo se añada debajo de un nodo específico en la lista de hijos, use :ref:`add_child<class_Node_method_add_child>` en lugar de este método.
+
+**Nota:** Si quieres que un hijo sea perseguido en un :ref:`PackedScene<class_PackedScene>`, debes establecer :ref:`owner<class_Node_property_owner>` además de llamar a :ref:`add_child<class_Node_method_add_child>`. Esto es típicamente relevante para :doc:`los scripts de la herramienta </tutorials/misc/running_code_in_the_editor>` y :doc:`para los plugins de edición </tutorials/plugins/editor/index>`. Si se llama a :ref:`add_child<class_Node_method_add_child>` sin establecer :ref:`owner<class_Node_property_owner>`, el ``Node`` recién agregado no será visible en el árbol de la escena, aunque sí lo será en la vista 2D/3D.
 
 ----
 
@@ -890,7 +892,7 @@ Las posibles rutas son:
 
 - :ref:`Array<class_Array>` **get_node_and_resource** **(** :ref:`NodePath<class_NodePath>` path **)**
 
-Busca un nodo y uno de sus recursos como se especifica en el subnombre de :ref:`NodePath<class_NodePath>` (por ejemplo, ``Area2D/CollisionShape2D:shape``). Si se especifican varios recursos anidados en el :ref:`NodePath<class_NodePath>`, el último será recuperado.
+Busca un nodo y uno de sus recursos como se especifica en el subnombre de :ref:`NodePath<class_NodePath>` (es decir, ``Area2D/CollisionShape2D:shape``). Si se especifican varios recursos anidados en el :ref:`NodePath<class_NodePath>`, el último será recuperado.
 
 El valor de retorno es un array de tamaño 3: el primer índice apunta al ``Node`` (o al ``null`` si no se encuentra), el segundo índice apunta al :ref:`Resource<class_Resource>` (o al ``null`` si no se encuentra), y el tercero es el :ref:`NodePath<class_NodePath>` restante, si lo hay.
 
@@ -996,7 +998,7 @@ Devuelve ``true`` si el nodo al que apunta :ref:`NodePath<class_NodePath>` exist
 
 - :ref:`bool<class_bool>` **has_node_and_resource** **(** :ref:`NodePath<class_NodePath>` path **)** |const|
 
-Devuelve ``true`` si el :ref:`NodePath<class_NodePath>` apunta a un nodo válido y su subnombre apunta a un recurso válido, por ejemplo, ``Area2D/CollisionShape2D:shape``. Las propiedades que no son de tipo :ref:`Resource<class_Resource>` (por ejemplo, nodos o tipos matemáticos primitivos) no se consideran recursos.
+Devuelve ``true`` si el :ref:`NodePath<class_NodePath>` apunta a un nodo válido y su subnombre apunta a un recurso válido, por ejemplo, ``Area2D/CollisionShape2D:shape``. Las propiedades que no son de tipo :ref:`Resource<class_Resource>` (es decir, nodos o tipos matemáticos primitivos) no se consideran recursos.
 
 ----
 

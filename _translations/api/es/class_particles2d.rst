@@ -237,9 +237,9 @@ Si ``true``, las partículas usan el espacio de coordenadas del nodo padre. Si `
 | *Getter* | get_normal_map()      |
 +----------+-----------------------+
 
-Normal map to be used for the :ref:`texture<class_Particles2D_property_texture>` property.
+Mapa normal para ser usado por la propiedad :ref:`texture<class_Particles2D_property_texture>`.
 
-**Note:** Rebel Engine expects the normal map to use X+, Y-, and Z+ coordinates. See `this page <http://wiki.polycount.com/wiki/Normal_Map_Technical_Details#Common_Swizzle_Coordinates>`__ for a comparison of normal map coordinates expected by popular engines.
+**Nota:** Rebel Engine espera que el mapa normal utilice las coordenadas X+, Y-, y Z+. Ver `esta página <http://wiki.polycount.com/wiki/Normal_Map_Technical_Details#Common_Swizzle_Coordinates>`__ para una comparación de las coordenadas del mapa normal esperadas por los motores más populares.
 
 ----
 

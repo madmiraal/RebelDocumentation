@@ -47,7 +47,7 @@ Property Descriptions
 | *Getter*  | get_occluder_light_mask()      |
 +-----------+--------------------------------+
 
-La máscara de luz del LightOccluder2D. El LightOccluder2D arrojará sombras sólo de Light2D(s) que tengan la(s) misma(s) máscara(s) de luz.
+The LightOccluder2D's light mask. The LightOccluder2D will cast shadows only from :ref:`Light2D<class_Light2D>`\ s that have the same light mask.
 
 ----
 

@@ -11,7 +11,7 @@ GDNativeLibrary
 
 **Inherits:** :ref:`Resource<class_Resource>` **<** :ref:`Reference<class_Reference>` **<** :ref:`Object<class_Object>`
 
-An external library containing functions or script classes to use in Rebel Engine.
+Una biblioteca externa que contiene funciones o clases de script para usar en Rebel Engine.
 
 Description
 -----------
@@ -78,9 +78,9 @@ Este recurso en formato :ref:`ConfigFile<class_ConfigFile>` de tipo INI, como en
 | *Getter*  | should_load_once()   |
 +-----------+----------------------+
 
-If ``true``, Rebel Engine loads only one copy of the library and each script that references the library will share static data like static or global variables.
+Si ``true``, Rebel Engine carga sólo una copia de la biblioteca y cada script que hace referencia a la biblioteca compartirá datos estáticos como variables estáticas o globales.
 
-If ``false``, Rebel Engine loads a separate copy of the library into memory for each script that references it.
+Si ``false``, Rebel Engine carga una copia separada de la biblioteca en la memoria para cada script que hace referencia a ella.
 
 ----
 
@@ -96,9 +96,9 @@ If ``false``, Rebel Engine loads a separate copy of the library into memory for 
 | *Getter*  | is_reloadable()       |
 +-----------+-----------------------+
 
-If ``true``, the editor will temporarily unload the library whenever the user switches away from the editor window, allowing the user to recompile the library without restarting Rebel Engine.
+Si ``true``, el editor descargará temporalmente la biblioteca cada vez que el usuario se aleje de la ventana del editor, permitiendo al usuario recompilar la biblioteca sin reiniciar Rebel Engine.
 
-**Note:** If the library defines tool scripts that run inside the editor, ``reloadable`` must be ``false``. Otherwise, the editor will attempt to unload the tool scripts while they're in use and crash.
+**Nota:** Si la biblioteca define los scripts de herramientas que se ejecutan dentro del editor, ``recargable`` debe ser ``false``. En caso contrario, el editor intentará descargar los scripts de la herramienta mientras están en uso y se bloqueará.
 
 ----
 
@@ -114,9 +114,9 @@ If ``true``, the editor will temporarily unload the library whenever the user sw
 | *Getter*  | is_singleton()       |
 +-----------+----------------------+
 
-If ``true``, Rebel Engine loads the library at startup rather than the first time a script uses the library, calling ``{prefix}gdnative_singleton`` after initializing the library (where ``{prefix}`` is the value of :ref:`symbol_prefix<class_GDNativeLibrary_property_symbol_prefix>`). The library remains loaded as long as Rebel Engine is running.
+Si ``true``, Rebel Engine carga la biblioteca al inicio en lugar de la primera vez que un script utiliza la biblioteca, llamando a ``{prefix}gdnative_singleton`` después de inicializar la biblioteca (donde ``{prefix}`` es el valor de :ref:`symbol_prefix<class_GDNativeLibrary_property_symbol_prefix>`). La biblioteca permanece cargada mientras Rebel Engine esté en funcionamiento.
 
-**Note:** A singleton library cannot be :ref:`reloadable<class_GDNativeLibrary_property_reloadable>`.
+**Nota:** Una biblioteca de un solo botón no puede ser :ref:`reloadable<class_GDNativeLibrary_property_reloadable>`.
 
 ----
 
@@ -132,9 +132,9 @@ If ``true``, Rebel Engine loads the library at startup rather than the first tim
 | *Getter*  | get_symbol_prefix()      |
 +-----------+--------------------------+
 
-The prefix this library's entry point functions begin with. For example, a GDNativeLibrary would declare its ``gdnative_init`` function as ``rebel_gdnative_init`` by default.
+El prefijo con el que empiezan las funciones del punto de entrada de esta biblioteca. Por ejemplo, una GDNativeLibrary declararía su función ``gdnative_init`` como ``rebel_gdnative_init`` por defecto.
 
-On platforms that require statically linking libraries (currently only iOS), each library must have a different ``symbol_prefix``.
+En las plataformas que requieren bibliotecas de enlace estático (actualmente sólo iOS), cada biblioteca debe tener un ``symbol_prefix`` diferente.
 
 Method Descriptions
 -------------------

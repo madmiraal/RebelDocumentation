@@ -16,31 +16,31 @@ Tipo :ref:`Mesh<class_Mesh>` que provee la funcionalidad para construir una supe
 Description
 -----------
 
-The ``ArrayMesh`` is used to construct a :ref:`Mesh<class_Mesh>` by specifying the attributes as arrays.
+El ``ArrayMesh`` es utilizado para construir una :ref:`Mesh<class_Mesh>` especificando los atributos como arrays.
 
-The most basic example is the creation of a single triangle:
+El ejemplo más básicos es la creación de un único triangulo:
 
 ::
 
-    var vertices = PoolVector3Array()
+    var vertices = PackedVector3Array()
     vertices.push_back(Vector3(0, 1, 0))
     vertices.push_back(Vector3(1, 0, 0))
     vertices.push_back(Vector3(0, 0, 1))
-    # Initialize the ArrayMesh.
+    # Inicializa el ArrayMesh.
     var arr_mesh = ArrayMesh.new()
     var arrays = []
     arrays.resize(ArrayMesh.ARRAY_MAX)
     arrays[ArrayMesh.ARRAY_VERTEX] = vertices
-    # Create the Mesh.
+    # Crea la Mesh(Malla)
     arr_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
     var m = MeshInstance.new()
     m.mesh = arr_mesh
 
-The :ref:`MeshInstance<class_MeshInstance>` is ready to be added to the :ref:`SceneTree<class_SceneTree>` to be shown.
+La :ref:`MeshInstance<class_MeshInstance>` esta preparada para ser añadida a la :ref:`SceneTree<class_SceneTree>` para ser mostrado.
 
-See also :ref:`ImmediateGeometry<class_ImmediateGeometry>`, :ref:`MeshDataTool<class_MeshDataTool>` and :ref:`SurfaceTool<class_SurfaceTool>` for procedural geometry generation.
+Consulte también :ref:`ImmediateGeometry<class_ImmediateGeometry>`, :ref:`MeshDataTool<class_MeshDataTool>` y :ref:`SurfaceTool<class_SurfaceTool>` para generación de geometría procedimental.
 
-**Note:** Rebel Engine uses clockwise `winding order <https://learnopengl.com/Advanced-OpenGL/Face-culling>`__ for front faces of triangle primitive modes.
+**Nota:** Rebel Engine `usa orden en el sentido del reloj <https://learnopengl.com/Advanced-OpenGL/Face-culling>`__ para las cara frontales de los modos primitivos de triangulo.
 
 Tutorials
 ---------
@@ -247,11 +247,13 @@ Añade un nombre a una forma de mezcla que se añadira con :ref:`add_surface_fro
 
 - void **add_surface_from_arrays** **(** :ref:`PrimitiveType<enum_Mesh_PrimitiveType>` primitive, :ref:`Array<class_Array>` arrays, :ref:`Array<class_Array>` blend_shapes=[  ], :ref:`int<class_int>` compress_flags=2194432 **)**
 
-Creates a new surface.
+Crea una nueva superficie.
 
-Surfaces are created to be rendered using a ``primitive``, which may be any of the types defined in :ref:`PrimitiveType<enum_Mesh_PrimitiveType>`. (As a note, when using indices, it is recommended to only use points, lines, or triangles.) :ref:`Mesh.get_surface_count<class_Mesh_method_get_surface_count>` will become the ``surf_idx`` for this new surface.
+Superficies son creadas para ser representadas usando un ``primitive``, el cual puede ser de cualquier tipo definido en :ref:`PrimitiveType<enum_Mesh_PrimitiveType>`. ( Nota: cuando se usen indices, es recomendado solo usar puntos, lineas o triangulos.) :ref:`Mesh.get_surface_count<class_Mesh_method_get_surface_count>` convertira el ``surf_idx`` para esta nueva superificie.
 
-The ``arrays`` argument is an array of arrays. See :ref:`ArrayType<enum_ArrayMesh_ArrayType>` for the values used in this array. For example, ``arrays[0]`` is the array of vertices. That first vertex sub-array is always required; the others are optional. Adding an index array puts this function into "index mode" where the vertex and other arrays become the sources of data and the index array defines the vertex order. All sub-arrays must have the same length as the vertex array or be empty, except for :ref:`ARRAY_INDEX<class_ArrayMesh_constant_ARRAY_INDEX>` if it is used.
+El argumento\ ``arrays`` es un array de arrays. Consulte :ref:`ArrayType<enum_ArrayMesh_ArrayType>` para los valores usados en esta formación. Por ejemplo, ``arrays[0]`` es el array de vertices. Este primer vertex sub-array es siempre requerido; los otros son opcionales. Añadir un array de indices pone esta funcion en "modo indice" donde los vertices y otras formaciones convierten las fuentes de datos y el array de indices define el orden de vertices. Todos los sub-arrays deben tener la misma longitud que la formación de vertices o ser vacios, excepto for :ref:`ARRAY_INDEX<class_ArrayMesh_constant_ARRAY_INDEX>` si es utilizado.
+
+Añadir un array de indices pone esta funcion en "modo indice" donde los vertices y otras formaciones convierten las fuentes de datos y la formación de indices define el orden de vertices.
 
 ----
 

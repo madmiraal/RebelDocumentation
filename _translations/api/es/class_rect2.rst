@@ -110,9 +110,9 @@ Esquina de inicio. Normalmente tiene valores inferiores a :ref:`end<class_Rect2_
 | *Default* | ``Vector2( 0, 0 )`` |
 +-----------+---------------------+
 
-Size from :ref:`position<class_Rect2_property_position>` to :ref:`end<class_Rect2_property_end>`. Typically, all components are positive.
+Tamaño desde :ref:`position<class_Rect2_property_position>` hasta :ref:`end<class_Rect2_property_end>`. Típicamente, todos los componentes son positivos.
 
-If the size is negative, you can use :ref:`abs<class_Rect2_method_abs>` to fix it.
+Si el tamaño es negativo, puedes usar :ref:`abs<class_Rect2_method_abs>` para repararlo.
 
 Method Descriptions
 -------------------

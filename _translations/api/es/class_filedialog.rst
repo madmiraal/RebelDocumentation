@@ -264,7 +264,7 @@ The dialog's open or save mode, which affects the selection behavior. See enum `
 | *Getter*  | is_mode_overriding_title()      |
 +-----------+---------------------------------+
 
-If ``true``, changing the ``Mode`` property will set the window title accordingly (e.g. setting mode to :ref:`MODE_OPEN_FILE<class_FileDialog_constant_MODE_OPEN_FILE>` will change the window title to "Open a File").
+Si ``true``, al cambiar la propiedad ``Mode`` el título de la ventana se ajustará en consecuencia (es decir, al ajustar el modo a :ref:`MODE_OPEN_FILE<class_FileDialog_constant_MODE_OPEN_FILE>` se cambiará el título de la ventana a "Open a File").
 
 ----
 
