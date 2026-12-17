@@ -57522,7 +57522,7 @@ msgid ""
 "follows:"
 msgstr ""
 "Si lo anterior no funciona en su versión actual de Linux o MacOS, siempre "
-"puede hacer que el shebang ejecute Godot directamente desde donde se "
+"puede hacer que el shebang ejecute Rebel directamente desde donde se "
 "encuentra, de la siguiente manera:"
 
 #: tutorials/editor/default_key_mapping.rst:-1
@@ -73141,7 +73141,7 @@ msgid ""
 "the effects on an object:"
 msgstr ""
 "La aplicación de una escala es una de las operaciones más fáciles de "
-"entender. Empecemos colocando el logo de Godot debajo de nuestros vectores "
+"entender. Empecemos colocando el logo de Rebel debajo de nuestros vectores "
 "para que podamos ver los efectos en un objeto:"
 
 #: tutorials/math/matrices_and_transforms.rst:65
