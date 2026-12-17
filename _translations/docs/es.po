@@ -5548,21 +5548,20 @@ msgstr ""
 #: contributing/building_the_documentation.rst:14
 msgid "`Overview of the Rebel Documentation build process`_"
 msgstr ""
-"`Descripción general del proceso de compilación de la Documentación de "
-"Rebel`_"
+"`Overview of the Rebel Documentation build process`_"
 
 #: contributing/building_the_documentation.rst:15
 msgid "`Preparing your system for building Rebel Documentation locally`_"
 msgstr ""
-"`Preparando tu sistema para generar la documentación de Rebel localmente`_"
+"`Preparing your system for building Rebel Documentation locally`_"
 
 #: contributing/building_the_documentation.rst:16
 msgid "`Building and viewing Rebel Documentation locally`_"
-msgstr "`Creación y visualización de la documentación de Rebel localmente`_"
+msgstr "`Building and viewing Rebel Documentation locally`_"
 
 #: contributing/building_the_documentation.rst:17
 msgid "`Known issues and troubleshooting`_"
-msgstr "`Incidencias conocidas y soluciones`_"
+msgstr "`Known issues and troubleshooting`_"
 
 #: contributing/building_the_documentation.rst:20
 msgid "Overview of the Rebel Documentation build process"
@@ -5656,27 +5655,27 @@ msgstr ""
 
 #: contributing/building_the_documentation.rst:51
 msgid "`Create a local copy of the Rebel Documentation repository`_"
-msgstr "`Crea una copia local del repositorio de documentación de Rebel`_"
+msgstr "`Create a local copy of the Rebel Documentation repository`_"
 
 #: contributing/building_the_documentation.rst:52
 msgid "`Install Python3 and Pip3`_"
-msgstr "`Instala Python3 y Pip3`_"
+msgstr "`Install Python3 and Pip3`_"
 
 #: contributing/building_the_documentation.rst:53
 msgid "`Install Sphinx`_"
-msgstr "`Instalar Sphinx`_"
+msgstr "`Install Sphinx`_"
 
 #: contributing/building_the_documentation.rst:54
 msgid "`Install Python virtual environments`_"
-msgstr "`Instalar entorno virtual de Python`_"
+msgstr "`Install Python virtual environments`_"
 
 #: contributing/building_the_documentation.rst:55
 msgid "`Create a Python virtual environment`_"
-msgstr "`Crea un entorno virtual en Python`_"
+msgstr "`Create a Python virtual environment`_"
 
 #: contributing/building_the_documentation.rst:56
 msgid "`Install all the Rebel Documentation requirements`_"
-msgstr "`Instala todos los requisitos de la Documentación de Rebel`_"
+msgstr "`Install all the Rebel Documentation requirements`_"
 
 #: contributing/building_the_documentation.rst:59
 msgid "Create a local copy of the Rebel Documentation repository"
