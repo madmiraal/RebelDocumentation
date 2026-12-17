@@ -23791,11 +23791,10 @@ msgid ""
 "download the archive here: :download:`Squash the Creeps assets <files/squash-"
 "assets.zip>`"
 msgstr ""
-"Hemos preparado un proyecto de Godot con los modelos 3D y los sonidos que "
+"Hemos preparado un proyecto de Rebel con los modelos 3D y los sonidos que "
 "usaremos para este tutorial, vinculado en la página de índice. Si aún no lo "
-"ha hecho, puede descargar el archivo aquí: `activos de Squash the Creeps "
-"<https://github.com/GDQuest/godot-3d-dodge-the-creeps/releases/tag/1.0.0> "
-"`__."
+"ha hecho, puede descargar el archivo aquí: "
+":download:`activos de Squash the Creeps <files/squash-assets.zip>`"
 
 #: getting_started/first_3d_game/01.game_setup.rst:12
 #, fuzzy
