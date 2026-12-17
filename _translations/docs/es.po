@@ -28087,9 +28087,9 @@ msgid ""
 msgstr ""
 "Fíjate que el área de trabajo 3D no tiene tantas herramientas como el 2D. "
 "Necesitarás programas externos, add-ons para editar terrenos, animar "
-"personajes complejos, etc. Godot provee un API completa para extender la "
-"funcionalidad del editor usando código de juegos. Ver `The Godot editor is a "
-"Godot game`_ debajo."
+"personajes complejos, etc. Rebel Toolbox provee un API completa para "
+"extender la funcionalidad del editor usando código de juegos. Ver `The Rebel "
+"Editor is a Rebel game`_ debajo."
 
 #: getting_started/introduction/design_philosophy.rst:102
 msgid "Open source"
