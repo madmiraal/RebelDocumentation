@@ -4002,7 +4002,7 @@ msgstr ""
 "Para resolver esto, abre **Proyecto > Configuración del Proyecto** y "
 "habilita **Mostrar > Ventana > Dpi > Permitir Hidpi**. Además, asegúrate de "
 "que tu proyecto esté configurado para soportar :doc:`multiple resolutions "
-"<doc_multiple_resolutions>`."
+"</tutorials/rendering/"multiple_resolutions>`."
 
 #: about/troubleshooting.rst:80
 msgid "The project window doesn't appear centered when I run the project."
