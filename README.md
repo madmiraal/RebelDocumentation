@@ -3,6 +3,8 @@
 </p>
 
 [![Documentation Status](https://readthedocs.org/projects/rebel-documentation/badge/?version=latest)](https://docs.rebeltoolbox.com/en/latest/?badge=latest)
+[![Documentation Translation status](https://hosted.weblate.org/widget/rebel-toolbox/rebel-documentation/svg-badge.svg)](https://hosted.weblate.org/engage/rebel-toolbox/)
+[![Rebel Engine API Translation status](https://hosted.weblate.org/widget/rebel-toolbox/rebel-engine-api/svg-badge.svg)](https://hosted.weblate.org/engage/rebel-toolbox/)
 
 This repository contains the source documents for the [Rebel Toolbox](https://rebeltoolbox.com) and [Rebel Engine](https://github.com/RebelToolbox/RebelEngine) user documentation: https://docs.rebeltoolbox.com.
 

@@ -1,3 +1,6 @@
+[![Documentation Translation status](https://hosted.weblate.org/widget/rebel-toolbox/rebel-documentation/svg-badge.svg)](https://hosted.weblate.org/engage/rebel-toolbox/)
+[![Rebel Engine API Translation status](https://hosted.weblate.org/widget/rebel-toolbox/rebel-engine-api/svg-badge.svg)](https://hosted.weblate.org/engage/rebel-toolbox/)
+
 # Rebel Toolbox Translations
 
 This folder contains the Rebel Toolbox documentation translation files.
